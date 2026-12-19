@@ -1,0 +1,441 @@
+---
+// "Imkoniyatlar": törtta kartoçka (2 + 2, kenglik nisbati 7:5 va 5:7).
+import CardTrim from './ornament/CardTrim.astro';
+
+// "Yozib tekşiriş" kartasidagi ovoz tölqini: har törtinçisi oltin rangda.
+const waveHeights = [
+  15, 15, 22, 20, 10, 5, 7, 16, 19, 18, 19, 10, 5, 7, 16, 22, 15, 17, 11, 5, 6, 15,
+  24, 20, 14, 10, 5, 7, 13, 24, 23, 12, 9, 5, 7, 11, 23, 25, 15, 8, 5, 8, 12, 20,
+];
+// Natija qatori (öngdan çapga): 5-söz "yaqin".
+const chips = [58, 44, 50, 62, 38, 44, 34, 50, 58];
+const nearChip = 4;
+
+const ratings = [
+  { label: 'Unutdim', bg: '#FCE4DB', fg: '#8E2A1E' },
+  { label: 'Qiyin', bg: '#F8E6BE', fg: '#6B4300' },
+  { label: 'Yaxşi', bg: '#DCEBD5', fg: '#1F5631' },
+  { label: 'Oson', bg: '#255F39', fg: '#FFFBF5' },
+];
+
+const languages = ['Özbekça', 'Ўзбекча', 'Русский', 'English'];
+import AyahMark from './ornament/AyahMark.astro';
+import SurahBanner from './ornament/SurahBanner.astro';
+---
+
+<section id="imkoniyatlar" class="features">
+  <div class="head" data-reveal>
+    <div class="head-title">
+      <p class="eyebrow">Imkoniyatlar</p>
+      <h2 class="section-title">Hofizlik yölidagi hamroh</h2>
+    </div>
+    <p class="head-lead">Yangi oyat yodlaşdan tortib eskisini takrorlaşgaça — hammasi bitta ilovada.</p>
+  </div>
+
+  <div class="grid">
+    <!-- 1. Jonli tekşiruv -->
+    <article class="card card-wide card-dark" data-reveal>
+      <div class="card-text">
+        <h3 class="card-title card-title-lg">Jonli tekşiruv</h3>
+        <p class="card-body">Öqiyotganingizda sözlar mushaf sahifasida birma-bir belgilanib boradi — qayerda adaşganingizni şu zahoti körasiz.</p>
+      </div>
+      <div class="live-demo" aria-hidden="true">
+        <p class="live-ayah" lang="ar" dir="rtl">
+          إِنَّ ٱلَّذِينَ يَخْشَوْنَ <span class="live-wrong">رَبَّهُم</span> بِٱلْغَيْبِ لَهُم مَّغْفِرَةٌۭ وَأَجْرٌۭ كَبِيرٌۭ <AyahMark n="١٢" />
+        </p>
+        <div class="live-status">
+          <span class="live-rec"><span class="live-rec-dot anim pulse"></span>Tinglanmoqda</span>
+          <span class="live-time" data-ticker="18">00:18</span>
+          <span class="live-count">9 sözdan 9 tasi</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Yozib tekşiriş -->
+    <article class="card card-narrow" data-reveal style="--d:120ms">
+      <CardTrim inset={8} radius={20} />
+      <div class="demo" aria-hidden="true">
+        <div class="player">
+          <span class="mic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFBF5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+          </span>
+          <span class="wave">
+            {waveHeights.map((h, i) => <span style={`height:${h}px;background:${i % 4 === 2 ? '#C9A24A' : '#5C9169'}`}></span>)}
+          </span>
+          <span class="player-time">00:22</span>
+        </div>
+        <div class="chips">
+          {chips.map((w, i) => <span class:list={['chip', { 'chip-near': i === nearChip }]} style={`width:${w}px`}></span>)}
+        </div>
+      </div>
+      <div class="card-text">
+        <h3 class="card-title">Yozib tekşiriş</h3>
+        <p class="card-body">Suradan bir neçta oyatni yozib yuboring: ilova har bir söz böyiça natija va aniqlik foizini beradi.</p>
+      </div>
+    </article>
+
+    <!-- 3. Muroja'a jadvali -->
+    <article class="card card-narrow" data-reveal>
+      <CardTrim inset={8} radius={20} />
+      <div class="demo demo-review" aria-hidden="true">
+        <div class="progress">
+          <span class="progress-label">4 tadan 2-si</span>
+          <span class="progress-track"><span></span></span>
+        </div>
+        <span class="review-q">Qançalik yaxşi esladingiz?</span>
+        <div class="ratings">
+          {ratings.map((r) => <span style={`background:${r.bg};color:${r.fg}`}>{r.label}</span>)}
+        </div>
+      </div>
+      <div class="card-text">
+        <h3 class="card-title">Muroja’a jadvali</h3>
+        <p class="card-body">Qaysi oyatni qaçon takrorlaş kerakligini ilova özi eslatadi — unutila boşlagan joylar birinçi navbatda.</p>
+      </div>
+    </article>
+
+    <!-- 4. Mushaf va tillar -->
+    <article class="card card-wide" data-reveal style="--d:120ms">
+      <CardTrim inset={8} radius={20} />
+      <div class="mushaf-demo" aria-hidden="true">
+        <div class="mushaf">
+          <SurahBanner surah={67} name="سورة الملك" />
+          <p class="basmala" dir="rtl" aria-label="بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ">{"\uFC41 \uFC42 \uFC43 \uFC44"}</p>
+        </div>
+        <div class="langs">
+          {languages.map((l, i) => <span class:list={['lang', { 'lang-on': i === 0 }]}>{l}</span>)}
+        </div>
+      </div>
+      <div class="card-text">
+        <h3 class="card-title card-title-lg">Mushaf va tillar</h3>
+        <p class="card-body">Madina mushafi sahifalari, qorilar tilovati. Ilova özbek (lotin va kirill), rus va ingliz tillarida.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .features {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 112px 32px 104px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 56px;
+  }
+  .head-title {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .head-lead {
+    flex: 0 1 400px;
+    min-width: 0;
+    margin: 0 0 6px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .card {
+    position: relative;
+    min-width: 0;
+    box-sizing: border-box;
+    border-radius: 28px;
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .card-wide {
+    flex: 7 1 560px;
+    padding: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px 32px;
+  }
+  .card-narrow {
+    flex: 5 1 360px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .card-dark {
+    background-color: var(--emerald-deep);
+    border: 0;
+  }
+
+  .card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-wide .card-text {
+    flex: 1 1 220px;
+    min-width: 0;
+    gap: 12px;
+  }
+  .card-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .card-title-lg {
+    font-size: 32px;
+  }
+  .card-body {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .card-dark .card-title {
+    color: var(--ivory);
+  }
+  .card-dark .card-body {
+    color: #cfe0d4;
+  }
+
+  /* 1. Jonli tekşiruv */
+  .live-demo {
+    flex: 1.25 1 300px;
+    min-width: 0;
+    box-sizing: border-box;
+    background: #f6f1e4;
+    border-radius: 18px;
+    padding: 10px 20px 14px;
+    box-shadow: 0 22px 40px -24px rgba(0, 0, 0, 0.55);
+  }
+  .live-ayah {
+    margin: 0;
+    font-family: var(--font-quran);
+    font-size: 25px;
+    line-height: 2.25;
+    text-align: center;
+    color: #1a1c2b;
+    word-spacing: 3px;
+  }
+  .live-wrong {
+    color: #b3261e;
+    text-decoration: underline solid #b3261e 2px;
+    text-underline-offset: 11px;
+  }
+  .live-status {
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid #ddd3bb;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 14px;
+  }
+  .live-rec {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #a4382a;
+  }
+  .live-rec-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #c2413a;
+  }
+  .live-time {
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .live-count {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #5b6079;
+  }
+
+  /* Kiçik kartalardagi namunalar */
+  .demo {
+    background: #f5ebdc;
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .demo-review {
+    gap: 14px;
+  }
+
+  /* 2. Yozib tekşiriş */
+  .player {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 16px 7px 7px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .mic {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--leaf);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wave {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 28px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .wave span {
+    flex: none;
+    width: 3px;
+    border-radius: 2px;
+  }
+  .player-time {
+    flex: none;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row-reverse;
+    gap: 10px 7px;
+    padding: 2px 6px 0;
+  }
+  .chip {
+    height: 9px;
+    border-radius: 5px;
+    background: var(--leaf);
+  }
+  .chip-near {
+    box-sizing: border-box;
+    border: 2px dotted #c98a1c;
+    background: #f8e6be;
+  }
+
+  /* 3. Muroja'a jadvali */
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-label {
+    flex: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .progress-track {
+    flex: 1 1 0;
+    display: block;
+    height: 6px;
+    border-radius: 3px;
+    background: #e4d5bd;
+  }
+  .progress-track span {
+    display: block;
+    width: 50%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--leaf);
+  }
+  .review-q {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: center;
+  }
+  .ratings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ratings span {
+    flex: 1 1 76px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 10px 0;
+    border-radius: 11px;
+  }
+
+  /* 4. Mushaf va tillar */
+  .mushaf-demo {
+    flex: 1.25 1 300px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .mushaf {
+    container-type: inline-size;
+    background: #f6f1e4;
+    border: 1px solid #e7dcc4;
+    border-radius: 18px;
+    padding: 18px 18px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .basmala {
+    margin: 0;
+    font-family: var(--font-basmala);
+    font-size: min(32px, 10.5cqw);
+    line-height: 1.9;
+    white-space: nowrap;
+    color: #1a1c2b;
+    word-spacing: 3px;
+  }
+  .langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .lang {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid #dccbb0;
+    color: var(--ink);
+  }
+  .lang-on {
+    background: var(--leaf);
+    border-color: var(--leaf);
+    color: var(--paper);
+  }
+</style>

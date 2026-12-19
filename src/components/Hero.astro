@@ -1,0 +1,146 @@
+---
+import HeroStage from './HeroStage.astro';
+import AppButton from './AppButton.astro';
+import Rosette from './ornament/Rosette.astro';
+---
+
+<section id="top" class="hero">
+  <div class="hero-ornament" aria-hidden="true">
+    <Rosette size={560} strokeWidth={0.9} class="spin-slow" />
+  </div>
+  <div class="hero-inner">
+    <div class="copy">
+      <p class="badge anim rise" style="--d:0ms"><span class="badge-dot anim pulse" aria-hidden="true"></span>Tez kunda</p>
+      <h1 class="title anim rise" style="--d:90ms">
+        <span class="title-line">Qur’onni yoddan öqing.</span>{' '}
+        <span class="title-line title-accent">Muzakkir tinglab, tekşiradi.</span>
+      </h1>
+      <p class="lead anim rise" style="--d:180ms">
+        Yodlagan suralaringizni ovoz çiqarib öqing — ilova har bir sözni oyat matni bilan soliştiradi
+        va adaşgan, tuşirib qoldirgan yoki takrorlagan joylaringizni körsatadi.
+      </p>
+      <div class="actions anim rise" style="--d:270ms">
+        <AppButton href="#qanday">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.5"></circle><path d="M8.3 6.9v6.2l5-3.1z"></path></svg>
+          Qanday işlaydi
+        </AppButton>
+      </div>
+    </div>
+
+    <div class="visual anim rise-stage">
+      <HeroStage />
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Iliq nur sarlavha ostidan boşlanadi (dizayndagi kabi, header ham ičida) */
+  .hero {
+    position: relative;
+    isolation: isolate;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -90px 0 0;
+    background-image: radial-gradient(ellipse 44% 62% at 77% 54%, #fce5cd 0%, rgba(252, 229, 205, 0) 72%);
+    pointer-events: none;
+  }
+
+  /* Matn ortida xira, sekin aylanuvçi rozetka */
+  .hero-ornament {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: max(-300px, calc(50% - 880px));
+    width: 560px;
+    height: 560px;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 32px 96px;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 56px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .copy {
+    flex: 1 1 500px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 26px;
+  }
+
+  .badge {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--paper-warm);
+    border: 1px solid #e8cf9c;
+    color: #6b4a0c;
+    font-weight: 700;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: 999px;
+  }
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 4px rgba(200, 141, 30, 0.2);
+  }
+
+  .title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(42px, 4.9vw, 70px);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .title-line {
+    display: block;
+    text-wrap: balance;
+  }
+  .title-accent {
+    font-style: italic;
+    color: var(--emerald);
+  }
+
+  .lead {
+    margin: 0;
+    font-size: 18.5px;
+    line-height: 1.65;
+    color: #3f5247;
+    max-width: 530px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 4px;
+  }
+
+  .visual {
+    flex: 0 1 520px;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+  }
+</style>

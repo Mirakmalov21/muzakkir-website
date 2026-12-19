@@ -1,0 +1,332 @@
+---
+// Bosh ekrandagi rasm: Samarqand ayvoni ičida jonli tekşiruv ekrani.
+import { getImage } from 'astro:assets';
+import samarqand from '../assets/samarqand.jpg';
+import vodiy from '../assets/vodiy.jpg';
+
+const arch = await getImage({ src: samarqand, width: 1254, format: 'webp', quality: 80 });
+const land = await getImage({ src: vodiy, width: 1120, format: 'webp', quality: 78 });
+
+// Mulk surasining 1-oyati; 5-söz "yaqin" natija bilan körsatiladi.
+const words = ['تَبَـٰرَكَ', 'ٱلَّذِى', 'بِيَدِهِ', 'ٱلْمُلْكُ', 'وَهُوَ', 'عَلَىٰ', 'كُلِّ', 'شَىْءٍۢ', 'قَدِيرٌ'];
+const nearIndex = 4;
+
+const G = '#5C9169';
+const Y = '#C9A24A';
+const D = '#255F39';
+// [balandlik px, rang, animatsiya keçikişi s]
+const bars: [number, string, number][] = [
+  [4, G, 0], [4, Y, 0.17], [5, G, 0.35], [5, G, 0.52], [7, Y, 0.69], [8, G, 0.86],
+  [10, G, 0.14], [14, Y, 0.31], [13, G, 0.48], [23, G, 0.66], [25, Y, 0.83], [27, D, 0.1],
+  [38, D, 0.28], [27, Y, 0.45], [40, D, 0.62], [37, D, 0.79], [29, Y, 0.07], [34, D, 0.24],
+  [20, D, 0.41], [22, Y, 0.59], [17, G, 0.76], [11, G, 0.03], [11, Y, 0.21], [7, G, 0.38],
+  [7, G, 0.55], [6, Y, 0.72], [5, G, 0.9], [4, G, 0.17], [4, Y, 0.34],
+];
+---
+
+<div class="stage" role="img" aria-label="Muzakkir ilovasi: Mulk surasining 1-oyati jonli tekşirilmoqda">
+  <svg class="arch-line" aria-hidden="true" width="456" height="648" viewBox="0 0 456 648" fill="none">
+    <path d="M0.75 648 L0.75 238 C0.75 151 86 95 157 55 C192 35 214 16 228 0.9 C242 16 264 35 299 55 C370 95 455.25 151 455.25 238 L455.25 648" stroke="#C88D1E" stroke-opacity=".32" stroke-width="1.5"></path>
+    <path d="M16 648 L16 238 C16 157 96 105 162 68 C194 49 215 31 228 17 C241 31 262 49 294 68 C360 105 440 157 440 238 L440 648" stroke="#C88D1E" stroke-opacity=".75" stroke-width="1.5"></path>
+    <path d="M228 3.5l5 5-5 5-5-5z" fill="#C88D1E" transform="translate(0 -3)"></path>
+  </svg>
+  <div class="arch-art" style={`--art: url(${arch.src})`}></div>
+
+  <div class="phone">
+    <div class="phone-land" style={`--land: url(${land.src})`}></div>
+    <div class="screen">
+      <span class="island"></span>
+      <div class="topbar">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#103722" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5 5.5 9l5.5 5.5"></path></svg>
+        <span class="topbar-title">Jonli tekşiruv</span>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="#103722"><circle cx="3.5" cy="9" r="1.5"></circle><circle cx="9" cy="9" r="1.5"></circle><circle cx="14.5" cy="9" r="1.5"></circle></svg>
+      </div>
+      <svg class="sun" width="220" height="56" viewBox="0 -6 220 56" fill="none">
+        <path d="M4 46Q110 6 216 46" stroke="#C88D1E" stroke-width="1.2"></path>
+        <path d="M94 26a16 16 0 0 1 32 0z" fill="#F4C36D"></path>
+        <path d="M90.3 18.8 83.7 16.4M95.2 11.2 90.2 6.2M102.8 6.3 100.4-.3M110 5v-7M117.2 6.3 119.6-.3M124.8 11.2 129.8 6.2M129.7 18.8 136.3 16.4" stroke="#C88D1E" stroke-width="1.3" stroke-linecap="round"></path>
+        <circle cx="46.4" cy="33.2" r="2.4" fill="#C88D1E"></circle><circle cx="78.2" cy="27.8" r="2.4" fill="#C88D1E"></circle><circle cx="141.8" cy="27.8" r="2.4" fill="#C88D1E"></circle><circle cx="173.6" cy="33.2" r="2.4" fill="#C88D1E"></circle>
+      </svg>
+      <span class="surah">Mulk</span>
+      <span class="ayah-no">1-oyat</span>
+      <div class="ayah-card">
+        <p class="ayah" lang="ar" dir="rtl">
+          {words.map((w, i) => <span class:list={['word', 'anim', `w${i}`, { near: i === nearIndex }]}>{w}</span>)}
+        </p>
+      </div>
+      <div class="bars">
+        {bars.map(([h, c, d]) => (
+          <span class="anim bar" style={`height:${h}px;background:${c};animation-delay:-${d.toFixed(2)}s`}></span>
+        ))}
+      </div>
+      <span class="timer anim tick-12"></span>
+      <div class="controls">
+        <span class="ctl"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#255F39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10z"></path><circle cx="10" cy="10" r="2.5"></circle></svg></span>
+        <span class="ctl-stop"><span></span></span>
+        <span class="ctl"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#255F39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9V7.5a2 2 0 0 1 2-2h10M13 3l2.5 2.5L13 8M16.5 11v1.5a2 2 0 0 1-2 2h-10M7 17l-2.5-2.5L7 12"></path></svg></span>
+      </div>
+      <span class="finish">Yakunlaş</span>
+    </div>
+  </div>
+
+  <div class="vird anim float">
+    <span class="vird-label">Bugungi vird</span>
+    <span class="vird-surah">Mulk</span>
+    <span class="vird-range">12–14-oyatlar</span>
+    <span class="vird-page">562-bet · 29-pora</span>
+    <span class="vird-track"><span></span></span>
+  </div>
+</div>
+
+<style>
+  .stage {
+    position: relative;
+    width: 520px;
+    height: 700px;
+    flex: none;
+  }
+  @media (max-width: 640px) {
+    .stage {
+      zoom: 0.58;
+    }
+  }
+
+  .arch-line {
+    position: absolute;
+    left: 76px;
+    top: 0;
+  }
+  .arch-art {
+    position: absolute;
+    left: 104px;
+    top: 28px;
+    width: 400px;
+    height: 620px;
+    background: #f3d2c8 var(--art) -240px 0 / 640px auto no-repeat;
+    clip-path: path('M0 620 L0 210 C0 133 75 84 138 49 C168 31 188 14 200 0 C212 14 232 31 262 49 C325 84 400 133 400 210 L400 620 Z');
+  }
+
+  /* Telefon */
+  .phone {
+    position: absolute;
+    left: 0;
+    top: 120px;
+    width: 280px;
+    height: 580px;
+    box-sizing: border-box;
+    border: 8px solid #10251c;
+    border-radius: 46px;
+    background: #fff8ee;
+    box-shadow:
+      0 44px 70px -28px rgba(16, 55, 34, 0.55),
+      0 0 0 1px #2c4237;
+    overflow: hidden;
+  }
+  .phone-land {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 180px;
+    opacity: 0.88;
+    background: var(--land) calc(100% + 46px) 100% / 560px auto no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 55%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 55%);
+  }
+  .screen {
+    position: relative;
+    height: 100%;
+    box-sizing: border-box;
+    padding-bottom: 46px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .island {
+    margin-top: 9px;
+    width: 70px;
+    height: 20px;
+    border-radius: 999px;
+    background: #10251c;
+    flex: none;
+  }
+  .topbar {
+    margin-top: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .topbar-title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    line-height: 24px;
+    color: var(--ink);
+  }
+  .sun {
+    margin-top: 10px;
+    flex: none;
+  }
+  .surah {
+    margin-top: 2px;
+    font-family: var(--font-display);
+    font-size: 32px;
+    line-height: 34px;
+    color: var(--ink);
+  }
+  .ayah-no {
+    font-size: 12.5px;
+    line-height: 18px;
+    color: var(--ink-muted);
+  }
+  .ayah-card {
+    margin-top: 14px;
+    width: 236px;
+    box-sizing: border-box;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    outline: 1px solid #e3c88f;
+    outline-offset: -6px;
+  }
+  .ayah {
+    margin: 0;
+    padding: 26px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 34px 7px;
+    font-family: var(--font-quran);
+    font-size: 21px;
+    line-height: 12px;
+  }
+  .word {
+    padding: 0 4px;
+    border-radius: 6px;
+    color: var(--ink);
+  }
+  .word.near {
+    color: #9a5300;
+    text-decoration: underline dotted #c98a1c 2px;
+    text-underline-offset: 9px;
+  }
+
+  .bars {
+    margin-top: 20px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .bar {
+    width: 3px;
+    border-radius: 2px;
+  }
+  .timer {
+    font-variant-numeric: tabular-nums;
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  .controls {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .ctl {
+    width: 40px;
+    height: 40px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 1.5px solid #c9a45c;
+    background: rgba(255, 251, 245, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ctl-stop {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--leaf);
+    box-shadow:
+      0 0 0 5px rgba(255, 251, 245, 0.92),
+      0 0 0 6.5px #c9a45c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ctl-stop span {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    background: var(--paper);
+  }
+  .finish {
+    margin-top: 10px;
+    font-size: 12.5px;
+    line-height: 16px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  /* "Bugungi vird" kartoçkasi */
+  .vird {
+    position: absolute;
+    right: -8px;
+    bottom: 18px;
+    width: 204px;
+    box-sizing: border-box;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 16px 18px 18px;
+    box-shadow: 0 26px 44px -22px rgba(16, 55, 34, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .vird-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-text);
+  }
+  .vird-surah {
+    font-family: var(--font-display);
+    font-size: 25px;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .vird-range {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .vird-page {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .vird-track {
+    margin-top: 8px;
+    display: block;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+  }
+  .vird-track span {
+    display: block;
+    width: 30%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--leaf);
+  }
+</style>

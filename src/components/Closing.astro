@@ -1,0 +1,92 @@
+---
+import { Image, getImage } from 'astro:assets';
+import logo from '../assets/logo.png';
+import vodiy from '../assets/vodiy.jpg';
+
+const land = await getImage({ src: vodiy, width: 1774, format: 'webp', quality: 78 });
+---
+
+<section id="yuklab" class="closing" style={`--land: url(${land.src})`}>
+  <div class="closing-body" data-reveal>
+    <Image src={logo} alt="" height={76} densities={[1, 2, 3]} class="closing-mark" />
+    <h2 class="closing-title">Bugungi virdingizni Muzakkir bilan öqing</h2>
+    <p class="soon">
+    <span class="diamond" aria-hidden="true"></span>Tez kunda<span class="diamond" aria-hidden="true"></span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .closing {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 80px 32px clamp(230px, 25vw, 360px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    text-align: center;
+    background-color: #fdefe4;
+    background-image:
+      linear-gradient(180deg, #fcf5ed 0, #fcf5ed 40px, rgba(252, 245, 237, 0) 300px),
+      var(--land);
+    background-repeat: no-repeat;
+    background-position:
+      center top,
+      center bottom;
+    background-size:
+      100% 100%,
+      max(100%, 1280px) auto;
+  }
+  .closing-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+  .closing :global(.closing-mark) {
+    flex: none;
+    display: block;
+    width: auto;
+    height: 76px;
+  }
+  .closing-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(36px, 4.3vw, 62px);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    max-width: 780px;
+    text-wrap: balance;
+  }
+  .soon {
+    margin: 12px 0 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--paper);
+    border: 1.5px solid #d7b880;
+    outline: 1px solid rgba(215, 184, 128, 0.6);
+    outline-offset: 4px;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0 30px;
+    border-radius: 999px;
+    min-height: 56px;
+    box-sizing: border-box;
+  }
+  .diamond {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+// Sura sarlavhasi: ilovadagi SurahBanner (app/src/components/mushaf/MushafPage.tsx) ning aynan köçirmasi.
+// Yumşoq ramkali tasma, har yon panelda rozetka va ikki novda, örtada egri uçli kartuş ičida sura nomi.
+// Chizma 480×44 birlikda; SVG kenglikka qarab bir tekis kattalaşadi.
+interface Props {
+  surah: number;
+  name: string; // ekran öquvçilar uçun
+}
+const { surah, name } = Astro.props;
+// Sura nomlari şriftida "067surah" bitta glif: "067" — nom, "surah" — سورة. Glif çapdan öngga (ltr) teriladi.
+const glyph = `${String(surah).padStart(3, '0')}surah`;
+
+const ORN = { line: '#B09878', fill: '#EFE3D3', light: '#F8F1E8', accent: '#D8C4A8', ink: '#2E2A24' };
+const W = 480;
+const H = 44;
+const f = (n: number) => +n.toFixed(2);
+const mid = H / 2;
+const cw = Math.min(W * 0.46, Math.max(W * 0.34, H * 4.6)); // kartuş kengligi
+const x0 = (W - cw) / 2;
+const x1 = x0 + cw;
+const bulge = H * 0.42; // egri uçlar qançalik çiqadi
+const top = 4;
+const bot = H - 4;
+const cartouche = (k: number) =>
+  `M${f(x0 + k)},${f(top + k)} L${f(x1 - k)},${f(top + k)} ` +
+  `C${f(x1 + bulge * 0.35 - k)},${f(top + k)} ${f(x1 + bulge - k)},${f(mid - H * 0.18)} ${f(x1 + bulge - k)},${f(mid)} ` +
+  `C${f(x1 + bulge - k)},${f(mid + H * 0.18)} ${f(x1 + bulge * 0.35 - k)},${f(bot - k)} ${f(x1 - k)},${f(bot - k)} ` +
+  `L${f(x0 + k)},${f(bot - k)} ` +
+  `C${f(x0 - bulge * 0.35 + k)},${f(bot - k)} ${f(x0 - bulge + k)},${f(mid + H * 0.18)} ${f(x0 - bulge + k)},${f(mid)} ` +
+  `C${f(x0 - bulge + k)},${f(mid - H * 0.18)} ${f(x0 - bulge * 0.35 + k)},${f(top + k)} ${f(x0 + k)},${f(top + k)} Z`;
+
+// yon panellar: örtada rozetka, ikki yonida bittadan novda
+const panelW = x0 - bulge - 6;
+const rose = Math.min(H * 0.3, panelW * 0.18);
+const scroll = (cx: number, dir: 1 | -1) => {
+  const r = H * 0.2;
+  return (
+    `M${f(cx - dir * r * 1.6)},${f(mid)} C${f(cx - dir * r)},${f(mid - r * 1.7)} ${f(cx + dir * r * 0.8)},${f(mid - r * 1.5)} ${f(cx + dir * r * 0.6)},${f(mid - r * 0.3)} ` +
+    `M${f(cx - dir * r * 1.6)},${f(mid)} C${f(cx - dir * r)},${f(mid + r * 1.7)} ${f(cx + dir * r * 0.8)},${f(mid + r * 1.5)} ${f(cx + dir * r * 0.6)},${f(mid + r * 0.3)}`
+  );
+};
+const petals = (cx: number, cy: number, r: number) =>
+  Array.from({ length: 8 }, (_, i) => {
+    const a = (i * Math.PI) / 4;
+    const side = (s: number) => {
+      const b = a + s * 0.42;
+      return `${f(cx + Math.cos(b) * r * 0.55)},${f(cy + Math.sin(b) * r * 0.55)}`;
+    };
+    return `M${f(cx)},${f(cy)} Q${side(-1)} ${f(cx + Math.cos(a) * r)},${f(cy + Math.sin(a) * r)} Q${side(1)} ${f(cx)},${f(cy)} Z`;
+  });
+const sides = [false, true].map((mirror) => {
+  const cx = 6 + panelW / 2;
+  const x = (v: number) => (mirror ? W - v : v);
+  return {
+    scrolls: [scroll(x(cx - rose * 2.4), mirror ? -1 : 1), scroll(x(cx + rose * 2.4), mirror ? 1 : -1)],
+    cx: f(x(cx)),
+    petals: petals(x(cx), mid, rose),
+  };
+});
+---
+
+<div class="surah-banner">
+  <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} fill="none">
+    <rect x="0.75" y="0.75" width={W - 1.5} height={H - 1.5} rx={f(H * 0.12)} fill={ORN.fill} stroke={ORN.line} stroke-width="1.4" />
+    <rect x="3.2" y="3.2" width={f(W - 6.4)} height={f(H - 6.4)} rx={f(H * 0.09)} stroke={ORN.line} stroke-width="0.6" />
+    {sides.map((s) => (
+      <g>
+        {s.scrolls.map((d) => <path d={d} stroke={ORN.line} stroke-width="1" />)}
+        <circle cx={s.cx} cy={mid} r={f(rose * 1.08)} fill={ORN.light} stroke={ORN.line} stroke-width="0.8" />
+        {s.petals.map((d) => <path d={d} fill={ORN.accent} stroke={ORN.line} stroke-width="0.6" />)}
+        <circle cx={s.cx} cy={mid} r={f(rose * 0.2)} fill={ORN.line} />
+      </g>
+    ))}
+    <path d={cartouche(0)} fill={ORN.light} stroke={ORN.line} stroke-width="1.2" />
+    <path d={cartouche(2.5)} stroke={ORN.line} stroke-width="0.5" />
+  </svg>
+  <span class="surah-banner-name" dir="ltr" aria-label={name}>{glyph}</span>
+</div>
+
+<style>
+  .surah-banner {
+    position: relative;
+    align-self: stretch;
+    container-type: inline-size;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .surah-banner-name {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sura);
+    font-size: 7cqw;
+    line-height: 1;
+    color: #2e2a24;
+    white-space: nowrap;
+  }
+</style>

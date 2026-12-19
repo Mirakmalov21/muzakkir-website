@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+
+const links = [
+  { href: '#imkoniyatlar', label: 'Imkoniyatlar' },
+  { href: '#qanday', label: 'Qanday işlaydi' },
+  { href: '#savollar', label: 'Savollar' },
+];
+---
+
+<header class="header">
+  <a class="brand" href="#top">
+    <Image src={logo} alt="" height={50} densities={[1, 2, 3]} class="brand-mark" loading="eager" />
+    <span class="brand-name">Muzakkir</span>
+  </a>
+  <nav class="navlinks" aria-label="Asosiy menyu">
+    {links.map((l) => <a class="navlink" href={l.href}>{l.label}</a>)}
+  </nav>
+  <span class="navcta"><span class="navcta-dot" aria-hidden="true"></span>Tez kunda</span>
+</header>
+
+<style>
+  .header {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 32px;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 28px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    min-height: 48px;
+  }
+  .brand :global(.brand-mark) {
+    flex: none;
+    display: block;
+    width: auto;
+    height: 50px;
+  }
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 29px;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .navlinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 30px;
+    margin-left: auto;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .navlink {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 12px 0;
+  }
+  .navlink:hover {
+    color: var(--emerald);
+  }
+
+  .navcta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--paper-warm);
+    border: 1px solid #e8cf9c;
+    color: #6b4a0c;
+    font-weight: 700;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 16px;
+    border-radius: 999px;
+    min-height: 40px;
+    box-sizing: border-box;
+  }
+  .navcta-dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  @media (max-width: 640px) {
+    .navlinks,
+    .navcta {
+      display: none;
+    }
+  }
+</style>

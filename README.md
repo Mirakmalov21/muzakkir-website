@@ -1,0 +1,43 @@
+# Muzakkir — veb-sayt
+
+Muzakkir ilovasining "Tez kunda" holatidagi landing sahifasi. [Astro](https://astro.build) bilan yozilgan, natija — toza statik HTML/CSS (JavaScript yo‘q).
+
+Dizayn manbasi: "Muzakkir veb-sayti dizayni" kanvasi, "Bosh sahifa" artbordi
+(https://claude.ai/artifact/8cM5ZRf2fL3dhBAcrpm7CQ). Kanvasdagi `project/Main.dc.html` asosiy manba hisoblanadi.
+Sayt matnlari dizayndagidek yangi lotin alifbosida (ö, ğ, ş, ç).
+
+## Ishga tushirish
+
+```sh
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # dist/ papkasiga statik sayt
+npm run preview   # tayyor dist/ ni ko‘rish
+```
+
+## Tuzilma
+
+```text
+src/
+  site.ts                   nom, tavsif, aloqa pochtasi
+  styles/global.css         ranglar ("Tong ayvoni"), umumiy uslublar, animatsiyalar
+  layouts/BaseLayout.astro  <head>, meta, favicon, shriftlar
+  pages/index.astro         bosh sahifa: bo‘limlarni yig‘adi
+  components/               har bir bo‘lim alohida fayl
+  assets/                   Samarqand va vodiy rasmlari, logo (build paytida WebP ga aylanadi)
+public/                     favicon va apple-touch-icon
+```
+
+Shriftlar (DM Serif Display, Manrope, Amiri Quran) `@fontsource` paketlaridan saytning o‘zidan beriladi — Google Fonts'ga so‘rov ketmaydi.
+
+## Eslatmalar
+
+- Qur'on matnlari dizayndagi Unicode belgilar bilan aynan bir xil saqlangan (shadda va harakat tartibi, `ا` + `ٓ`). Tahrirlashda muharrir matnni NFC ga o‘tkazib yubormasligiga e'tibor bering: ko‘rinishi bir xil, lekin baytlari o‘zgaradi.
+- Aloqa pochtasi `src/site.ts` dagi `contactEmail` da: "Bizga yozing" va "Boğlaniş" shu manzilga olib boradi.
+
+## Oyat (Sulus) va naqş
+
+- `src/assets/oyat-sulus.svg` — Ğoşiya 21-oyati Sulus xattida, bitta qatorda. Harf şakllari, ulanişlar va «كر» ligaturasi macOS bilan keladigan **Diwan Thuluth** şriftidan olingan (CoreText orqali). Harakatlar qölda joylangan. Qayta yasaş: `tools/sulus/` (`swiftc shape.swift -o shape`, keyin `python3 line.py "$(cat params.json)"`).
+- Diwan Thuluth litsenziyasi Apple'niki: şriftni saytga qöyiş mumkin emas. SVG esa şriftdan çizilgan rasm. Sayt ommaga çiqişidan oldin buni tekşiring yoki xattotga buyurtma bering.
+- `src/assets/naqsh-yashil.svg` — oyat bölimi foni: bir rangli yaşil naqş (8 qirrali yulduz va xoç). Qayta yasaş: `python3 tools/naqsh/yashil.py src/assets/naqsh-yashil.svg`.
+- `public/fonts/sura_names.ttf` va `public/fonts/p1.woff2` — ilova işlatadigan mushaf bezak şriftlari, static.qurancdn.com dan (quran.com) yuklab olingan: sura nomi xattotlik glifi ("067surah") va KFGQPC v2 bismillahi (U+FC41..U+FC44). "Mushaf va tillar" kartasidagi sura sarlavhasi (`src/components/ornament/SurahBanner.astro`) ilovaning `SurahBanner` çizmasidan köçirilgan. Litsenziyasi hali tekşirilmagan.

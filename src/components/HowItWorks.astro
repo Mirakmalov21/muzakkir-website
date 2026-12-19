@@ -1,0 +1,281 @@
+---
+import CardTrim from './ornament/CardTrim.astro';
+
+const steps = [
+  { title: 'Surani tanlang', text: 'Bugungi vird yoki istalgan suradan oyatlar oraliğini belgilang.' },
+  { title: 'Yoddan öqing', text: 'Telefonni yoningizga qöying va odatdagidek tilovat qiling.' },
+  { title: 'Natijani köring', text: 'Har bir söz rang bilan belgilanadi; xato joyga bosib, töğrisini tinglaysiz.' },
+];
+
+const legend = [
+  { label: 'Töğri', line: '3px solid #103722' },
+  { label: 'Yaqin', line: '3px dotted #C98A1C' },
+  { label: 'Xato', line: '3px solid #B3261E' },
+  { label: 'Tuşib qolgan', line: '3px dashed #C9645B' },
+];
+import AyahMark from './ornament/AyahMark.astro';
+---
+
+<section id="qanday" class="how">
+  <div class="inner">
+    <div class="steps-col">
+      <div class="steps-head" data-reveal>
+        <p class="eyebrow">Qanday işlaydi</p>
+        <h2 class="section-title">Uç qadamda</h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step" data-reveal style={`--d:${120 + i * 140}ms`}>
+            {i < steps.length - 1 && <span class="step-line" aria-hidden="true"></span>}
+            <span class:list={['step-badge', { last: i === steps.length - 1 }]}>
+              <span class="tile" aria-hidden="true"></span>
+              <span class="tile tile-rot" aria-hidden="true"></span>
+              <span class="step-no">{i + 1}</span>
+            </span>
+            <div class="step-text">
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="result" data-reveal style="--d:150ms">
+      <CardTrim inset={10} radius={18} />
+      <div class="result-head">
+        <div class="result-title">
+          <span class="result-label">Natija</span>
+          <span class="result-name">Mulk · 1-oyat</span>
+        </div>
+        <div class="score" role="img" aria-label="Aniqlik 89%"><span>89%</span></div>
+      </div>
+      <p class="result-ayah" lang="ar" dir="rtl">
+        تَبَـٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ <span class="near">وَهُوَ</span> عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ <AyahMark n="١" />
+      </p>
+      <div class="legend">
+        {legend.map((l) => (
+          <span class="legend-item"><span class="legend-line" aria-hidden="true" style={`border-bottom:${l.line}`}></span>{l.label}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .how {
+    background: var(--paper);
+    border-top: 1px solid #eadbc6;
+    border-bottom: 1px solid #eadbc6;
+  }
+  .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 112px 32px;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 56px 72px;
+  }
+
+  .steps-head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .steps-col {
+    flex: 1 1 400px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .steps {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .step {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 30px;
+  }
+  .step:last-child {
+    padding-bottom: 0;
+  }
+  .step-line {
+    position: absolute;
+    left: 23px;
+    top: 54px;
+    bottom: 6px;
+    border-left: 1.5px dashed #d2ae6a;
+  }
+
+  /* Sakkiz qirrali yulduz: ikki kvadrat ustma-ust */
+  .step-badge {
+    position: relative;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tile {
+    position: absolute;
+    left: 9px;
+    top: 9px;
+    width: 30px;
+    height: 30px;
+    box-sizing: border-box;
+    border: 1.5px solid var(--gold);
+    background: #fff1d6;
+  }
+  .tile-rot {
+    transform: rotate(45deg);
+  }
+  .step-no {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 1;
+    color: #6b4300;
+  }
+  .step-badge.last .tile {
+    border-color: var(--emerald);
+    background: var(--emerald);
+  }
+  .step-badge.last .step-no {
+    color: var(--paper);
+  }
+
+  .step-text {
+    min-width: 0;
+    padding-top: 10px;
+  }
+  .step-text h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .step-text p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  /* Natija kartasi */
+  .result {
+    position: relative;
+    flex: 1.15 1 460px;
+    min-width: 0;
+    box-sizing: border-box;
+    background: #fffdf8;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 40px;
+    box-shadow: 0 40px 80px -48px rgba(16, 55, 34, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .result-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 20px;
+  }
+  .result-title {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .result-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-text);
+  }
+  .result-name {
+    font-family: var(--font-display);
+    font-size: 30px;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .score {
+    flex: none;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: conic-gradient(var(--emerald) 0% var(--score), var(--line) var(--score) 100%);
+    --score: 89%;
+    transition: --score 1.6s cubic-bezier(0.3, 0.6, 0.2, 1) 0.5s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .score span {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: #fffdf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 25px;
+    color: var(--emerald);
+  }
+  .result-ayah {
+    margin: 0;
+    font-family: var(--font-quran);
+    font-size: clamp(26px, 2.5vw, 35px);
+    line-height: 2.35;
+    text-align: center;
+    color: var(--ink);
+    word-spacing: 4px;
+  }
+  .near {
+    color: #9a5300;
+    text-decoration: underline dotted #c98a1c 3px;
+    text-underline-offset: 14px;
+  }
+  .legend {
+    margin-top: 6px;
+    padding-top: 22px;
+    border-top: 1px solid #eadbc6;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 26px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .legend-line {
+    width: 24px;
+  }
+
+  :global(.js) .result:not(.is-in) .score {
+    --score: 0%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .score {
+      transition: none;
+    }
+  }
+</style>

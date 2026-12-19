@@ -1,0 +1,72 @@
+---
+// Oyat raqami belgisi: halqa, ustida va ostida qanotli toj, tojda nuqta va ikki çiziqça.
+// Raqam halqa ičida (arabça raqamlar, masalan "١٢").
+interface Props {
+  n: string;
+}
+const { n } = Astro.props;
+
+// Toj yöli: s = 1 tepadagi, s = -1 pastdagi (vertikal aks).
+const cap = (s: number) => {
+  const p = (x: number, y: number) => `${x} ${y * s || 0}`;
+  return (
+    `M${p(0, -175)}C${p(8, -140)} ${p(92, -122)} ${p(132, -87)}` +
+    `C${p(115, -78)} ${p(98, -66)} ${p(84, -62)}` +
+    `C${p(74, -82)} ${p(22, -92)} ${p(0, -70)}` +
+    `C${p(-22, -92)} ${p(-74, -82)} ${p(-84, -62)}` +
+    `C${p(-98, -66)} ${p(-115, -78)} ${p(-132, -87)}` +
+    `C${p(-92, -122)} ${p(-8, -140)} ${p(0, -175)}Z`
+  );
+};
+const dashes = (s: number) => {
+  const p = (x: number, y: number) => `${x} ${y * s}`;
+  return `M${p(-66, -99)}Q${p(-48, -112)} ${p(-28, -115)}M${p(66, -99)}Q${p(48, -112)} ${p(28, -115)}`;
+};
+const ring = 'M126 0A126 126 0 1 1 -126 0A126 126 0 1 1 126 0ZM104 0A104 104 0 1 0 -104 0A104 104 0 1 0 104 0Z';
+---
+
+<span class="ayah-mark">
+  <svg aria-hidden="true" viewBox="-140 -182 280 364">
+    <g fill="#EBCB7A" stroke="currentColor" stroke-width="9" stroke-linejoin="round">
+      <path fill-rule="evenodd" d={ring} />
+      <path d={cap(1)} />
+      <path d={cap(-1)} />
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round">
+      <path d={dashes(1)} />
+      <path d={dashes(-1)} />
+    </g>
+    <circle cx="0" cy="-121" r="13" fill="currentColor" />
+    <circle cx="0" cy="121" r="13" fill="currentColor" />
+  </svg>
+  <span class="num">{n}</span>
+</span>
+
+<style>
+  .ayah-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 1.1em;
+    height: 1.43em;
+    margin-inline: 0.12em;
+    vertical-align: middle;
+    color: #6b4e0e;
+    line-height: 1;
+  }
+  .ayah-mark > * {
+    grid-area: 1 / 1;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .num {
+    position: relative;
+    top: -0.34em;
+    font-family: var(--font-quran);
+    font-size: 0.44em;
+    line-height: 1;
+  }
+</style>

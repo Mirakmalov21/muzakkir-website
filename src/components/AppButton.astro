@@ -1,0 +1,100 @@
+---
+// Ilovadagi katta asosiy tugma (app/src/components/ui.tsx → Button big primary):
+// yaşil fon, ičida ingiçka oltin ramka, ikki çetida yarim rozetka.
+import Rosette from './ornament/Rosette.astro';
+
+interface Props {
+  href: string;
+  class?: string;
+}
+
+const { href, class: className } = Astro.props;
+---
+
+<a class:list={['app-btn', className]} href={href}>
+  <span class="app-btn-frame" aria-hidden="true"></span>
+  <Rosette size={86} color="#FFE6A2" class="app-btn-rosette app-btn-rosette-l" />
+  <Rosette size={86} color="#FFE6A2" class="app-btn-rosette app-btn-rosette-r" />
+  <span class="app-btn-label"><slot /></span>
+</a>
+
+<style>
+  .app-btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0 60px;
+    box-sizing: border-box;
+    border-radius: 14px;
+    background: #255f39;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: 0 14px 28px -14px rgba(37, 95, 57, 0.75);
+    transition:
+      transform 0.17s ease,
+      background-color 0.17s ease;
+  }
+  .app-btn:hover {
+    color: #ffffff;
+    background: #1e5130;
+    transform: translateY(-2px);
+  }
+  .app-btn:active {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+
+  /* Ilovadagi Trim: 5px ičkarida, ingiçka oç-sariq ramka */
+  .app-btn-frame {
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(255, 230, 162, 0.27);
+    border-radius: 10px;
+    pointer-events: none;
+  }
+
+  /* Rozetkaning yarmi tugma ičida körinadi */
+  .app-btn :global(.app-btn-rosette) {
+    position: absolute;
+    top: 50%;
+    margin-top: -43px;
+    opacity: 0.4;
+    z-index: -1;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .app-btn :global(.app-btn-rosette-l) {
+    left: -47px;
+  }
+  .app-btn :global(.app-btn-rosette-r) {
+    right: -47px;
+  }
+  .app-btn:hover :global(.app-btn-rosette-l) {
+    transform: rotate(45deg);
+  }
+  .app-btn:hover :global(.app-btn-rosette-r) {
+    transform: rotate(-45deg);
+  }
+
+  .app-btn-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .app-btn,
+    .app-btn :global(.app-btn-rosette) {
+      transition: none;
+    }
+    .app-btn:hover :global(.app-btn-rosette-l),
+    .app-btn:hover :global(.app-btn-rosette-r) {
+      transform: none;
+    }
+  }
+</style>

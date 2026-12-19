@@ -1,0 +1,85 @@
+---
+// "Muzakkir" nomi qayerdan: Ğoşiya surasi, 21-oyat.
+// Oyat ramkasiz, to'g'ridan-to'g'ri naqşli fonda (dizayndagidek).
+// Oyat Sulus xattida, bitta qatorda: Diwan Thuluth harf şakllari (ulanişlar va كر ligaturasi şriftdan),
+// harakatlar qölda joylangan. Bitta SVG yöl; asl matn ekran öquvçilar uçun yaşirin <p> da.
+import sulus from '../assets/oyat-sulus.svg?raw';
+// Fon: bir rangli yaşil naqş (8 qirrali yulduz va xoç), tools/naqsh/yashil.py
+import naqsh from '../assets/naqsh-yashil.svg?url';
+---
+
+<section class="verse" aria-label="Nom haqida" style={`--naqsh:url(${naqsh})`}>
+  <div class="inner" data-reveal>
+    <svg aria-hidden="true" width="220" height="12" viewBox="0 0 220 12" fill="none"><path d="M0 6h94M126 6h94" stroke="#F4C36D" stroke-opacity=".55"></path><path d="M110 1l5 5-5 5-5-5z" fill="#F4C36D"></path></svg>
+    <p class="visually-hidden" lang="ar" dir="rtl">فَذَكِّرْ إِنَّمَآ أَنتَ مُذَكِّرٌۭ</p>
+    <div class="sulus" aria-hidden="true" set:html={sulus} />
+    <p class="meaning">«Bas, eslatgin, albatta, sen eslatuvçisan»</p>
+    <p class="ref">Ğoşiya surasi, 21-oyat</p>
+    <p class="about">«Muzakkir» — eslatuvçi. Ilova yodlaganlaringizni unutmaslikka, xatolarni vaqtida körişga yordam beradi.</p>
+  </div>
+</section>
+
+<style>
+  .verse {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--emerald-deep) var(--naqsh) center top / 104px 104px;
+    color: var(--ivory);
+  }
+
+  .inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 84px 32px 88px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    text-align: center;
+  }
+  .sulus {
+    width: min(100%, 600px);
+    margin: 4px 0 2px;
+    color: var(--gold-light);
+    filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.18));
+  }
+  .sulus :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .meaning {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.3;
+    color: var(--ivory);
+    text-wrap: balance;
+  }
+  .ref {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  @media (max-width: 640px) {
+    .verse {
+      background-size: 84px 84px;
+    }
+    .inner {
+      padding: 64px 20px 68px;
+    }
+  }
+  .about {
+    margin: 10px 0 0;
+    font-size: 16.5px;
+    line-height: 1.65;
+    color: #c6d9cc;
+    max-width: 600px;
+    text-wrap: pretty;
+  }
+</style>

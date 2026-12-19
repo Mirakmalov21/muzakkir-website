@@ -1,0 +1,30 @@
+---
+// 8 qirrali rozetka — ilovadagi app/src/components/Tong.tsx (Rosette) bilan bir xil şakl.
+interface Props {
+  size: number;
+  color?: string;
+  strokeWidth?: number;
+  class?: string;
+}
+
+const { size, color = '#BB8639', strokeWidth = 1.6, class: className } = Astro.props;
+const arms = Array.from({ length: 8 }, (_, i) => i * 45);
+---
+
+<svg
+  class:list={['rosette', className]}
+  width={size}
+  height={size}
+  viewBox="-81 -81 162 162"
+  aria-hidden="true"
+  focusable="false"
+>
+  {arms.map((deg) => (
+    <g transform={`rotate(${deg})`} fill="none" stroke={color} stroke-width={strokeWidth}>
+      <path pathLength="1" d="M-8 -19V-35Q-8 -44 0 -58Q8 -44 8 -35V-19L0 -11Z M-8 -35L-17 -41V-54Q-17 -61 -9 -66L0 -80L9 -66Q17 -61 17 -54V-41L8 -35" />
+      <path pathLength="1" d="M0 -59Q-10 -58 -9 -51Q-9 -46 -4 -48Q-2 -49 -4 -51M0 -59Q10 -58 9 -51Q9 -46 4 -48Q2 -49 4 -51" />
+      <path class="rosette-fill" d="M0 -26Q-8 -34 0 -45Q8 -34 0 -26ZM0 -60Q-5 -64 0 -71Q5 -64 0 -60Z" fill={color} opacity="0.62" />
+      <path pathLength="1" transform="rotate(22.5)" d="M0 -21L-7 -28L0 -44L7 -28ZM0 -44V-72M-5 -57Q0 -67 0 -76Q0 -67 5 -57" />
+    </g>
+  ))}
+</svg>
