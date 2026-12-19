@@ -15,6 +15,24 @@ npm run build     # dist/ papkasiga statik sayt
 npm run preview   # tayyor dist/ ni ko‘rish
 ```
 
+## Deploy (muzakkir.uz)
+
+Sayt GitHub Actions orqali avtomatik deploy bo'ladi: pipeline `.github/workflows/deploy.yml` faylida yozilgan.
+
+- `main` ga merge yoki push bo'lganda sayt build qilinadi va muzakkir.uz ga chiqadi. Odatda 1–2 daqiqa ketadi.
+- Pull request ochilganda sayt faqat build qilinadi, deploy bo'lmaydi. Xato bo'lsa, merge'dan oldin ko'rinadi.
+- Pipeline holati GitHub'dagi repo sahifasining **Actions** bo'limida ko'rinadi. U yerdan "Run workflow" bilan qo'lda ham ishga tushirsa bo'ladi.
+
+Odatiy ish tartibi:
+
+```sh
+git switch -c yangi-ozgarish      # yangi branch
+# ... fayllarni o'zgartirish ...
+git commit -am "Nima o'zgardi"
+git push -u origin yangi-ozgarish
+gh pr create --fill               # pull request, keyin GitHub'da Merge
+```
+
 ## Tuzilma
 
 ```text
