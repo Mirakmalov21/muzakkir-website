@@ -1,12 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
+import LangSwitch from './LangSwitch.astro';
+import { useT } from '../i18n';
+const { t } = useT(Astro.url);
 
-const links = [
-  { href: '#imkoniyatlar', label: 'Imkoniyatlar' },
-  { href: '#qanday', label: 'Qanday işlaydi' },
-  { href: '#savollar', label: 'Savollar' },
-];
+const hrefs = ['#imkoniyatlar', '#qanday', '#savollar'];
+const links = t.header.nav.map((label, i) => ({ href: hrefs[i], label }));
 ---
 
 <header class="header">
@@ -14,10 +14,11 @@ const links = [
     <Image src={logo} alt="" height={50} densities={[1, 2, 3]} class="brand-mark" loading="eager" />
     <span class="brand-name">Muzakkir</span>
   </a>
-  <nav class="navlinks" aria-label="Asosiy menyu">
+  <nav class="navlinks" aria-label={t.header.navLabel}>
     {links.map((l) => <a class="navlink" href={l.href}>{l.label}</a>)}
   </nav>
-  <span class="navcta"><span class="navcta-dot" aria-hidden="true"></span>Tez kunda</span>
+  <LangSwitch />
+  <span class="navcta"><span class="navcta-dot" aria-hidden="true"></span>{t.header.soon}</span>
 </header>
 
 <style>
@@ -48,7 +49,7 @@ const links = [
     height: 50px;
   }
   .brand-name {
-    font-family: var(--font-display);
+    font-family: var(--font-brand);
     font-size: 29px;
     line-height: 1;
     color: var(--ink);
@@ -58,7 +59,7 @@ const links = [
     display: flex;
     flex-wrap: wrap;
     gap: 0 30px;
-    margin-left: auto;
+    margin-inline-start: auto;
     font-weight: 600;
     font-size: 15px;
   }
@@ -99,6 +100,10 @@ const links = [
     .navlinks,
     .navcta {
       display: none;
+    }
+    /* Telefonda menyu yaşirin: til almaştirgiç öng çetga suriladi */
+    .header > :global(.langsw) {
+      margin-inline-start: auto;
     }
   }
 </style>

@@ -1,23 +1,17 @@
 ---
 import { mailto } from '../site';
+import { useT } from '../i18n';
+const { t } = useT(Astro.url);
 
-const faq = [
-  { q: 'Ilova pullikmi?', a: 'Beta davomida bepul. Narxlar haqida keyinroq xabar beramiz.' },
-  { q: 'Internet kerakmi?', a: 'Ha, tilovatni tekşiriş uçun internet aloqasi kerak.' },
-  {
-    q: 'Tajvid xatolarini ham tekşiradimi?',
-    a: 'Hozirça ilova sözlarni tekşiradi: adaşiş, tuşirib qoldiriş va qöşimça söz.',
-  },
-  { q: 'Ilova qaçon çiqadi?', a: 'Tez kunda. iPhone va Android uçun bir vaqtda çiqadi.' },
-];
+const faq = t.faq.items;
 ---
 
 <section id="savollar" class="faq">
   <div class="intro" data-reveal>
-    <h2 class="section-title">Savollar</h2>
+    <h2 class="section-title">{t.faq.title}</h2>
     <p class="ask">
-      Boşqa savolingiz bormi?{' '}
-      {mailto ? <a href={mailto}>Bizga yozing</a> : <span class="ask-link">Bizga yozing</span>}
+      {t.faq.ask}{' '}
+      {mailto ? <a href={mailto}>{t.faq.write}</a> : <span class="ask-link">{t.faq.write}</span>}
     </p>
   </div>
   <div class="list" data-reveal style="--d:120ms">

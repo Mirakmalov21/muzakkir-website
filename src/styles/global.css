@@ -33,11 +33,41 @@
   --ivory: #fff6e8;
   --line: #e7d8c5;
 
-  --font-display: 'DM Serif Display', Georgia, serif;
-  --font-sans: 'Manrope Variable', Manrope, system-ui, sans-serif;
+  /* Lotin — DM Serif / Manrope; kirill sarlavhalar — Source Serif 4; arabça — Amiri / IBM Plex Sans Arabic.
+     Brauzer har bir harfni ro'yxatdagi birinçi mos şriftdan oladi. */
+  --font-display: 'DM Serif Display', 'Source Serif 4 Variable', 'Amiri', Georgia, serif;
+  --font-sans: 'Manrope Variable', Manrope, 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  /* Logodagi "Muzakkir" yozuvi har doim DM Serif'da */
+  --font-brand: 'DM Serif Display', Georgia, serif;
+  --display-weight: 400;
   --font-quran: 'Amiri Quran', serif;
   --font-sura: 'Muzakkir Sura Names';
   --font-basmala: 'Muzakkir Basmala';
+}
+
+/* ── Tillar ─────────────────────────────────────────────
+   Rus tili: sarlavhalar Source Serif 4 da (DM Serif şundan yasalgan, lekin kirill harflari yöq).
+   Qalinligi DM Serif'ga yaqin bölişi uçun 650. */
+html[lang='ru'] {
+  --font-display: 'Source Serif 4 Variable', Georgia, serif;
+  --display-weight: 650;
+}
+/* Arab tili: öngdan çapga (dir="rtl" BaseLayout'da). Sarlavhalar Amiri, matn IBM Plex Sans Arabic.
+   Arab yozuvida harflar orasini oçib bölmaydi va qiya (italik) yozuv işlatilmaydi. */
+html[lang='ar'] {
+  --font-display: 'Amiri', 'DM Serif Display', serif;
+  --font-sans: 'IBM Plex Sans Arabic', 'Manrope Variable', system-ui, sans-serif;
+  --display-weight: 700;
+}
+html[lang='ar'] body * {
+  letter-spacing: normal !important;
+}
+html[lang='ar'] .title-accent {
+  font-style: normal !important;
+}
+/* Amiri'ning harflari baland: qatorlar orasi kengroq böladi */
+html[lang='ar'] :is(h1, h2, h3) {
+  line-height: 1.45 !important;
 }
 
 html {
@@ -93,7 +123,7 @@ a:hover {
 .section-title {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--display-weight);
   font-size: clamp(36px, 3.75vw, 54px);
   line-height: 1.06;
   letter-spacing: -0.01em;

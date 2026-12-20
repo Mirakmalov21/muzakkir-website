@@ -2,6 +2,8 @@
 import HeroStage from './HeroStage.astro';
 import AppButton from './AppButton.astro';
 import Rosette from './ornament/Rosette.astro';
+import { useT } from '../i18n';
+const { t } = useT(Astro.url);
 ---
 
 <section id="top" class="hero">
@@ -10,19 +12,18 @@ import Rosette from './ornament/Rosette.astro';
   </div>
   <div class="hero-inner">
     <div class="copy">
-      <p class="badge anim rise" style="--d:0ms"><span class="badge-dot anim pulse" aria-hidden="true"></span>Tez kunda</p>
+      <p class="badge anim rise" style="--d:0ms"><span class="badge-dot anim pulse" aria-hidden="true"></span>{t.hero.badge}</p>
       <h1 class="title anim rise" style="--d:90ms">
-        <span class="title-line">Qur’onni yoddan öqing.</span>{' '}
-        <span class="title-line title-accent">Muzakkir tinglab, tekşiradi.</span>
+        <span class="title-line">{t.hero.title}</span>{' '}
+        <span class="title-line title-accent">{t.hero.titleAccent}</span>
       </h1>
       <p class="lead anim rise" style="--d:180ms">
-        Yodlagan suralaringizni ovoz çiqarib öqing — ilova har bir sözni oyat matni bilan soliştiradi
-        va adaşgan, tuşirib qoldirgan yoki takrorlagan joylaringizni körsatadi.
+        {t.hero.lead}
       </p>
       <div class="actions anim rise" style="--d:270ms">
         <AppButton href="#qanday">
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.5"></circle><path d="M8.3 6.9v6.2l5-3.1z"></path></svg>
-          Qanday işlaydi
+          {t.hero.cta}
         </AppButton>
       </div>
     </div>
@@ -53,7 +54,7 @@ import Rosette from './ornament/Rosette.astro';
     position: absolute;
     z-index: -1;
     top: 0;
-    left: max(-300px, calc(50% - 880px));
+    inset-inline-start: max(-300px, calc(50% - 880px));
     width: 560px;
     height: 560px;
     opacity: 0.1;
@@ -107,7 +108,7 @@ import Rosette from './ornament/Rosette.astro';
   .title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: var(--display-weight);
     font-size: clamp(42px, 4.9vw, 70px);
     line-height: 1.04;
     letter-spacing: -0.01em;

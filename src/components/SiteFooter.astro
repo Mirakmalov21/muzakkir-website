@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import logoDark from '../assets/logo-tungi.png';
 import { mailto, site } from '../site';
+import { useT } from '../i18n';
+const { t } = useT(Astro.url);
 ---
 
 <footer class="footer">
@@ -9,10 +11,10 @@ import { mailto, site } from '../site';
     <div class="brand">
       <Image src={logoDark} alt="" height={40} densities={[1, 2, 3]} class="footer-mark" />
       <span class="name">Muzakkir</span>
-      <span>· Qur’on yodlaş ilovasi</span>
+      <span>{t.footer.tagline}</span>
     </div>
-    <nav class="links" aria-label="Quyi menyu">
-      {mailto ? <a class="footlink" href={mailto}>Boğlaniş</a> : <span class="footlink">Boğlaniş</span>}
+    <nav class="links" aria-label={t.footer.navLabel}>
+      {mailto ? <a class="footlink" href={mailto}>{t.footer.contact}</a> : <span class="footlink">{t.footer.contact}</span>}
       <span>© {site.year} Muzakkir</span>
     </nav>
   </div>
@@ -48,7 +50,7 @@ import { mailto, site } from '../site';
     height: 40px;
   }
   .name {
-    font-family: var(--font-display);
+    font-family: var(--font-brand);
     font-size: 24px;
     line-height: 1;
     color: var(--ivory);

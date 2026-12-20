@@ -1,6 +1,8 @@
 ---
 // "Imkoniyatlar": törtta kartoçka (2 + 2, kenglik nisbati 7:5 va 5:7).
 import CardTrim from './ornament/CardTrim.astro';
+import { useT, LANG_INFO } from '../i18n';
+const { t, lang } = useT(Astro.url);
 
 // "Yozib tekşiriş" kartasidagi ovoz tölqini: har törtinçisi oltin rangda.
 const waveHeights = [
@@ -11,14 +13,17 @@ const waveHeights = [
 const chips = [58, 44, 50, 62, 38, 44, 34, 50, 58];
 const nearChip = 4;
 
-const ratings = [
-  { label: 'Unutdim', bg: '#FCE4DB', fg: '#8E2A1E' },
-  { label: 'Qiyin', bg: '#F8E6BE', fg: '#6B4300' },
-  { label: 'Yaxşi', bg: '#DCEBD5', fg: '#1F5631' },
-  { label: 'Oson', bg: '#255F39', fg: '#FFFBF5' },
+const ratingColors = [
+  { bg: '#FCE4DB', fg: '#8E2A1E' },
+  { bg: '#F8E6BE', fg: '#6B4300' },
+  { bg: '#DCEBD5', fg: '#1F5631' },
+  { bg: '#255F39', fg: '#FFFBF5' },
 ];
+const ratings = t.features.review.ratings.map((label, i) => ({ label, ...ratingColors[i] }));
 
+// Ilova tillari (öz nomlari bilan). Sahifa tilidagisi belgilanadi; ilovada arabça yöq — unda özbekça.
 const languages = ['Özbekça', 'Ўзбекча', 'Русский', 'English'];
+const activeLang = Math.max(0, languages.indexOf(LANG_INFO[lang].name));
 import AyahMark from './ornament/AyahMark.astro';
 import SurahBanner from './ornament/SurahBanner.astro';
 ---
@@ -26,27 +31,27 @@ import SurahBanner from './ornament/SurahBanner.astro';
 <section id="imkoniyatlar" class="features">
   <div class="head" data-reveal>
     <div class="head-title">
-      <p class="eyebrow">Imkoniyatlar</p>
-      <h2 class="section-title">Hofizlik yölidagi hamroh</h2>
+      <p class="eyebrow">{t.features.eyebrow}</p>
+      <h2 class="section-title">{t.features.title}</h2>
     </div>
-    <p class="head-lead">Yangi oyat yodlaşdan tortib eskisini takrorlaşgaça — hammasi bitta ilovada.</p>
+    <p class="head-lead">{t.features.lead}</p>
   </div>
 
   <div class="grid">
     <!-- 1. Jonli tekşiruv -->
     <article class="card card-wide card-dark" data-reveal>
       <div class="card-text">
-        <h3 class="card-title card-title-lg">Jonli tekşiruv</h3>
-        <p class="card-body">Öqiyotganingizda sözlar mushaf sahifasida birma-bir belgilanib boradi — qayerda adaşganingizni şu zahoti körasiz.</p>
+        <h3 class="card-title card-title-lg">{t.features.live.title}</h3>
+        <p class="card-body">{t.features.live.body}</p>
       </div>
       <div class="live-demo" aria-hidden="true">
         <p class="live-ayah" lang="ar" dir="rtl">
           إِنَّ ٱلَّذِينَ يَخْشَوْنَ <span class="live-wrong">رَبَّهُم</span> بِٱلْغَيْبِ لَهُم مَّغْفِرَةٌۭ وَأَجْرٌۭ كَبِيرٌۭ <AyahMark n="١٢" />
         </p>
         <div class="live-status">
-          <span class="live-rec"><span class="live-rec-dot anim pulse"></span>Tinglanmoqda</span>
+          <span class="live-rec"><span class="live-rec-dot anim pulse"></span>{t.features.live.listening}</span>
           <span class="live-time" data-ticker="18">00:18</span>
-          <span class="live-count">9 sözdan 9 tasi</span>
+          <span class="live-count">{t.features.live.count}</span>
         </div>
       </div>
     </article>
@@ -69,8 +74,8 @@ import SurahBanner from './ornament/SurahBanner.astro';
         </div>
       </div>
       <div class="card-text">
-        <h3 class="card-title">Yozib tekşiriş</h3>
-        <p class="card-body">Suradan bir neçta oyatni yozib yuboring: ilova har bir söz böyiça natija va aniqlik foizini beradi.</p>
+        <h3 class="card-title">{t.features.record.title}</h3>
+        <p class="card-body">{t.features.record.body}</p>
       </div>
     </article>
 
@@ -79,17 +84,17 @@ import SurahBanner from './ornament/SurahBanner.astro';
       <CardTrim inset={8} radius={20} />
       <div class="demo demo-review" aria-hidden="true">
         <div class="progress">
-          <span class="progress-label">4 tadan 2-si</span>
+          <span class="progress-label">{t.features.review.progress}</span>
           <span class="progress-track"><span></span></span>
         </div>
-        <span class="review-q">Qançalik yaxşi esladingiz?</span>
+        <span class="review-q">{t.features.review.question}</span>
         <div class="ratings">
           {ratings.map((r) => <span style={`background:${r.bg};color:${r.fg}`}>{r.label}</span>)}
         </div>
       </div>
       <div class="card-text">
-        <h3 class="card-title">Muroja’a jadvali</h3>
-        <p class="card-body">Qaysi oyatni qaçon takrorlaş kerakligini ilova özi eslatadi — unutila boşlagan joylar birinçi navbatda.</p>
+        <h3 class="card-title">{t.features.review.title}</h3>
+        <p class="card-body">{t.features.review.body}</p>
       </div>
     </article>
 
@@ -102,12 +107,12 @@ import SurahBanner from './ornament/SurahBanner.astro';
           <p class="basmala" dir="rtl" aria-label="بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ">{"\uFC41 \uFC42 \uFC43 \uFC44"}</p>
         </div>
         <div class="langs">
-          {languages.map((l, i) => <span class:list={['lang', { 'lang-on': i === 0 }]}>{l}</span>)}
+          {languages.map((l, i) => <span class:list={['lang', { 'lang-on': i === activeLang }]}>{l}</span>)}
         </div>
       </div>
       <div class="card-text">
-        <h3 class="card-title card-title-lg">Mushaf va tillar</h3>
-        <p class="card-body">Madina mushafi sahifalari, qorilar tilovati. Ilova özbek (lotin va kirill), rus va ingliz tillarida.</p>
+        <h3 class="card-title card-title-lg">{t.features.mushaf.title}</h3>
+        <p class="card-body">{t.features.mushaf.body}</p>
       </div>
     </article>
   </div>
@@ -194,7 +199,7 @@ import SurahBanner from './ornament/SurahBanner.astro';
   .card-title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: var(--display-weight);
     font-size: 28px;
     line-height: 1.1;
     color: var(--ink);
@@ -266,6 +271,7 @@ import SurahBanner from './ornament/SurahBanner.astro';
   .live-time {
     font-variant-numeric: tabular-nums;
     font-family: var(--font-display);
+    font-weight: var(--display-weight);
     font-size: 20px;
     line-height: 1;
     color: var(--ink);

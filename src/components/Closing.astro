@@ -2,6 +2,8 @@
 import { Image, getImage } from 'astro:assets';
 import logo from '../assets/logo.png';
 import vodiy from '../assets/vodiy.jpg';
+import { useT } from '../i18n';
+const { t } = useT(Astro.url);
 
 const land = await getImage({ src: vodiy, width: 1774, format: 'webp', quality: 78 });
 ---
@@ -9,9 +11,9 @@ const land = await getImage({ src: vodiy, width: 1774, format: 'webp', quality: 
 <section id="yuklab" class="closing" style={`--land: url(${land.src})`}>
   <div class="closing-body" data-reveal>
     <Image src={logo} alt="" height={76} densities={[1, 2, 3]} class="closing-mark" />
-    <h2 class="closing-title">Bugungi virdingizni Muzakkir bilan öqing</h2>
+    <h2 class="closing-title">{t.closing.title}</h2>
     <p class="soon">
-    <span class="diamond" aria-hidden="true"></span>Tez kunda<span class="diamond" aria-hidden="true"></span>
+    <span class="diamond" aria-hidden="true"></span>{t.closing.soon}<span class="diamond" aria-hidden="true"></span>
     </p>
   </div>
 </section>
@@ -55,7 +57,7 @@ const land = await getImage({ src: vodiy, width: 1774, format: 'webp', quality: 
   .closing-title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: var(--display-weight);
     font-size: clamp(36px, 4.3vw, 62px);
     line-height: 1.06;
     letter-spacing: -0.01em;

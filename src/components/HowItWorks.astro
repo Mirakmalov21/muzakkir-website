@@ -1,18 +1,12 @@
 ---
 import CardTrim from './ornament/CardTrim.astro';
+import { useT } from '../i18n';
+const { t } = useT(Astro.url);
 
-const steps = [
-  { title: 'Surani tanlang', text: 'Bugungi vird yoki istalgan suradan oyatlar oraliğini belgilang.' },
-  { title: 'Yoddan öqing', text: 'Telefonni yoningizga qöying va odatdagidek tilovat qiling.' },
-  { title: 'Natijani köring', text: 'Har bir söz rang bilan belgilanadi; xato joyga bosib, töğrisini tinglaysiz.' },
-];
+const steps = t.how.steps;
 
-const legend = [
-  { label: 'Töğri', line: '3px solid #103722' },
-  { label: 'Yaqin', line: '3px dotted #C98A1C' },
-  { label: 'Xato', line: '3px solid #B3261E' },
-  { label: 'Tuşib qolgan', line: '3px dashed #C9645B' },
-];
+const legendLines = ['3px solid #103722', '3px dotted #C98A1C', '3px solid #B3261E', '3px dashed #C9645B'];
+const legend = t.how.legend.map((label, i) => ({ label, line: legendLines[i] }));
 import AyahMark from './ornament/AyahMark.astro';
 ---
 
@@ -20,8 +14,8 @@ import AyahMark from './ornament/AyahMark.astro';
   <div class="inner">
     <div class="steps-col">
       <div class="steps-head" data-reveal>
-        <p class="eyebrow">Qanday işlaydi</p>
-        <h2 class="section-title">Uç qadamda</h2>
+        <p class="eyebrow">{t.how.eyebrow}</p>
+        <h2 class="section-title">{t.how.title}</h2>
       </div>
       <ol class="steps">
         {steps.map((s, i) => (
@@ -45,10 +39,10 @@ import AyahMark from './ornament/AyahMark.astro';
       <CardTrim inset={10} radius={18} />
       <div class="result-head">
         <div class="result-title">
-          <span class="result-label">Natija</span>
-          <span class="result-name">Mulk · 1-oyat</span>
+          <span class="result-label">{t.how.result}</span>
+          <span class="result-name">{t.how.resultName}</span>
         </div>
-        <div class="score" role="img" aria-label="Aniqlik 89%"><span>89%</span></div>
+        <div class="score" role="img" aria-label={t.how.accuracy}><span>89%</span></div>
       </div>
       <p class="result-ayah" lang="ar" dir="rtl">
         تَبَـٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ <span class="near">وَهُوَ</span> عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ <AyahMark n="١" />
@@ -110,10 +104,10 @@ import AyahMark from './ornament/AyahMark.astro';
   }
   .step-line {
     position: absolute;
-    left: 23px;
+    inset-inline-start: 23px;
     top: 54px;
     bottom: 6px;
-    border-left: 1.5px dashed #d2ae6a;
+    border-inline-start: 1.5px dashed #d2ae6a;
   }
 
   /* Sakkiz qirrali yulduz: ikki kvadrat ustma-ust */
@@ -128,7 +122,7 @@ import AyahMark from './ornament/AyahMark.astro';
   }
   .tile {
     position: absolute;
-    left: 9px;
+    inset-inline-start: 9px;
     top: 9px;
     width: 30px;
     height: 30px;
@@ -142,6 +136,7 @@ import AyahMark from './ornament/AyahMark.astro';
   .step-no {
     position: relative;
     font-family: var(--font-display);
+    font-weight: var(--display-weight);
     font-size: 20px;
     line-height: 1;
     color: #6b4300;
@@ -208,6 +203,7 @@ import AyahMark from './ornament/AyahMark.astro';
   }
   .result-name {
     font-family: var(--font-display);
+    font-weight: var(--display-weight);
     font-size: 30px;
     line-height: 1.1;
     color: var(--ink);
@@ -233,6 +229,7 @@ import AyahMark from './ornament/AyahMark.astro';
     align-items: center;
     justify-content: center;
     font-family: var(--font-display);
+    font-weight: var(--display-weight);
     font-size: 25px;
     color: var(--emerald);
   }

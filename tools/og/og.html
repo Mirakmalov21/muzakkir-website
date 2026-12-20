@@ -4,12 +4,15 @@
   yaşil naqş fon, Sulus oyat, logo va bosh ekran sarlavhasi.
   Qayta yasaş: tools/og/render.sh  →  public/og.png
 -->
-<html lang="uz">
+<html lang="<!--LANG-->" dir="<!--DIR-->">
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="../../node_modules/@fontsource/dm-serif-display/400.css">
 <link rel="stylesheet" href="../../node_modules/@fontsource/dm-serif-display/400-italic.css">
 <link rel="stylesheet" href="../../node_modules/@fontsource-variable/manrope/index.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/source-serif-4/opsz.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/source-serif-4/opsz-italic.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/amiri/700.css">
 <style>
   html, body { margin: 0; }
   .card {
@@ -66,6 +69,11 @@
     color: #fff6e8;
   }
   h1 em { display: block; font-style: italic; color: #f4c36d; }
+  /* Saytdagidek: rus tilida Source Serif 4 (650), arabçada Amiri (qiya emas) */
+  html[lang='ru'] h1 { font-family: 'Source Serif 4 Variable', serif; font-weight: 650; }
+  html[lang='ar'] h1 { font-family: 'Amiri', serif; font-weight: 700; line-height: 1.35; font-size: 60px; letter-spacing: 0; }
+  html[lang='ar'] h1 em { font-style: normal; }
+  .brand { direction: ltr; }
   .url {
     position: absolute;
     bottom: 34px;
@@ -81,7 +89,7 @@
   <div class="card">
     <div class="brand"><img src="../../src/assets/logo-tungi.png" alt=""><span>Muzakkir</span></div>
     <div class="sulus"><!--SULUS--></div>
-    <h1>Qur’onni yoddan öqing.<em>Muzakkir tinglab, tekşiradi.</em></h1>
+    <h1><!--TITLE--><em><!--ACCENT--></em></h1>
     <div class="url">muzakkir.uz</div>
   </div>
 </body>

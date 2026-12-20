@@ -33,6 +33,17 @@ git push -u origin yangi-ozgarish
 gh pr create --fill               # pull request, keyin GitHub'da Merge
 ```
 
+## Tillar
+
+Sayt to‘rt tilda: o‘zbekcha `/` (asosiy), inglizcha `/en/`, ruscha `/ru/`, arabcha `/ar/` (o‘ngdan chapga).
+
+- Barcha matnlar `src/i18n/` da: `uz.ts` asosiy jadval, `en.ts`, `ru.ts`, `ar.ts` aynan shu shaklda. Matnni o‘zgartirish uchun komponentga emas, shu fayllarga yoziladi.
+- Ilovadagi atamalar (Live check, Живая проверка, Forgot/Hard/Good/Easy…) `app/src/lib/i18n/` dagi tarjimalar bilan bir xil.
+- Til sahifa manzilidan aniqlanadi (`useT(Astro.url)`); sahifa fayllari `src/pages/{en,ru,ar}/index.astro` bir xil `HomePage` ni chiqaradi.
+- Shriftlar: lotin — DM Serif Display / Manrope; ruscha sarlavhalar — Source Serif 4 (DM Serif shundan yasalgan, unda kirill yo‘q); arabcha — Amiri / IBM Plex Sans Arabic. Hammasi OFL, saytning o‘zidan beriladi.
+- Arabcha sahifada `dir="rtl"`: joylashuv uchun `left/right` o‘rniga `inset-inline-start/end` ishlatiladi, shunda o‘zi o‘giriladi.
+- Google uchun har sahifada `hreflang` havolalari va `sitemap.xml` da to‘rtala manzil bor. Har til uchun alohida ulashish rasmi: `public/og.jpg`, `og-en.jpg`, `og-ru.jpg`, `og-ar.jpg` (`sh tools/og/render.sh`).
+
 ## Tuzilma
 
 ```text
@@ -40,7 +51,8 @@ src/
   site.ts                   nom, tavsif, aloqa pochtasi
   styles/global.css         ranglar ("Tong ayvoni"), umumiy uslublar, animatsiyalar
   layouts/BaseLayout.astro  <head>, meta, favicon, shriftlar, silliq scroll (Lenis)
-  pages/index.astro         bosh sahifa: bo‘limlarni yig‘adi
+  i18n/                     to‘rt tilning matnlari (uz, en, ru, ar)
+  pages/                    / , /en/, /ru/, /ar/ — hammasi components/HomePage.astro
   components/               har bir bo‘lim alohida fayl
   assets/                   Samarqand va vodiy rasmlari, logo (build paytida WebP ga aylanadi)
 public/                     favicon va apple-touch-icon

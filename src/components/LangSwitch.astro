@@ -1,0 +1,103 @@
+---
+// Til almaştirgiç: sarlavhada, telefonda ham körinadi. JS'siz ham işlaydi (<details>).
+import { useT, LANGS, LANG_INFO, homePath } from '../i18n';
+const { t, lang } = useT(Astro.url);
+---
+
+<details class="langsw">
+  <summary aria-label={`${t.header.language}: ${LANG_INFO[lang].name}`}>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"></circle><path d="M2 10h16M10 2c2.4 2.3 3.6 5 3.6 8s-1.2 5.7-3.6 8c-2.4-2.3-3.6-5-3.6-8S7.6 4.3 10 2z"></path></svg>
+    <span>{LANG_INFO[lang].short}</span>
+    <svg class="langsw-chev" aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.5 5 6.5l3-3"></path></svg>
+  </summary>
+  <ul class="langsw-menu">
+    {LANGS.map((l) => (
+      <li>
+        <a href={homePath(l)} hreflang={l} lang={l} dir={LANG_INFO[l].dir} aria-current={l === lang ? 'page' : undefined}>
+          {LANG_INFO[l].name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<script>
+  // Menyu tashqarisiga bosilsa yoki Esc bosilsa yopiladi
+  const sw = document.querySelector<HTMLDetailsElement>('.langsw');
+  if (sw) {
+    document.addEventListener('click', (e) => {
+      if (sw.open && !sw.contains(e.target as Node)) sw.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sw.open) {
+        sw.open = false;
+        sw.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .langsw {
+    position: relative;
+  }
+  summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    border-color: #d2ae6a;
+  }
+  .langsw-chev {
+    transition: transform 0.25s ease;
+  }
+  .langsw[open] .langsw-chev {
+    transform: rotate(180deg);
+  }
+  .langsw-menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 8px);
+    inset-inline-end: 0;
+    min-width: 168px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 14px 34px -12px rgba(16, 55, 34, 0.28);
+  }
+  .langsw-menu a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .langsw-menu a:hover {
+    background: var(--cream);
+  }
+  .langsw-menu a[aria-current] {
+    color: var(--emerald);
+    background: var(--paper-warm);
+  }
+</style>

@@ -4,6 +4,16 @@ import '@fontsource-variable/manrope/wght.css';
 import '@fontsource/dm-serif-display/400.css';
 import '@fontsource/dm-serif-display/400-italic.css';
 import '@fontsource/amiri-quran/400.css';
+// Rus tili: DM Serif'da kirill yöq — kirill harflari Source Serif 4 dan (DM Serif şundan yasalgan).
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+// Arab tili: sarlavhalar Amiri, matn IBM Plex Sans Arabic. Faqat arabça harflar bor sahifada yuklanadi.
+import '@fontsource/amiri/400.css';
+import '@fontsource/amiri/700.css';
+import '@fontsource/ibm-plex-sans-arabic/400.css';
+import '@fontsource/ibm-plex-sans-arabic/500.css';
+import '@fontsource/ibm-plex-sans-arabic/600.css';
+import '@fontsource/ibm-plex-sans-arabic/700.css';
 import 'lenis/dist/lenis.css';
 import '../styles/global.css';
 
@@ -11,17 +21,20 @@ import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-
 import serifLatin from '@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2?url';
 
 import { site } from '../site';
+import { useT, LANGS, LANG_INFO, homePath } from '../i18n';
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const { title = site.title, description = site.description } = Astro.props;
+const { lang, t, info } = useT(Astro.url);
+const { title = t.meta.title, description = t.meta.description } = Astro.props;
+const ogImage = new URL(info.ogImage, Astro.site);
 ---
 
 <!doctype html>
-<html lang="uz">
+<html lang={lang} dir={info.dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,6 +43,9 @@ const { title = site.title, description = site.description } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <!-- Boşqa tildagi nusxalar (Google uçun) -->
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(homePath(l), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
     <meta name="theme-color" content="#FCF5ED" />
 
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -43,18 +59,19 @@ const { title = site.title, description = site.description } = Astro.props;
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:locale" content="uz_UZ" />
+    <meta property="og:locale" content={info.ogLocale} />
+    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={LANG_INFO[l].ogLocale} />)}
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
-    <!-- Ulaşiş rasmi: tools/og/render.sh bilan yasaladi -->
-    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+    <!-- Ulaşiş rasmi (har til uçun alohida): tools/og/render.sh bilan yasaladi -->
+    <meta property="og:image" content={ogImage} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Muzakkir — Qur’onni yoddan öqing. Muzakkir tinglab, tekşiradi." />
+    <meta property="og:image:alt" content={t.meta.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL('/og.jpg', Astro.site)} />
+    <meta name="twitter:image" content={ogImage} />
   </head>
   <body>
     <slot />

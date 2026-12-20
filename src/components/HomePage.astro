@@ -1,0 +1,25 @@
+---
+// Bosh sahifa: barça tillar uçun bir xil, matnlar src/i18n dan (til sahifa manzilidan olinadi).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import Hero from './Hero.astro';
+import NameVerse from './NameVerse.astro';
+import Features from './Features.astro';
+import HowItWorks from './HowItWorks.astro';
+import Faq from './Faq.astro';
+import Closing from './Closing.astro';
+import SiteFooter from './SiteFooter.astro';
+---
+
+<BaseLayout>
+  <SiteHeader />
+  <main>
+    <Hero />
+    <NameVerse />
+    <Features />
+    <HowItWorks />
+    <Faq />
+    <Closing />
+  </main>
+  <SiteFooter />
+</BaseLayout>

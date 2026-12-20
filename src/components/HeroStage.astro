@@ -3,6 +3,8 @@
 import { getImage } from 'astro:assets';
 import samarqand from '../assets/samarqand.jpg';
 import vodiy from '../assets/vodiy.jpg';
+import { useT } from '../i18n';
+const { t } = useT(Astro.url);
 
 const arch = await getImage({ src: samarqand, width: 1254, format: 'webp', quality: 80 });
 const land = await getImage({ src: vodiy, width: 1120, format: 'webp', quality: 78 });
@@ -24,7 +26,7 @@ const bars: [number, string, number][] = [
 ];
 ---
 
-<div class="stage" role="img" aria-label="Muzakkir ilovasi: Mulk surasining 1-oyati jonli tekşirilmoqda">
+<div class="stage" role="img" aria-label={t.stage.label}>
   <svg class="arch-line" aria-hidden="true" width="456" height="648" viewBox="0 0 456 648" fill="none">
     <path d="M0.75 648 L0.75 238 C0.75 151 86 95 157 55 C192 35 214 16 228 0.9 C242 16 264 35 299 55 C370 95 455.25 151 455.25 238 L455.25 648" stroke="#C88D1E" stroke-opacity=".32" stroke-width="1.5"></path>
     <path d="M16 648 L16 238 C16 157 96 105 162 68 C194 49 215 31 228 17 C241 31 262 49 294 68 C360 105 440 157 440 238 L440 648" stroke="#C88D1E" stroke-opacity=".75" stroke-width="1.5"></path>
@@ -38,7 +40,7 @@ const bars: [number, string, number][] = [
       <span class="island"></span>
       <div class="topbar">
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#103722" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5 5.5 9l5.5 5.5"></path></svg>
-        <span class="topbar-title">Jonli tekşiruv</span>
+        <span class="topbar-title">{t.stage.title}</span>
         <svg width="18" height="18" viewBox="0 0 18 18" fill="#103722"><circle cx="3.5" cy="9" r="1.5"></circle><circle cx="9" cy="9" r="1.5"></circle><circle cx="14.5" cy="9" r="1.5"></circle></svg>
       </div>
       <svg class="sun" width="220" height="56" viewBox="0 -6 220 56" fill="none">
@@ -47,8 +49,8 @@ const bars: [number, string, number][] = [
         <path d="M90.3 18.8 83.7 16.4M95.2 11.2 90.2 6.2M102.8 6.3 100.4-.3M110 5v-7M117.2 6.3 119.6-.3M124.8 11.2 129.8 6.2M129.7 18.8 136.3 16.4" stroke="#C88D1E" stroke-width="1.3" stroke-linecap="round"></path>
         <circle cx="46.4" cy="33.2" r="2.4" fill="#C88D1E"></circle><circle cx="78.2" cy="27.8" r="2.4" fill="#C88D1E"></circle><circle cx="141.8" cy="27.8" r="2.4" fill="#C88D1E"></circle><circle cx="173.6" cy="33.2" r="2.4" fill="#C88D1E"></circle>
       </svg>
-      <span class="surah">Mulk</span>
-      <span class="ayah-no">1-oyat</span>
+      <span class="surah">{t.stage.surah}</span>
+      <span class="ayah-no">{t.stage.ayah}</span>
       <div class="ayah-card">
         <p class="ayah" lang="ar" dir="rtl">
           {words.map((w, i) => <span class:list={['word', 'anim', `w${i}`, { near: i === nearIndex }]}>{w}</span>)}
@@ -65,15 +67,15 @@ const bars: [number, string, number][] = [
         <span class="ctl-stop"><span></span></span>
         <span class="ctl"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#255F39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9V7.5a2 2 0 0 1 2-2h10M13 3l2.5 2.5L13 8M16.5 11v1.5a2 2 0 0 1-2 2h-10M7 17l-2.5-2.5L7 12"></path></svg></span>
       </div>
-      <span class="finish">Yakunlaş</span>
+      <span class="finish">{t.stage.finish}</span>
     </div>
   </div>
 
   <div class="vird anim float">
-    <span class="vird-label">Bugungi vird</span>
-    <span class="vird-surah">Mulk</span>
-    <span class="vird-range">12–14-oyatlar</span>
-    <span class="vird-page">562-bet · 29-pora</span>
+    <span class="vird-label">{t.stage.virdLabel}</span>
+    <span class="vird-surah">{t.stage.surah}</span>
+    <span class="vird-range">{t.stage.virdRange}</span>
+    <span class="vird-page">{t.stage.virdPage}</span>
     <span class="vird-track"><span></span></span>
   </div>
 </div>
@@ -93,12 +95,12 @@ const bars: [number, string, number][] = [
 
   .arch-line {
     position: absolute;
-    left: 76px;
+    inset-inline-start: 76px;
     top: 0;
   }
   .arch-art {
     position: absolute;
-    left: 104px;
+    inset-inline-start: 104px;
     top: 28px;
     width: 400px;
     height: 620px;
@@ -109,7 +111,7 @@ const bars: [number, string, number][] = [
   /* Telefon */
   .phone {
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 120px;
     width: 280px;
     height: 580px;
@@ -161,6 +163,7 @@ const bars: [number, string, number][] = [
   }
   .topbar-title {
     font-family: var(--font-display);
+    font-weight: var(--display-weight);
     font-size: 17px;
     line-height: 24px;
     color: var(--ink);
@@ -172,6 +175,7 @@ const bars: [number, string, number][] = [
   .surah {
     margin-top: 2px;
     font-family: var(--font-display);
+    font-weight: var(--display-weight);
     font-size: 32px;
     line-height: 34px;
     color: var(--ink);
@@ -280,7 +284,7 @@ const bars: [number, string, number][] = [
   /* "Bugungi vird" kartoçkasi */
   .vird {
     position: absolute;
-    right: -8px;
+    inset-inline-end: -8px;
     bottom: 18px;
     width: 204px;
     box-sizing: border-box;
@@ -302,6 +306,7 @@ const bars: [number, string, number][] = [
   }
   .vird-surah {
     font-family: var(--font-display);
+    font-weight: var(--display-weight);
     font-size: 25px;
     line-height: 1.1;
     color: var(--ink);
