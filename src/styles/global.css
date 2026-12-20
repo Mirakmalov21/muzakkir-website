@@ -211,7 +211,6 @@ a:hover {
   from { transform: translateY(0); }
   to { transform: translateY(-8px); }
 }
-.float { animation: bob 4.5s ease-in-out infinite alternate; }
 
 @keyframes pulse {
   from { opacity: 1; }
@@ -225,13 +224,6 @@ a:hover {
   to { opacity: 1; transform: none; }
 }
 .rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
-@keyframes rise-stage {
-  from { opacity: 0; transform: translateY(28px) scale(0.98); }
-  to { opacity: 1; transform: none; }
-}
-.rise-stage { animation: rise-stage 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
-
-/* Rozetkalar juda sekin aylanadi */
 
 /* Telefondagi taymer: 12 soniyalik aylanma bilan birga 00:00 → 00:11 */
 @property --sec {
@@ -254,11 +246,10 @@ a:hover {
   initial-value: 0%;
 }
 
-/* Hero rozetkasi: juda sekin aylanadi */
+/* Yakuniy bölimdagi naqş */
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
-.spin-slow { animation: spin 140s linear infinite; }
 
 /* Skroll: bloklar ekranga kirganda paydo böladi (JS yöq bölsa hammasi körinib turadi) */
 .js [data-reveal] {
@@ -296,8 +287,7 @@ a:hover {
   html { scroll-behavior: auto; }
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none; }
-  .anim,
-  .spin-slow { animation: none !important; }
+  .anim { animation: none !important; }
   .faq-plus { transition: none; }
   .js [data-reveal] {
     opacity: 1;

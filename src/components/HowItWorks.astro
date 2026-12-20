@@ -275,4 +275,44 @@ import AyahMark from './ornament/AyahMark.astro';
       transition: none;
     }
   }
+
+  .how {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .how::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('../assets/girih.svg') center / 144px;
+    mask-image: linear-gradient(110deg, transparent 45%, black);
+    opacity: .22;
+    z-index: -1;
+  }
+  .how:dir(rtl)::before { scale: -1 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .step.is-in .tile-rot { animation: turn .8s var(--d) cubic-bezier(.22,.72,.23,1) backwards; }
+    .step.is-in .step-line {
+      animation: connect .65s var(--d) ease-out backwards;
+      transform-origin: top;
+    }
+  }
+  @keyframes turn { from { transform: rotate(-45deg) scale(.5); } }
+  @keyframes connect { from { transform: scaleY(0); } }
+  @media (max-width: 640px) {
+    .inner { padding: 72px 20px; gap: 36px; }
+    .step { gap: 14px; padding-bottom: 24px; }
+    .result { padding: 28px 22px; }
+    .result-name { font-size: 24px; }
+    .score { width: 68px; height: 68px; }
+    .score span { width: 55px; height: 55px; font-size: 19px; }
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .legend-line { flex: none; width: 18px; }
+    .result-ayah { font-size: 24px; }
+  }
 </style>

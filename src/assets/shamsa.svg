@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-252 -252 504 504" fill="none" stroke="#f5c878" stroke-width="1.1" stroke-linejoin="round">
+  <defs>
+    <g id="petal">
+      <path d="M0-242C-7-225-37-220-37-188Q-37-165 0-132Q37-165 37-188C37-220 7-225 0-242Z"/>
+      <path d="M0-230C-10-215-31-215-31-188Q-31-168 0-140Q31-168 31-188C31-215 10-215 0-230Z" fill="#e5b260" fill-opacity=".12"/>
+      <path d="M0-219C-12-205-14-194 0-181C14-194 12-205 0-219ZM0-181Q-7-167 0-153Q7-167 0-181Z" fill="#f4c36d" fill-opacity=".55"/>
+      <path id="leaf" d="M0-147C-7-165-25-171-25-189Q-25-198-17-198Q-12-198-12-192C-12-186-20-184-19-191M0-163C-3-176-19-175-16-185Q-5-181 0-163Z"/>
+      <use href="#leaf" transform="scale(-1 1)"/>
+      <path d="M0-131-26-98V-46L0-20 26-46V-98Z"/>
+      <path d="M0-117-19-95V-51L0-32 19-51V-95Z" fill="#f4c36d" fill-opacity=".13"/>
+      <path d="M0-105C-5-91-27-82 0-51C27-82 5-91 0-105Z"/>
+      <path d="M0-94Q-13-80 0-63Q13-80 0-94Z" fill="#f4c36d" fill-opacity=".55"/>
+      <g transform="rotate(15)">
+        <path d="M0-218-16-172 0-118 16-172Z"/>
+        <path d="M0-190-8-171 0-148 8-171Z" fill="#f4c36d" fill-opacity=".3"/>
+        <path d="M0-118-26-93 0-47 26-93Z"/>
+        <circle cy="-225" r="2.8" fill="#f4c36d"/>
+      </g>
+      <circle cy="-247" r="2" fill="#f4c36d"/>
+    </g>
+    <g id="quarter">
+      <use href="#petal"/><use href="#petal" transform="rotate(30)"/><use href="#petal" transform="rotate(60)"/>
+    </g>
+  </defs>
+  <circle r="13"/><circle r="8" fill="#f4c36d"/>
+  <circle r="132"/><circle r="138" stroke-dasharray="1 5" stroke-width="3"/>
+  <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+  <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+</svg>

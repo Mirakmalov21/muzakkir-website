@@ -91,4 +91,38 @@ const land = await getImage({ src: vodiy, width: 1774, format: 'webp', quality: 
     background: var(--gold);
     transform: rotate(45deg);
   }
+
+  .closing::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 118px;
+    left: 50%;
+    translate: -50% -50%;
+    width: min(720px, 110vw);
+    aspect-ratio: 1;
+    background: url('../assets/shamsa.svg') center / contain;
+    filter: sepia(1) brightness(.66);
+    opacity: .15;
+    mask-image: radial-gradient(ellipse 50% 42%, transparent 12%, black 48%, transparent);
+  }
+  /* Keep the fade fixed at the section edge while the ornament rotates. */
+  .closing::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    pointer-events: none;
+    height: clamp(64px, 8vw, 104px);
+    background: var(--cream);
+    mask-image: linear-gradient(black, #000d 25%, #0002 75%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .closing::before { animation: spin 180s linear infinite; }
+  }
+  @media (max-width: 640px) {
+    .closing { padding: 62px 20px 180px; background-size: cover, 960px auto; }
+    .closing-title { font-size: clamp(31px, 8vw, 40px); }
+    .soon { min-height: 46px; font-size: 13px; }
+  }
 </style>

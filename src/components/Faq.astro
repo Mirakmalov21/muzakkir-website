@@ -156,10 +156,17 @@ const faq = t.faq.items;
   }
   details p {
     margin: 0;
-    padding: 0 44px 26px 4px;
+    padding: 0 4px 26px;
+    padding-inline-end: 44px;
     font-size: 16px;
     line-height: 1.7;
     color: var(--ink-soft);
     max-width: 640px;
+  }
+
+  @media (max-width: 640px) {
+    .faq { padding: 72px 20px 48px; gap: 32px; }
+    summary { font-size: 17px; padding-block: 18px; }
+    .intro { gap: 12px; }
   }
 </style>

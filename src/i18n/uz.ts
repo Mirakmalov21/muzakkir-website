@@ -27,6 +27,8 @@ const uz = {
     surah: 'Mulk',
     ayah: '1-oyat',
     finish: 'Yakunlaş',
+    pause: 'Pauza',
+    resume: 'Davom etiş',
     virdLabel: 'Bugungi vird',
     virdRange: '12–14-oyatlar',
     virdPage: '562-bet · 29-pora',

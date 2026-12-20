@@ -27,6 +27,8 @@ const ru: Dict = {
     surah: 'Аль-Мульк',
     ayah: 'Аят 1',
     finish: 'Завершить',
+    pause: 'Пауза',
+    resume: 'Продолжить',
     virdLabel: 'Урок на сегодня',
     virdRange: 'Аяты 12–14',
     virdPage: 'Стр. 562 · джуз 29',

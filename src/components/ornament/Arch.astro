@@ -1,0 +1,62 @@
+---
+import { getImage } from 'astro:assets';
+import samarqand from '../../assets/samarqand.jpg';
+const art = await getImage({ src: samarqand, width: 1254, format: 'webp', quality: 84 });
+
+// Har bir yarim ravoq tepadan pastga qarab çiziladi.
+const curve = 'M270 36C216 97 31 130 31 270V654';
+const lights = [[45,145,13],[103,85,7],[405,64,9],[486,107,16],[516,232,6],[536,362,11],[8,438,7],[168,37,6]];
+---
+<div class="arch" aria-hidden="true">
+  <svg viewBox="0 0 540 672" fill="none">
+    <defs>
+      <clipPath id="portal">
+        <path d="M270 36C216 97 31 130 31 270V654H509V270C509 130 324 97 270 36Z"/>
+      </clipPath>
+      <linearGradient id="gilding" x2=".3" y2="1">
+        <stop stop-color="#a56915"/><stop offset=".32" stop-color="#ebc675"/>
+        <stop offset=".6" stop-color="#b77e25"/><stop offset="1" stop-color="#ddb45d"/>
+      </linearGradient>
+      <g id="frame" stroke="url(#gilding)">
+        <path d="M270 9C216 79 10 112 10 270V654" pathLength="1" class="edge"/>
+        <path d="M270 24C216 88 21 121 21 270V654" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 8"/>
+        <path d={curve} stroke-width="2.6" pathLength="1" class="edge"/>
+      </g>
+    </defs>
+    <g clip-path="url(#portal)">
+      <image class="scene" href={art.src} x="-141" y="-14" width="663" height="663" />
+    </g>
+    <use href="#frame"/>
+    <use href="#frame" transform="translate(540 0) scale(-1 1)"/>
+    <g transform="translate(270 13)" fill="#bf8526">
+      <path d="M0-13Q2-3 10 0Q2 3 0 13Q-2 3-10 0Q-2-3 0-13Z"/>
+      <path d="M0 15 4 20 0 25-4 20Z"/>
+    </g>
+    {lights.map(([x,y,r],i) => (
+      <g transform={`translate(${x} ${y}) scale(${r/10})`}>
+        <path class="gleam" style={`--delay:-${i*.63}s`} fill="#c48d33" d="M0-12Q.9-1 9 0Q.9 1 0 12Q-.9 1-9 0Q-.9-1 0-12Z"/>
+      </g>
+    ))}
+  </svg>
+</div>
+
+<style>
+  .arch {
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: 540px;
+    mask-image: linear-gradient(black 73%, transparent 97%);
+  }
+  svg { display: block; width: 100%; overflow: visible; }
+  @media (prefers-reduced-motion: no-preference) {
+    .edge { stroke-dasharray: 1; animation: draw 1.9s .12s cubic-bezier(.22,.64,.32,1) backwards; }
+    .scene { transform-origin: 65% 65%; animation: morning 2s ease-out backwards; }
+    .gleam { animation: glint 4s var(--delay) ease-in-out infinite; }
+  }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+  @keyframes morning { from { transform: scale(1.07); opacity: .3; } }
+  @keyframes glint {
+    0%,100% { transform: scale(.55); opacity: .4; }
+    48% { transform: scale(1); opacity: 1; }
+  }
+</style>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#b57b26" stroke-width="1" stroke-linejoin="round">
+  <defs>
+    <g id="star" transform="scale(.855)">
+      <path d="M-12-29h24l17 17v24L12 29h-24l-17-17v-24Z" fill="#daa440" fill-opacity=".09"/>
+      <path d="M0-41 12-29H29v17L41 0 29 12v17H12L0 41l-12-12h-17V12L-41 0l12-12v-17h17Z"/>
+      <path d="M0-33 9.7-23.3H23.3v13.6L33 0l-9.7 9.7v13.6H9.7L0 33l-9.7-9.7H-23.3V9.7L-33 0l9.7-9.7v-13.6h13.6Z"/>
+      <path id="kite" d="M0-33 5-12 0 0-5-12Z" fill="#cca44c" fill-opacity=".28"/>
+      <use href="#kite" transform="rotate(45)"/><use href="#kite" transform="rotate(90)"/>
+      <use href="#kite" transform="rotate(135)"/><use href="#kite" transform="rotate(180)"/>
+      <use href="#kite" transform="rotate(225)"/><use href="#kite" transform="rotate(270)"/>
+      <use href="#kite" transform="rotate(315)"/>
+      <path d="m0-7 2 2h3v3l2 2-2 2v3H2L0 7l-2-2h-3V2l-2-2 2-2v-3h3Z" fill="#c69443"/>
+    </g>
+    <path id="join" d="M35 0 60 25M35 0V15L45 25H60M25 10 50 35M10 25 35 50M0 35 25 60M0 35H15L25 45V60M25 25 35 35"/>
+  </defs>
+  <use href="#star"/><use href="#star" x="120"/><use href="#star" y="120"/><use href="#star" x="120" y="120"/>
+  <use href="#star" x="60" y="60"/>
+  <use href="#join"/><use href="#join" transform="rotate(90 60 60)"/>
+  <use href="#join" transform="rotate(180 60 60)"/><use href="#join" transform="rotate(270 60 60)"/>
+</svg>

@@ -27,6 +27,8 @@ const en: Dict = {
     surah: 'Al-Mulk',
     ayah: 'Ayah 1',
     finish: 'Finish',
+    pause: 'Pause',
+    resume: 'Resume',
     virdLabel: 'Today’s portion',
     virdRange: 'Ayahs 12–14',
     virdPage: 'Page 562 · Juz 29',

@@ -28,6 +28,8 @@ const ar: Dict = {
     surah: 'الملك',
     ayah: 'الآية 1',
     finish: 'إنهاء',
+    pause: 'إيقاف مؤقت',
+    resume: 'متابعة',
     virdLabel: 'ورد اليوم',
     virdRange: 'الآيات 12–14',
     virdPage: 'الصفحة 562 · الجزء 29',

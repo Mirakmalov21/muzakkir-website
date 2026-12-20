@@ -1,12 +1,11 @@
 ---
 // Bosh ekrandagi rasm: Samarqand ayvoni ičida jonli tekşiruv ekrani.
 import { getImage } from 'astro:assets';
-import samarqand from '../assets/samarqand.jpg';
+import Arch from './ornament/Arch.astro';
 import vodiy from '../assets/vodiy.jpg';
 import { useT } from '../i18n';
 const { t } = useT(Astro.url);
 
-const arch = await getImage({ src: samarqand, width: 1254, format: 'webp', quality: 80 });
 const land = await getImage({ src: vodiy, width: 1120, format: 'webp', quality: 78 });
 
 // Mulk surasining 1-oyati; 5-söz "yaqin" natija bilan körsatiladi.
@@ -26,14 +25,8 @@ const bars: [number, string, number][] = [
 ];
 ---
 
-<div class="stage" role="img" aria-label={t.stage.label}>
-  <svg class="arch-line" aria-hidden="true" width="456" height="648" viewBox="0 0 456 648" fill="none">
-    <path d="M0.75 648 L0.75 238 C0.75 151 86 95 157 55 C192 35 214 16 228 0.9 C242 16 264 35 299 55 C370 95 455.25 151 455.25 238 L455.25 648" stroke="#C88D1E" stroke-opacity=".32" stroke-width="1.5"></path>
-    <path d="M16 648 L16 238 C16 157 96 105 162 68 C194 49 215 31 228 17 C241 31 262 49 294 68 C360 105 440 157 440 238 L440 648" stroke="#C88D1E" stroke-opacity=".75" stroke-width="1.5"></path>
-    <path d="M228 3.5l5 5-5 5-5-5z" fill="#C88D1E" transform="translate(0 -3)"></path>
-  </svg>
-  <div class="arch-art" style={`--art: url(${arch.src})`}></div>
-
+<div class="stage" role="group" aria-label={t.stage.label}>
+  <Arch />
   <div class="phone">
     <div class="phone-land" style={`--land: url(${land.src})`}></div>
     <div class="screen">
@@ -64,14 +57,40 @@ const bars: [number, string, number][] = [
       <span class="timer anim tick-12"></span>
       <div class="controls">
         <span class="ctl"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#255F39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10z"></path><circle cx="10" cy="10" r="2.5"></circle></svg></span>
-        <span class="ctl-stop"><span></span></span>
+        <button type="button" class="ctl-stop" disabled aria-labelledby="demo-action">
+          <span></span>
+        </button>
         <span class="ctl"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#255F39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9V7.5a2 2 0 0 1 2-2h10M13 3l2.5 2.5L13 8M16.5 11v1.5a2 2 0 0 1-2 2h-10M7 17l-2.5-2.5L7 12"></path></svg></span>
       </div>
-      <span class="finish">{t.stage.finish}</span>
+      <span class="finish" id="demo-action" data-pause={t.stage.pause} data-resume={t.stage.resume}>
+        {t.stage.finish}
+      </span>
     </div>
   </div>
 
-  <div class="vird anim float">
+  <div class="listening">
+    <span class="mic">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <rect x="9" y="2" width="6" height="12" rx="3"/>
+        <path d="M5 10a7 7 0 0 0 14 0M12 17v4M9 21h6"/>
+      </svg>
+    </span>
+    <span>
+      {t.features.live.listening}
+      <span class="mini-wave">
+        {bars.slice(3,26).map(([h,,d]) => (
+          <span class="anim bar" style={`height:${h*.48}px;animation-delay:-${d}s`}></span>
+        ))}
+      </span>
+    </span>
+  </div>
+
+  <div class="vird">
+    <svg class="bookmark" width="23" height="32" viewBox="0 0 23 32" fill="none">
+      <path d="M0 0h23v32l-11.5-7L0 32Z" fill="#146042"/>
+      <path d="M11.5 6 14 8.5h3V12l2 2-2 2v3.5h-3L11.5 22 9 19.5H6V16l-2-2 2-2V8.5h3Z" stroke="#f4d08d"/>
+      <path d="M11.5 10.5 14 14l-2.5 3.5L9 14Z" fill="#f4d08d"/>
+    </svg>
     <span class="vird-label">{t.stage.virdLabel}</span>
     <span class="vird-surah">{t.stage.surah}</span>
     <span class="vird-range">{t.stage.virdRange}</span>
@@ -80,48 +99,65 @@ const bars: [number, string, number][] = [
   </div>
 </div>
 
+<script>
+  const stage = document.querySelector<HTMLElement>('.stage');
+  const button = stage?.querySelector<HTMLButtonElement>('.ctl-stop');
+  const caption = stage?.querySelector<HTMLElement>('.finish');
+  if (stage && button && caption) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const original = caption.textContent;
+    const sync = () => {
+      button.disabled = calm.matches;
+      if (calm.matches) stage.classList.remove('is-paused');
+      const paused = stage.classList.contains('is-paused');
+      caption.textContent = calm.matches ? original : (paused ? caption.dataset.resume : caption.dataset.pause) ?? original;
+    };
+    sync();
+    calm.addEventListener('change', sync);
+    button.addEventListener('click', () => {
+      stage.classList.toggle('is-paused');
+      sync();
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        stage.classList.toggle('offscreen', !entry.isIntersecting);
+      });
+      observer.observe(stage);
+    }
+  }
+</script>
+
 <style>
   .stage {
     position: relative;
-    width: 520px;
-    height: 700px;
+    width: 612px;
+    height: 684px;
     flex: none;
+    /* Rasm va telefon barça tillarda bir xil joylaşadi. */
+    zoom: var(--stage-zoom, 1);
   }
-  @media (max-width: 640px) {
-    .stage {
-      zoom: 0.58;
-    }
-  }
-
-  .arch-line {
+  .stage::before {
+    content: '';
     position: absolute;
-    inset-inline-start: 76px;
-    top: 0;
+    inset: 80px -90px 0 -40px;
+    background: url('../assets/girih.svg') center / 136px;
+    mask-image: radial-gradient(ellipse, black 24%, transparent 72%);
+    opacity: .29;
   }
-  .arch-art {
-    position: absolute;
-    inset-inline-start: 104px;
-    top: 28px;
-    width: 400px;
-    height: 620px;
-    background: #f3d2c8 var(--art) -240px 0 / 640px auto no-repeat;
-    clip-path: path('M0 620 L0 210 C0 133 75 84 138 49 C168 31 188 14 200 0 C212 14 232 31 262 49 C325 84 400 133 400 210 L400 620 Z');
-  }
-
   /* Telefon */
   .phone {
     position: absolute;
-    inset-inline-start: 0;
-    top: 120px;
+    left: 106px;
+    top: 82px;
     width: 280px;
     height: 580px;
     box-sizing: border-box;
-    border: 8px solid #10251c;
-    border-radius: 46px;
+    border: 8px solid #0e1714;
+    border-radius: 48px;
     background: #fff8ee;
     box-shadow:
-      0 44px 70px -28px rgba(16, 55, 34, 0.55),
-      0 0 0 1px #2c4237;
+      0 0 0 1px #506156, 0 0 0 2px #b3ae96, 0 0 0 4px #25322a,
+      0 30px 52px -14px #192d235e, 0 12px 20px -8px #3726185c;
     overflow: hidden;
   }
   .phone-land {
@@ -256,6 +292,10 @@ const bars: [number, string, number][] = [
     justify-content: center;
   }
   .ctl-stop {
+    border: 0;
+    padding: 0;
+    opacity: 1;
+    appearance: none;
     width: 60px;
     height: 60px;
     border-radius: 50%;
@@ -273,6 +313,23 @@ const bars: [number, string, number][] = [
     border-radius: 5px;
     background: var(--paper);
   }
+  .ctl-stop:enabled { cursor: pointer; }
+  .ctl-stop:focus-visible { outline-offset: 9px; }
+  .ctl-stop:enabled span {
+    width: 17px;
+    border-radius: 1px;
+    background: linear-gradient(to right, var(--paper) 34%, transparent 34% 66%, var(--paper) 66%);
+  }
+  .is-paused .ctl-stop span {
+    width: 18px;
+    margin-left: 4px;
+    background: var(--paper);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  .stage:is(.is-paused, .offscreen) :global(*),
+  .stage:is(.is-paused, .offscreen) .ctl-stop::before {
+    animation-play-state: paused;
+  }
   .finish {
     margin-top: 10px;
     font-size: 12.5px;
@@ -281,23 +338,76 @@ const bars: [number, string, number][] = [
     color: var(--ink);
   }
 
+  .listening {
+    position: absolute;
+    top: 208px;
+    left: -10px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 11px 18px 11px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: linear-gradient(110deg, #0e5c3e, #083f32);
+    border: 1px solid #ffdfa0;
+    border-radius: 20px;
+    color: var(--paper);
+    box-shadow: 0 16px 30px -10px #19382260;
+
+  }
+  @media (max-width: 360px) {
+    .listening { left: -20px; gap: 7px; padding-inline: 9px; }
+  }
+  .listening:lang(ru) { left: -21px; gap: 7px; padding-right: 11px; }
+  .mic {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: #fff8da14;
+    color: #ffda8d;
+    border-radius: 50%;
+    border: 1px solid #f9d48273;
+  }
+  .mini-wave {
+    display: flex;
+    height: 20px;
+    align-items: center;
+    gap: 2px;
+    margin-top: 3px;
+  }
+  .mini-wave .bar { width: 2px; background: #ffe2a4; }
+  .bookmark { position: absolute; top: -1px; inset-inline-end: 18px; }
+
   /* "Bugungi vird" kartoçkasi */
   .vird {
     position: absolute;
-    inset-inline-end: -8px;
-    bottom: 18px;
-    width: 204px;
+    right: -6px;
+    bottom: 68px;
+    width: 210px;
+    isolation: isolate;
+    overflow: hidden;
     box-sizing: border-box;
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 20px;
-    padding: 16px 18px 18px;
+    padding: 20px;
     box-shadow: 0 26px 44px -22px rgba(16, 55, 34, 0.5);
     display: flex;
     flex-direction: column;
     gap: 5px;
   }
+  .vird::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .34;
+    background: url('../assets/girih.svg') right 15px top 19px / 96px;
+    mask-image: radial-gradient(ellipse 54% 66% at right 52%, black, transparent);
+  }
   .vird-label {
+    padding-inline-end: 28px;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -334,4 +444,30 @@ const bars: [number, string, number][] = [
     border-radius: 3px;
     background: var(--leaf);
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .phone { animation: arrive .95s .15s cubic-bezier(.21,.74,.25,1) backwards; }
+    .listening, .vird {
+      animation: bob 4.5s ease-in-out -3s infinite alternate, arrive .8s ease-out .55s backwards;
+    }
+    .vird { animation-delay: 0s, .72s; }
+
+    .vird-track span { animation: progress 1.25s .85s ease-out backwards; }
+    .bars, .mini-wave { animation: listen 12s linear infinite; }
+    .ctl-stop:enabled::before {
+      content: '';
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border: 1px solid #255f3999;
+      border-radius: 50%;
+      animation: ripple 1.5s ease-out infinite;
+    }
+  }
+  @keyframes arrive { from { opacity: 0; translate: 0 28px; } }
+  @keyframes progress { from { width: 0; } }
+  @keyframes listen {
+    0%, 75%, 100% { transform: scaleY(.28); }
+    10%, 61% { transform: scaleY(1); }
+  }
+  @keyframes ripple { to { transform: scale(1.4); opacity: 0; } }
 </style>

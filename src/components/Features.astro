@@ -65,12 +65,12 @@ import SurahBanner from './ornament/SurahBanner.astro';
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFBF5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
           </span>
           <span class="wave">
-            {waveHeights.map((h, i) => <span style={`height:${h}px;background:${i % 4 === 2 ? '#C9A24A' : '#5C9169'}`}></span>)}
+            {waveHeights.map((h, i) => <span style={`height:${h}px;--beat:-${(i % 9) * 70}ms;background:${i % 4 === 2 ? '#C9A24A' : '#5C9169'}`}></span>)}
           </span>
           <span class="player-time">00:22</span>
         </div>
         <div class="chips">
-          {chips.map((w, i) => <span class:list={['chip', { 'chip-near': i === nearChip }]} style={`width:${w}px`}></span>)}
+          {chips.map((w, i) => <span class:list={['chip', { 'chip-near': i === nearChip }]} style={`width:${w}px;--beat:${400 + i * 95}ms`}></span>)}
         </div>
       </div>
       <div class="card-text">
@@ -89,7 +89,7 @@ import SurahBanner from './ornament/SurahBanner.astro';
         </div>
         <span class="review-q">{t.features.review.question}</span>
         <div class="ratings">
-          {ratings.map((r) => <span style={`background:${r.bg};color:${r.fg}`}>{r.label}</span>)}
+          {ratings.map((r, i) => <span style={`--beat:${480 + i * 100}ms;background:${r.bg};color:${r.fg}`}>{r.label}</span>)}
         </div>
       </div>
       <div class="card-text">
@@ -107,7 +107,7 @@ import SurahBanner from './ornament/SurahBanner.astro';
           <p class="basmala" dir="rtl" aria-label="بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ">{"\uFC41 \uFC42 \uFC43 \uFC44"}</p>
         </div>
         <div class="langs">
-          {languages.map((l, i) => <span class:list={['lang', { 'lang-on': i === activeLang }]}>{l}</span>)}
+          {languages.map((l, i) => <span style={`--beat:${300 + i * 85}ms`} class:list={['lang', { 'lang-on': i === activeLang }]}>{l}</span>)}
         </div>
       </div>
       <div class="card-text">
@@ -443,5 +443,55 @@ import SurahBanner from './ornament/SurahBanner.astro';
     background: var(--leaf);
     border-color: var(--leaf);
     color: var(--paper);
+  }
+
+  .card { isolation: isolate; }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: url('../assets/girih.svg') right bottom / 108px;
+    mask-image: radial-gradient(ellipse 46% 55% at right bottom, black, transparent);
+    opacity: .2;
+    z-index: -1;
+  }
+  .card-dark::before {
+    background-image: url('../assets/shamsa.svg');
+    background-position: -146px -165px;
+    background-repeat: no-repeat;
+    background-size: 360px;
+    mask-image: linear-gradient(black, transparent 65%);
+    opacity: .38;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .card.is-in .wave span { animation: wave .68s var(--beat) ease-in-out 6 alternate; }
+    .card.is-in .chip { animation: fill .48s var(--beat) ease-out backwards; transform-origin: right; }
+    .card.is-in .progress-track span { animation: fill 1s .35s ease-out backwards; transform-origin: left; }
+    .card.is-in .ratings span, .card.is-in .lang { animation: rise .6s var(--beat) ease-out backwards; }
+    .card.is-in .live-wrong { animation: mark .8s .6s ease-out backwards; }
+    .card::before { transition: opacity .45s; }
+    .card:hover::before { opacity: .45; }
+  }
+  @keyframes fill { from { transform: scaleX(0); } }
+  @keyframes mark { from { color: var(--ink); text-decoration-color: transparent; } }
+  @media (max-width: 640px) {
+    .features { padding: 72px 20px; gap: 30px; }
+    .card-narrow, .card-wide { padding: 26px; gap: 20px; }
+    .head { gap: 14px; }
+    .head-lead { font-size: 16px; }
+    .card-title-lg { font-size: 28px; }
+    .demo { padding: 14px; }
+    .card-body { font-size: 15px; }
+    .live-demo { padding-inline: 14px; }
+    .live-ayah { font-size: 23px; }
+  }
+  @media (max-width: 480px) {
+    .ratings, .langs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      text-align: center;
+    }
+    .ratings span, .lang { padding-inline: 4px; }
   }
 </style>
