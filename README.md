@@ -42,6 +42,7 @@ Sayt to‘rt tilda: o‘zbekcha `/` (asosiy), inglizcha `/en/`, ruscha `/ru/`, a
 - Til sahifa manzilidan aniqlanadi (`useT(Astro.url)`); sahifa fayllari `src/pages/{en,ru,ar}/index.astro` bir xil `HomePage` ni chiqaradi.
 - Shriftlar: lotin — DM Serif Display / Manrope; ruscha sarlavhalar — Source Serif 4 (DM Serif shundan yasalgan, unda kirill yo‘q); arabcha — Amiri / IBM Plex Sans Arabic. Hammasi OFL, saytning o‘zidan beriladi.
 - Arabcha sahifada `dir="rtl"`: joylashuv uchun `left/right` o‘rniga `inset-inline-start/end` ishlatiladi, shunda o‘zi o‘giriladi.
+- Til almashtirgich `src/components/LangSwitch.astro` da (kanvasdagi "Til 1 · Matnli" varianti). JS bo‘lmasa ham `<details>` bilan ishlaydi; JS bilan menyu animatsiya bilan ochilib-yopiladi, Esc va tashqariga bosish yopadi. Til almashganda sahifa `@view-transition` bilan silliq almashadi (`global.css`); bu imkoniyat yo‘q brauzerda sahifa oddiy ochiladi.
 - Google uchun har sahifada `hreflang` havolalari va `sitemap.xml` da to‘rtala manzil bor. Har til uchun alohida ulashish rasmi: `public/og.jpg`, `og-en.jpg`, `og-ru.jpg`, `og-ar.jpg` (`sh tools/og/render.sh`).
 
 ## Tuzilma

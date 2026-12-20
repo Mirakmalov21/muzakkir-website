@@ -1,103 +1,246 @@
 ---
-// Til almaştirgiç: sarlavhada, telefonda ham körinadi. JS'siz ham işlaydi (<details>).
+// Til almaştirgiç (kanvasdagi "Til 1 · Matnli"): ramkasiz, menyu havolalari kabi.
+// JS'siz ham işlaydi (<details>); JS bölsa menyu animatsiya bilan oçilib-yopiladi.
 import { useT, LANGS, LANG_INFO, homePath } from '../i18n';
 const { t, lang } = useT(Astro.url);
 ---
 
-<details class="langsw">
-  <summary aria-label={`${t.header.language}: ${LANG_INFO[lang].name}`}>
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"></circle><path d="M2 10h16M10 2c2.4 2.3 3.6 5 3.6 8s-1.2 5.7-3.6 8c-2.4-2.3-3.6-5-3.6-8S7.6 4.3 10 2z"></path></svg>
-    <span>{LANG_INFO[lang].short}</span>
-    <svg class="langsw-chev" aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.5 5 6.5l3-3"></path></svg>
-  </summary>
-  <ul class="langsw-menu">
-    {LANGS.map((l) => (
-      <li>
-        <a href={homePath(l)} hreflang={l} lang={l} dir={LANG_INFO[l].dir} aria-current={l === lang ? 'page' : undefined}>
-          {LANG_INFO[l].name}
-        </a>
-      </li>
-    ))}
-  </ul>
-</details>
+<div class="langsw">
+  <span class="langsw-rule" aria-hidden="true"></span>
+  <details class="langsw-box">
+    <summary aria-label={`${t.header.language}: ${LANG_INFO[lang].name}`}>
+      <span lang={lang}>{LANG_INFO[lang].name}</span>
+      <svg class="langsw-chev" aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.5 5 6.5l3-3"></path></svg>
+    </summary>
+    <ul class="langsw-menu">
+      {LANGS.map((l) => (
+        <li>
+          <a href={homePath(l)} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>
+            <span class="langsw-dot" aria-hidden="true"></span>
+            <span class="langsw-name">{LANG_INFO[l].name}</span>
+            <span class="langsw-code" aria-hidden="true">{LANG_INFO[l].short}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </details>
+</div>
 
 <script>
-  // Menyu tashqarisiga bosilsa yoki Esc bosilsa yopiladi
-  const sw = document.querySelector<HTMLDetailsElement>('.langsw');
-  if (sw) {
+  // <details> doim "oçiq" turadi, menyuni körsatiş-yaşiriş esa .is-open klassi bilan:
+  // şunda yopiliş ham animatsiya bilan böladi (oddiy <details> birdan yöqoladi).
+  const root = document.querySelector<HTMLElement>('.langsw');
+  const box = root?.querySelector<HTMLDetailsElement>('.langsw-box');
+  const summary = box?.querySelector<HTMLElement>('summary');
+  if (root && box && summary) {
+    const isOpen = () => root.classList.contains('is-open');
+    const set = (open: boolean, focusBack = false) => {
+      root.classList.toggle('is-open', open);
+      summary.setAttribute('aria-expanded', String(open));
+      if (!open && focusBack) summary.focus();
+    };
+    box.open = true;
+    root.classList.add('is-ready');
+    set(false);
+
+    summary.addEventListener('click', (e) => {
+      e.preventDefault();
+      set(!isOpen());
+    });
+    // Tashqariga bosilsa, Esc bosilsa yoki fokus menyudan çiqsa yopiladi
     document.addEventListener('click', (e) => {
-      if (sw.open && !sw.contains(e.target as Node)) sw.open = false;
+      if (isOpen() && !root.contains(e.target as Node)) set(false);
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && sw.open) {
-        sw.open = false;
-        sw.querySelector('summary')?.focus();
-      }
+      if (e.key === 'Escape' && isOpen()) set(false, true);
     });
+    root.addEventListener('focusout', (e) => {
+      if (isOpen() && !root.contains(e.relatedTarget as Node)) set(false);
+    });
+    // Til tanlansa menyu yopiladi; sahifa almaşişi global.css dagi view-transition bilan
+    root.querySelectorAll('.langsw-menu a').forEach((a) => a.addEventListener('click', () => set(false)));
   }
+  // Sahifa ötişi bekor bölsa (masalan, oyna yaşirin bölsa) konsolda xato çiqmasin
+  window.addEventListener('pageswap', (e) => {
+    const vt = (e as Event & { viewTransition?: { ready: Promise<void>; finished: Promise<void> } }).viewTransition;
+    vt?.ready.catch(() => {});
+    vt?.finished.catch(() => {});
+  });
 </script>
 
 <style>
   .langsw {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .langsw-rule {
+    flex: none;
+    width: 1px;
+    height: 22px;
+    background: var(--line);
+  }
+  .langsw-box {
     position: relative;
   }
+
   summary {
     list-style: none;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    min-height: 40px;
-    padding: 0 14px;
-    box-sizing: border-box;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--paper);
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 4px;
+    border-radius: 8px;
     color: var(--ink);
-    font-weight: 700;
-    font-size: 13px;
+    font-weight: 600;
+    font-size: 15px;
+    white-space: nowrap;
     cursor: pointer;
     user-select: none;
+    transition: color 0.2s ease;
   }
   summary::-webkit-details-marker {
     display: none;
   }
   summary:hover {
-    border-color: #d2ae6a;
+    color: var(--emerald);
+  }
+  summary:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
   }
   .langsw-chev {
+    flex: none;
+    color: var(--gold);
     transition: transform 0.25s ease;
   }
-  .langsw[open] .langsw-chev {
+  .langsw:not(.is-ready) .langsw-box[open] .langsw-chev,
+  .langsw.is-open .langsw-chev {
     transform: rotate(180deg);
   }
+
   .langsw-menu {
     position: absolute;
     z-index: 20;
-    top: calc(100% + 8px);
-    inset-inline-end: 0;
-    min-width: 168px;
+    top: calc(100% + 10px);
+    inset-inline-end: -14px;
+    width: 216px;
     margin: 0;
     padding: 6px;
+    box-sizing: border-box;
     list-style: none;
     background: var(--paper);
     border: 1px solid var(--line);
-    border-radius: 14px;
-    box-shadow: 0 14px 34px -12px rgba(16, 55, 34, 0.28);
+    border-radius: 16px;
+    box-shadow: 0 20px 44px -20px rgba(16, 55, 34, 0.38);
   }
+  /* Oçiliş: ohista pastga tuşadi; yopiliş: tezroq söniq ketadi */
+  .is-ready .langsw-menu {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top right;
+    transition:
+      opacity 0.16s ease,
+      transform 0.16s ease,
+      visibility 0s linear 0.16s;
+  }
+  :global([dir='rtl']) .is-ready .langsw-menu {
+    transform-origin: top left;
+  }
+  .is-open .langsw-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.22s ease,
+      transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
+      visibility 0s;
+  }
+  /* Qatorlar ketma-ket paydo böladi */
+  @keyframes langsw-row {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+  .is-open .langsw-menu li {
+    animation: langsw-row 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .is-open .langsw-menu li:nth-child(2) {
+    animation-delay: 0.035s;
+  }
+  .is-open .langsw-menu li:nth-child(3) {
+    animation-delay: 0.07s;
+  }
+  .is-open .langsw-menu li:nth-child(4) {
+    animation-delay: 0.105s;
+  }
+
   .langsw-menu a {
-    display: block;
-    padding: 10px 14px;
-    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border-radius: 11px;
     color: var(--ink);
     font-weight: 600;
     font-size: 15px;
     text-decoration: none;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
   }
   .langsw-menu a:hover {
     background: var(--cream);
   }
+  .langsw-menu a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+  }
   .langsw-menu a[aria-current] {
-    color: var(--emerald);
     background: var(--paper-warm);
+    color: var(--emerald);
+  }
+  .langsw-dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    opacity: 0;
+  }
+  a[aria-current] .langsw-dot {
+    opacity: 1;
+  }
+  .langsw-name {
+    flex: 1;
+  }
+  .langsw-code {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--gold-text);
+  }
+
+  @media (max-width: 640px) {
+    /* Telefonda menyu havolalari yaşirin: ajratuvçi çiziq ham kerak emas */
+    .langsw-rule {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .is-ready .langsw-menu,
+    .is-open .langsw-menu,
+    .langsw-chev,
+    summary {
+      transition: none;
+    }
+    .is-open .langsw-menu li {
+      animation: none;
+    }
   }
 </style>
