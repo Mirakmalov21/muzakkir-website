@@ -1,0 +1,88 @@
+<!doctype html>
+<!--
+  Ulaşiş rasmi (og:image), 1200×630. Saytning öz elementlaridan yig'ilgan:
+  yaşil naqş fon, Sulus oyat, logo va bosh ekran sarlavhasi.
+  Qayta yasaş: tools/og/render.sh  →  public/og.png
+-->
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../node_modules/@fontsource/dm-serif-display/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/dm-serif-display/400-italic.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/manrope/index.css">
+<style>
+  html, body { margin: 0; }
+  .card {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: #06452f url(../../src/assets/naqsh-yashil.svg) center top / 112px 112px;
+    color: #fff6e8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-align: center;
+    font-family: 'Manrope Variable', sans-serif;
+  }
+  /* Matn atrofida naqşni ohista söndiriş: ramka emas, faqat yorug'lik */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 62% 58% at 50% 50%, rgba(6, 69, 47, 0.92) 0%, rgba(6, 69, 47, 0.55) 60%, rgba(6, 69, 47, 0) 100%);
+  }
+  .card > * { position: relative; }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .brand img { height: 58px; width: auto; display: block; }
+  .brand span {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    line-height: 1;
+    color: #fff6e8;
+  }
+  .sulus {
+    width: 560px;
+    color: #f4c36d;
+    filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.18));
+    margin-bottom: 34px;
+  }
+  .sulus svg { display: block; width: 100%; height: auto; }
+  h1 {
+    margin: 0;
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    font-size: 58px;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: #fff6e8;
+  }
+  h1 em { display: block; font-style: italic; color: #f4c36d; }
+  .url {
+    position: absolute;
+    bottom: 34px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #f4c36d;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand"><img src="../../src/assets/logo-tungi.png" alt=""><span>Muzakkir</span></div>
+    <div class="sulus"><!--SULUS--></div>
+    <h1>Qur’onni yoddan öqing.<em>Muzakkir tinglab, tekşiradi.</em></h1>
+    <div class="url">muzakkir.uz</div>
+  </div>
+</body>
+</html>
