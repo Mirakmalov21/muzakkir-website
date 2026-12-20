@@ -44,6 +44,10 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
+/* Lenis işlaganda scroll'ni u boşqaradi; brauzerning öz smooth'i xalaqit bermasin */
+html.lenis {
+  scroll-behavior: auto;
+}
 
 body {
   margin: 0;

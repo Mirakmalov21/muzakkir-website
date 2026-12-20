@@ -29,11 +29,57 @@ const faq = [
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#845A0C" stroke-width="1.8" stroke-linecap="round"><path d="M6 1v10M1 6h10"></path></svg>
           </span>
         </summary>
-        <p>{item.a}</p>
+        <div class="answer"><p>{item.a}</p></div>
       </details>
     ))}
   </div>
 </section>
+
+<script>
+  // Savol-javob: ochiliş va yopiliş ravon (balandlik + yumşoq paydo böliş).
+  // JS yöq yoki harakatni kamaytiriş yoqilgan bölsa — oddiy <details> kabi işlaydi.
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const ease = 'cubic-bezier(0.22, 0.61, 0.36, 1)';
+
+  document.querySelectorAll<HTMLDetailsElement>('.faq details').forEach((item) => {
+    const summary = item.querySelector('summary');
+    const answer = item.querySelector<HTMLElement>('.answer');
+    if (!summary || !answer) return;
+    let running: Animation | null = null;
+
+    summary.addEventListener('click', (event) => {
+      if (calm.matches) return;
+      event.preventDefault();
+
+      const closing = item.open && !item.classList.contains('closing');
+      // Yopiq <details> ičidagi javob çizilmaydi, lekin brauzer eski balandlikni qaytarişi mumkin
+      const from = item.open ? answer.getBoundingClientRect().height : 0;
+      running?.cancel();
+
+      if (closing) {
+        item.classList.add('closing');
+      } else {
+        item.classList.remove('closing');
+        item.open = true;
+      }
+      const to = closing ? 0 : answer.scrollHeight;
+      const ms = closing ? 340 : 440;
+
+      running = answer.animate(
+        [
+          { height: `${from}px`, opacity: closing ? 1 : from > 0 ? 1 : 0 },
+          { height: `${to}px`, opacity: closing ? 0 : 1 },
+        ],
+        { duration: ms, easing: ease },
+      );
+      running.onfinish = () => {
+        if (closing) item.open = false;
+        item.classList.remove('closing');
+        running = null;
+      };
+    });
+  });
+</script>
 
 <style>
   .faq {
@@ -102,10 +148,17 @@ const faq = [
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.17s ease;
+    transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
   details[open] .faq-plus {
     transform: rotate(45deg);
+  }
+  /* Yopilayotganda belgi darhol qaytadi (javob hali yiğilayotgan bölsa ham) */
+  details.closing .faq-plus {
+    transform: none;
+  }
+  .answer {
+    overflow: hidden;
   }
   details p {
     margin: 0;

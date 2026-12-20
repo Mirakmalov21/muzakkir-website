@@ -39,7 +39,7 @@ gh pr create --fill               # pull request, keyin GitHub'da Merge
 src/
   site.ts                   nom, tavsif, aloqa pochtasi
   styles/global.css         ranglar ("Tong ayvoni"), umumiy uslublar, animatsiyalar
-  layouts/BaseLayout.astro  <head>, meta, favicon, shriftlar
+  layouts/BaseLayout.astro  <head>, meta, favicon, shriftlar, silliq scroll (Lenis)
   pages/index.astro         bosh sahifa: bo‘limlarni yig‘adi
   components/               har bir bo‘lim alohida fayl
   assets/                   Samarqand va vodiy rasmlari, logo (build paytida WebP ga aylanadi)
@@ -47,6 +47,8 @@ public/                     favicon va apple-touch-icon
 ```
 
 Shriftlar (DM Serif Display, Manrope, Amiri Quran) `@fontsource` paketlaridan saytning o‘zidan beriladi — Google Fonts'ga so‘rov ketmaydi.
+
+Silliq scroll [Lenis](https://github.com/darkroomengineering/lenis) (MIT) bilan: sichqoncha g‘ildiragi yumshoq aylanadi, menyu havolalari 1,5 soniyada ravon tushadi. Telefonda barmoq bilan aylantirish tabiiy qoladi. Savol-javoblar ochilib-yopilishi `Faq.astro` dagi kichik skript bilan animatsiya qilinadi. “Harakatni kamaytirish” yoqilgan bo‘lsa, ikkalasi ham o‘chadi.
 
 ## Eslatmalar
 
