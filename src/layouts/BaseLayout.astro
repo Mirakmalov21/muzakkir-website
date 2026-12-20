@@ -31,6 +31,11 @@ interface Props {
 const { lang, t, info } = useT(Astro.url);
 const { title = t.meta.title, description = t.meta.description } = Astro.props;
 const ogImage = new URL(info.ogImage, Astro.site);
+
+// Taşriflar hisoblagiçi (pastdagi skript). PUBLIC_STATS_URL berilmasa — işlab turgan server manzili.
+const statsEnv = String(import.meta.env.PUBLIC_STATS_URL ?? '').trim();
+const statsUrl = statsEnv || 'https://api.muzakkir.uz/api/site/v1/view';
+const statsExplicit = statsEnv !== '';
 ---
 
 <!doctype html>
@@ -126,6 +131,44 @@ const ogImage = new URL(info.ogImage, Astro.site);
           }, 1000);
         });
       }
+    </script>
+    <!--
+      Taşriflar hisoblagiçi: har sahifa oçilişida bitta POST. Cookie, localStorage va identifikator yöq.
+      Localhost'dan (PUBLIC_STATS_URL berilmagan bölsa) va avtomatlaştirilgan brauzerdan yuborilmaydi.
+      text/plain Blob: CORS preflight bölmaydi. Server javob bermasa — jim ötib ketadi.
+    -->
+    <script is:inline define:vars={{ statsUrl, statsExplicit }}>
+      try {
+        var statsHost = location.hostname;
+        var statsLocal = statsHost === 'localhost' || statsHost === '127.0.0.1' || statsHost === '[::1]';
+        if (!navigator.webdriver && (statsExplicit || !statsLocal)) {
+          var statsQuery = new URLSearchParams(location.search);
+          var statsView = {
+            path: location.pathname,
+            referrer: document.referrer || '',
+            lang: document.documentElement.lang || '',
+          };
+          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (key) {
+            var value = statsQuery.get(key);
+            if (value) statsView[key] = value;
+          });
+          statsView.screen_w = window.innerWidth;
+          var statsJson = JSON.stringify(statsView);
+          var statsSent = false;
+          try {
+            statsSent = !!navigator.sendBeacon && navigator.sendBeacon(statsUrl, new Blob([statsJson], { type: 'text/plain' }));
+          } catch (e) {}
+          if (!statsSent && window.fetch) {
+            fetch(statsUrl, {
+              method: 'POST',
+              body: statsJson,
+              keepalive: true,
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain' },
+            }).catch(function () {});
+          }
+        }
+      } catch (e) {}
     </script>
   </body>
 </html>

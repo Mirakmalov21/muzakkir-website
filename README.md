@@ -67,6 +67,7 @@ Silliq scroll [Lenis](https://github.com/darkroomengineering/lenis) (MIT) bilan:
 
 - Qur'on matnlari dizayndagi Unicode belgilar bilan aynan bir xil saqlangan (shadda va harakat tartibi, `ا` + `ٓ`). Tahrirlashda muharrir matnni NFC ga o‘tkazib yubormasligiga e'tibor bering: ko‘rinishi bir xil, lekin baytlari o‘zgaradi.
 - Aloqa pochtasi `src/site.ts` dagi `contactEmail` da: "Bizga yozing" va "Boğlaniş" shu manzilga olib boradi.
+- Tashriflar hisoblagichi `src/layouts/BaseLayout.astro` oxirida: har sahifa ochilishida `PUBLIC_STATS_URL` ga (standart `https://api.muzakkir.uz/api/site/v1/view`, build paytida o‘qiladi) bitta POST; cookie va identifikator yo‘q. Localhost'da faqat `PUBLIC_STATS_URL` berilsa yuboradi, masalan `PUBLIC_STATS_URL=http://127.0.0.1:8001/api/site/v1/view npm run dev`.
 
 ## Oyat (Sulus) va naqş
 
