@@ -115,9 +115,13 @@ const { t } = useT(Astro.url);
     .inner > svg { transition: transform 1.2s ease-out; }
     :global(.js) .inner:not(.is-in) > svg { transform: scaleX(.15); }
     @supports (animation-timeline: view()) {
-      .verse { view-timeline-name: --verse; }
+      .verse {
+        view-timeline-name: --verse;
+        /* Keep the minifier from folding the timeline into the animation shorthand. */
+        --shamsa-motion: unfold linear both;
+      }
       .verse::before, .verse::after {
-        animation: unfold linear both;
+        animation: var(--shamsa-motion);
         animation-timeline: --verse;
       }
       .verse::after { animation-direction: reverse; }
