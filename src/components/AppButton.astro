@@ -36,17 +36,26 @@ const { href, class: className } = Astro.props;
     font-weight: 700;
     font-size: 16px;
     box-shadow: 0 14px 28px -14px rgba(37, 95, 57, 0.75);
-    transition:
-      transform 0.17s ease,
-      background-color 0.17s ease;
+    transition: opacity 0.17s ease;
+  }
+  /* Keep the hit area still while the hover color fades over the gradient. */
+  .app-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background: #1e5130;
+    opacity: 0;
+    transition: opacity 0.25s ease;
   }
   .app-btn:hover {
     color: #ffffff;
-    background: #1e5130;
-    transform: translateY(-2px);
+  }
+  .app-btn:hover::before {
+    opacity: 1;
   }
   .app-btn:active {
-    transform: translateY(0);
     opacity: 0.9;
   }
 
@@ -89,6 +98,7 @@ const { href, class: className } = Astro.props;
 
   @media (prefers-reduced-motion: reduce) {
     .app-btn,
+    .app-btn::before,
     .app-btn :global(.app-btn-rosette) {
       transition: none;
     }
