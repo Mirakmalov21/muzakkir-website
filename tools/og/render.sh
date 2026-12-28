@@ -1,14 +1,14 @@
 #!/bin/sh
-# Ulaşiş rasmlarini (public/og.jpg, og-en.jpg, og-ru.jpg, og-ar.jpg; 1200×630) og.html dan Chrome bilan çizadi.
+# Ulaşiş rasmlarini (public/og.jpg — inglizça, og-ar.jpg, og-tr.jpg, og-ru.jpg, og-uz.jpg; 1200×630) og.html dan Chrome bilan çizadi.
 # Sarlavha matnlari saytning özidan olinadi: src/i18n/<til>.ts → hero.title va hero.titleAccent.
 # Işlatiş: website papkasidan  sh tools/og/render.sh        (yoki faqat bittasi: sh tools/og/render.sh ru)
 set -e
 cd "$(dirname "$0")"
 ROOT="$(cd ../.. && pwd)"
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
-LANGS="${*:-uz en ru ar}"
+LANGS="${*:-en ar tr ru uz}"
 for L in $LANGS; do
-  OUT=og-$L.jpg; [ "$L" = uz ] && OUT=og.jpg
+  OUT=og-$L.jpg; [ "$L" = en ] && OUT=og.jpg
   DIR=ltr; [ "$L" = ar ] && DIR=rtl
   # Node 22+ TypeScript faylni tuğridan-tuğri öqiy oladi
   TEXT="$(node --input-type=module -e "const d = (await import('$ROOT/src/i18n/$L.ts')).default; process.stdout.write(JSON.stringify([d.hero.title, d.hero.titleAccent]))" 2>/dev/null)"

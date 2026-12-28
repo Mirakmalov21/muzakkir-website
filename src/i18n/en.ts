@@ -62,7 +62,7 @@ const en: Dict = {
     },
     mushaf: {
       title: 'Mushaf and languages',
-      body: 'Pages of the Madinah mushaf and recitations by qaris. The app is in Uzbek (Latin and Cyrillic), Russian and English.',
+      body: 'Pages of the Madinah mushaf and recitations by qaris. The app is in English, Arabic, Uzbek (Latin and Cyrillic), Russian and Turkish.',
     },
   },
   how: {
@@ -76,6 +76,7 @@ const en: Dict = {
     result: 'Result',
     resultName: 'Al-Mulk · Ayah 1',
     accuracy: 'Accuracy 89%',
+    score: '89%',
     legend: ['Correct', 'Close', 'Wrong', 'Missed'],
   },
   faq: {

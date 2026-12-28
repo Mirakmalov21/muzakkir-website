@@ -35,15 +35,15 @@ gh pr create --fill               # pull request, keyin GitHub'da Merge
 
 ## Tillar
 
-Sayt to‘rt tilda: o‘zbekcha `/` (asosiy), inglizcha `/en/`, ruscha `/ru/`, arabcha `/ar/` (o‘ngdan chapga).
+Sayt besh tilda: inglizcha `/` (asosiy), arabcha `/ar/` (o‘ngdan chapga), turkcha `/tr/`, ruscha `/ru/`, o‘zbekcha `/uz/`. Eski `/en/` manzili `/` ga o‘tkazadi (`astro.config.mjs`).
 
-- Barcha matnlar `src/i18n/` da: `uz.ts` asosiy jadval, `en.ts`, `ru.ts`, `ar.ts` aynan shu shaklda. Matnni o‘zgartirish uchun komponentga emas, shu fayllarga yoziladi.
+- Barcha matnlar `src/i18n/` da: `uz.ts` asosiy jadval, `en.ts`, `ar.ts`, `tr.ts`, `ru.ts` aynan shu shaklda. Matnni o‘zgartirish uchun komponentga emas, shu fayllarga yoziladi.
 - Ilovadagi atamalar (Live check, Живая проверка, Forgot/Hard/Good/Easy…) `app/src/lib/i18n/` dagi tarjimalar bilan bir xil.
-- Til sahifa manzilidan aniqlanadi (`useT(Astro.url)`); sahifa fayllari `src/pages/{en,ru,ar}/index.astro` bir xil `HomePage` ni chiqaradi.
+- Til sahifa manzilidan aniqlanadi (`useT(Astro.url)`); sahifa fayllari `src/pages/{ar,tr,ru,uz}/index.astro` bir xil `HomePage` ni chiqaradi.
 - Shriftlar: lotin — DM Serif Display / Manrope; ruscha sarlavhalar — Source Serif 4 (DM Serif shundan yasalgan, unda kirill yo‘q); arabcha — Amiri / IBM Plex Sans Arabic. Hammasi OFL, saytning o‘zidan beriladi.
 - Arabcha sahifada `dir="rtl"`: joylashuv uchun `left/right` o‘rniga `inset-inline-start/end` ishlatiladi, shunda o‘zi o‘giriladi.
 - Til almashtirgich `src/components/LangSwitch.astro` da (kanvasdagi "Til 1 · Matnli" varianti). JS bo‘lmasa ham `<details>` bilan ishlaydi; JS bilan menyu animatsiya bilan ochilib-yopiladi, Esc va tashqariga bosish yopadi. Til almashganda sahifa `@view-transition` bilan silliq almashadi (`global.css`); bu imkoniyat yo‘q brauzerda sahifa oddiy ochiladi.
-- Google uchun har sahifada `hreflang` havolalari va `sitemap.xml` da to‘rtala manzil bor. Har til uchun alohida ulashish rasmi: `public/og.jpg`, `og-en.jpg`, `og-ru.jpg`, `og-ar.jpg` (`sh tools/og/render.sh`).
+- Google uchun har sahifada `hreflang` havolalari va `sitemap.xml` da beshala manzil bor. Har til uchun alohida ulashish rasmi: `public/og.jpg` (inglizcha), `og-ar.jpg`, `og-tr.jpg`, `og-ru.jpg`, `og-uz.jpg` (`sh tools/og/render.sh`).
 
 ## Tuzilma
 
@@ -52,8 +52,8 @@ src/
   site.ts                   nom, tavsif, aloqa pochtasi
   styles/global.css         ranglar ("Tong ayvoni"), umumiy uslublar, animatsiyalar
   layouts/BaseLayout.astro  <head>, meta, favicon, shriftlar, silliq scroll (Lenis)
-  i18n/                     to‘rt tilning matnlari (uz, en, ru, ar)
-  pages/                    / , /en/, /ru/, /ar/ — hammasi components/HomePage.astro
+  i18n/                     besh tilning matnlari (en, ar, tr, ru, uz)
+  pages/                    / , /ar/, /tr/, /ru/, /uz/ — hammasi components/HomePage.astro
   components/               har bir bo‘lim alohida fayl
   assets/                   Samarqand va vodiy rasmlari, logo (build paytida WebP ga aylanadi)
 public/                     favicon va apple-touch-icon

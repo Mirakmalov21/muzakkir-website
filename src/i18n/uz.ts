@@ -1,5 +1,5 @@
 // Saytning barça matnlari, özbekça (yangi lotin alifbosi: ö, ğ, ş, ç — ilovadagi
-// app/src/lib/i18n/script.ts bilan bir xil). Bu asosiy jadval: en.ts, ru.ts va ar.ts
+// app/src/lib/i18n/script.ts bilan bir xil). Bu asosiy jadval: en.ts, ar.ts, tr.ts va ru.ts
 // aynan şu şaklda bölişi kerak (TypeScript tekşiradi).
 const uz = {
   meta: {
@@ -62,7 +62,7 @@ const uz = {
     },
     mushaf: {
       title: 'Mushaf va tillar',
-      body: 'Madina mushafi sahifalari, qorilar tilovati. Ilova özbek (lotin va kirill), rus va ingliz tillarida.',
+      body: 'Madina mushafi sahifalari, qorilar tilovati. Ilova ingliz, arab, özbek (lotin va kirill), rus va turk tillarida.',
     },
   },
   how: {
@@ -76,6 +76,7 @@ const uz = {
     result: 'Natija',
     resultName: 'Mulk · 1-oyat',
     accuracy: 'Aniqlik 89%',
+    score: '89%',
     legend: ['Töğri', 'Yaqin', 'Xato', 'Tuşib qolgan'],
   },
   faq: {

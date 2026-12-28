@@ -21,8 +21,8 @@ const ratingColors = [
 ];
 const ratings = t.features.review.ratings.map((label, i) => ({ label, ...ratingColors[i] }));
 
-// Ilova tillari (öz nomlari bilan). Sahifa tilidagisi belgilanadi; ilovada arabça yöq — unda özbekça.
-const languages = ['Özbekça', 'Ўзбекча', 'Русский', 'English'];
+// Ilova tillari (öz nomlari bilan), ilovadagi tartibda. Sahifa tilidagisi belgilanadi.
+const languages = ['English', 'العربية', 'Özbekça', 'Русский', 'Türkçe', 'Ўзбекча'];
 const activeLang = Math.max(0, languages.indexOf(LANG_INFO[lang].name));
 import AyahMark from './ornament/AyahMark.astro';
 import SurahBanner from './ornament/SurahBanner.astro';
