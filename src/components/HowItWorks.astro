@@ -1,4 +1,5 @@
 ---
+import StepGirih from './ornament/StepGirih.astro';
 import CardTrim from './ornament/CardTrim.astro';
 import { useT } from '../i18n';
 const { t } = useT(Astro.url);
@@ -17,13 +18,19 @@ import AyahMark from './ornament/AyahMark.astro';
         <p class="eyebrow">{t.how.eyebrow}</p>
         <h2 class="section-title">{t.how.title}</h2>
       </div>
-      <ol class="steps">
+      <ol class="steps" data-reveal>
         {steps.map((s, i) => (
-          <li class="step" data-reveal style={`--d:${120 + i * 140}ms`}>
-            {i < steps.length - 1 && <span class="step-line" aria-hidden="true"></span>}
-            <span class:list={['step-badge', { last: i === steps.length - 1 }]}>
-              <span class="tile" aria-hidden="true"></span>
-              <span class="tile tile-rot" aria-hidden="true"></span>
+          <li class="step" style={`--delay:${i * 380}ms`}>
+            {i < steps.length - 1 && (
+              <span class="step-line" aria-hidden="true">
+                <svg viewBox="0 0 20 32" width="20" height="32" focusable="false">
+                  <path d="M10 18Q2 15 3 10Q8 10 10 18M10 18Q18 15 17 10Q12 10 10 18M10 5L12.6 9 10 14 7.4 9Z" fill="#bf8a32" />
+                  <circle cx="10" cy="22" r="1.85" fill="#c89746" />
+                </svg>
+              </span>
+            )}
+            <span class="step-badge">
+              <StepGirih step={i + 1} last={i === steps.length - 1} />
               <span class="step-no">{i + 1}</span>
             </span>
             <div class="step-text">
@@ -65,7 +72,7 @@ import AyahMark from './ornament/AyahMark.astro';
   .inner {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 112px 32px;
+    padding: 78px 32px;
     box-sizing: border-box;
     display: flex;
     flex-wrap: wrap;
@@ -83,9 +90,10 @@ import AyahMark from './ornament/AyahMark.astro';
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 10px;
   }
   .steps {
+    --badge: 66px;
     margin: 24px 0 0;
     padding: 0;
     list-style: none;
@@ -96,64 +104,60 @@ import AyahMark from './ornament/AyahMark.astro';
     position: relative;
     display: flex;
     align-items: flex-start;
-    gap: 20px;
-    padding-bottom: 30px;
+    gap: 19px;
+    padding-bottom: 34px;
   }
   .step:last-child {
     padding-bottom: 0;
   }
   .step-line {
     position: absolute;
-    inset-inline-start: 23px;
-    top: 54px;
-    bottom: 6px;
-    border-inline-start: 1.5px dashed #d2ae6a;
+    inset-inline-start: calc(var(--badge) / 2 - 10px);
+    top: calc(var(--badge) - 1px);
+    bottom: -1px;
+    width: 20px;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
   }
-
-  /* Sakkiz qirrali yulduz: ikki kvadrat ustma-ust */
-  .step-badge {
-    position: relative;
-    flex: none;
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .tile {
+  .step-line::before {
+    content: '';
     position: absolute;
-    inset-inline-start: 9px;
-    top: 9px;
-    width: 30px;
-    height: 30px;
-    box-sizing: border-box;
-    border: 1.5px solid var(--gold);
-    background: #fff1d6;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(#cba15d, #b58837 50%, #cba15d);
+    transform-origin: top;
   }
-  .tile-rot {
-    transform: rotate(45deg);
+  .step-line svg {
+    position: relative;
+  }
+  .step-badge {
+    flex: none;
+    position: relative;
+    width: var(--badge);
+    height: var(--badge);
+    display: grid;
+    place-items: center;
   }
   .step-no {
-    position: relative;
-    font-family: var(--font-display);
-    font-weight: var(--display-weight);
-    font-size: 20px;
-    line-height: 1;
-    color: #6b4300;
+    position: absolute;
+    font: 400 calc(var(--badge) * .355) / 1 var(--font-brand);
+    padding-bottom: 2px;
+    color: #133f2e;
   }
-  .step-badge.last .tile {
-    border-color: var(--emerald);
-    background: var(--emerald);
+  .step:last-child .step-no {
+    color: #ffefc3;
   }
-  .step-badge.last .step-no {
-    color: var(--paper);
+  .step:hover {
+    --girih-turn: 45deg;
   }
 
   .step-text {
     min-width: 0;
-    padding-top: 10px;
+    padding-top: 3px;
   }
   .step-text h3 {
+    letter-spacing: -.025em;
     margin: 0 0 6px;
     font-size: 19px;
     line-height: 1.4;
@@ -161,6 +165,8 @@ import AyahMark from './ornament/AyahMark.astro';
     color: var(--ink);
   }
   .step-text p {
+    max-width: 25em;
+    text-wrap: balance;
     margin: 0;
     font-size: 15.5px;
     line-height: 1.65;
@@ -234,6 +240,7 @@ import AyahMark from './ornament/AyahMark.astro';
     color: var(--emerald);
   }
   .result-ayah {
+    text-wrap: balance;
     margin: 0;
     font-family: var(--font-quran);
     font-size: clamp(26px, 2.5vw, 35px);
@@ -291,18 +298,44 @@ import AyahMark from './ornament/AyahMark.astro';
     z-index: -1;
   }
   .how:dir(rtl)::before { scale: -1 1; }
+  /* Use one reveal trigger for all three steps. Only the children move. */
   @media (prefers-reduced-motion: no-preference) {
-    .step.is-in .tile-rot { animation: turn .8s var(--d) cubic-bezier(.22,.72,.23,1) backwards; }
-    .step.is-in .step-line {
-      animation: connect .65s var(--d) ease-out backwards;
-      transform-origin: top;
+    :global(.js) .steps[data-reveal] {
+      transform: none;
+      transition: none;
+    }
+    .steps.is-in .step-badge {
+      animation: arrive .54s cubic-bezier(.22, .77, .18, 1) var(--delay) backwards;
+    }
+    .steps.is-in .step-text {
+      animation: appear .45s ease-out calc(var(--delay) + 50ms) backwards;
+    }
+    .steps.is-in .step-line::before {
+      animation: connect .36s ease-in-out calc(var(--delay) + 250ms) backwards;
+    }
+    .steps.is-in .step-line svg {
+      animation: arrive .32s ease-out calc(var(--delay) + 390ms) backwards;
     }
   }
-  @keyframes turn { from { transform: rotate(-45deg) scale(.5); } }
-  @keyframes connect { from { transform: scaleY(0); } }
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(4px) scale(.85); }
+  }
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(6px); }
+  }
+  @keyframes connect {
+    from { opacity: 0; transform: scaleY(0); }
+  }
+  @media (max-width: 760px) {
+    .inner { padding: 42px 20px; gap: 36px; }
+    .steps-col { gap: 6px; }
+    .steps { --badge: 56px; }
+    .step { gap: 14px; padding-bottom: 22px; }
+    .step-text { padding-top: 2px; }
+    .step-text h3 { font-size: 18px; }
+    .step-text p { font-size: 14px; }
+  }
   @media (max-width: 640px) {
-    .inner { padding: 72px 20px; gap: 36px; }
-    .step { gap: 14px; padding-bottom: 24px; }
     .result { padding: 28px 22px; }
     .result-name { font-size: 24px; }
     .score { width: 68px; height: 68px; }
