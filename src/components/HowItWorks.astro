@@ -1,10 +1,14 @@
 ---
+import { getImage } from 'astro:assets';
+import valley from '../assets/vodiy.jpg';
+import SurahBanner from './ornament/SurahBanner.astro';
 import StepGirih from './ornament/StepGirih.astro';
 import CardTrim from './ornament/CardTrim.astro';
 import { useT } from '../i18n';
 const { t } = useT(Astro.url);
 
 const steps = t.how.steps;
+const land = await getImage({ src: valley, width: 1120, format: 'webp', quality: 78 });
 
 const legendLines = ['3px solid #103722', '3px dotted #C98A1C', '3px solid #B3261E', '3px dashed #C9645B'];
 const legend = t.how.legend.map((label, i) => ({ label, line: legendLines[i] }));
@@ -20,7 +24,7 @@ import AyahMark from './ornament/AyahMark.astro';
       </div>
       <ol class="steps" data-reveal>
         {steps.map((s, i) => (
-          <li class="step" style={`--delay:${i * 380}ms`}>
+          <li class:list={['step', { selected: i === steps.length - 1 }]} style={`--delay:${i * 380}ms`}>
             {i < steps.length - 1 && (
               <span class="step-line" aria-hidden="true">
                 <svg viewBox="0 0 20 32" width="20" height="32" focusable="false">
@@ -30,11 +34,16 @@ import AyahMark from './ornament/AyahMark.astro';
               </span>
             )}
             <span class="step-badge">
-              <StepGirih step={i + 1} last={i === steps.length - 1} />
+              <StepGirih step={i + 1} />
               <span class="step-no">{i + 1}</span>
             </span>
             <div class="step-text">
-              <h3>{s.title}</h3>
+              <h3>
+                <button type="button" aria-controls="example" aria-pressed={i === steps.length - 1} disabled>
+                  {s.title}
+                  <svg viewBox="0 0 16 16" width="16" height="16" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+                </button>
+              </h3>
               <p>{s.text}</p>
             </div>
           </li>
@@ -42,22 +51,46 @@ import AyahMark from './ornament/AyahMark.astro';
       </ol>
     </div>
 
-    <div class="result" data-reveal style="--d:150ms">
+    <div class="result" id="example" data-reveal style="--d:150ms">
       <CardTrim inset={10} radius={18} />
-      <div class="result-head">
-        <div class="result-title">
-          <span class="result-label">{t.how.result}</span>
-          <span class="result-name">{t.how.resultName}</span>
+      <div class="scene choose" aria-hidden="true" style={`--valley:url(${land.src})`}>
+        <span class="result-label">{steps[0].title}</span>
+        <SurahBanner surah={67} name="سورة الملك" />
+        <div class="result-name">{t.how.resultName}</div>
+        <div class="verse-picker" dir="rtl">
+          {['١','٢','٣','٤','٥'].map(n => <span><AyahMark n={n} /></span>)}
         </div>
-        <div class="score" role="img" aria-label={t.how.accuracy}><span>{t.how.score}</span></div>
       </div>
-      <p class="result-ayah" lang="ar" dir="rtl">
-        تَبَـٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ <span class="near">وَهُوَ</span> عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ <AyahMark n="١" />
-      </p>
-      <div class="legend">
-        {legend.map((l) => (
-          <span class="legend-item"><span class="legend-line" aria-hidden="true" style={`border-bottom:${l.line}`}></span>{l.label}</span>
-        ))}
+      <div class="scene recite" aria-hidden="true">
+        <span class="result-label">{t.how.resultName}</span>
+        <div class="sound">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <rect x="8" y="2" width="8" height="13" rx="4"/><path d="M4 10a8 8 0 0 0 16 0M12 18v4m-3 0h6"/>
+          </svg>
+        </div>
+        <div class="meter">
+          {Array.from({length: 39}, (_, i) => (
+            <span style={`height:${Math.round(6 + Math.sin(i * Math.PI / 38) * (14 + Math.cos(i*2.7) * 11))}px;animation-delay:-${i*117}ms`}></span>
+          ))}
+        </div>
+        <div class="result-name">{t.features.live.listening}</div>
+      </div>
+      <div class="scene report" aria-hidden="false">
+        <div class="result-head">
+          <div class="result-title">
+            <span class="result-label">{t.how.result}</span>
+            <span class="result-name">{t.how.resultName}</span>
+          </div>
+          <div class="score" role="img" aria-label={t.how.accuracy}><span>{t.how.score}</span></div>
+        </div>
+        <p class="result-ayah" lang="ar" dir="rtl">
+          تَبَـٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ <span class="near">وَهُوَ</span> عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ <AyahMark n="١" />
+        </p>
+        <div class="legend">
+          {legend.map((l) => (
+            <span class="legend-item"><span class="legend-line" aria-hidden="true" style={`border-bottom:${l.line}`}></span>{l.label}</span>
+          ))}
+        </div>
       </div>
     </div>
   </div>
@@ -145,12 +178,38 @@ import AyahMark from './ornament/AyahMark.astro';
     padding-bottom: 2px;
     color: #133f2e;
   }
-  .step:last-child .step-no {
+  .step.selected {
+    --girih-turn: 45deg;
+    --glaze: #20704c;
+    --shade: #033927;
+    --flower: #fce0a4;
+    --leaf-tip: #a7c6a0;
+  }
+  .step.selected .step-no {
     color: #ffefc3;
   }
-  .step:hover {
-    --girih-turn: 45deg;
+  .step:hover { --girih-turn: 67.5deg; }
+  .step button {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: start;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
+  .step button::after { z-index: 1; content: ''; position: absolute; inset: 0 0 15px; }
+  .step button svg { color: #ae7828; flex: none; }
+  .step button:dir(rtl) svg { scale: -1 1; }
+  .step button:disabled { cursor: default; }
+  .step button:disabled svg { display: none; }
+  .step.selected button, .step:hover button { color: var(--emerald); }
+  .step.selected button svg { translate: 4px; }
+  .step.selected button:dir(rtl) svg { translate: -4px; }
 
   .step-text {
     min-width: 0;
@@ -177,17 +236,86 @@ import AyahMark from './ornament/AyahMark.astro';
   .result {
     position: relative;
     flex: 1.15 1 460px;
+    isolation: isolate;
     min-width: 0;
     box-sizing: border-box;
     background: #fffdf8;
     border: 1px solid var(--line);
     border-radius: 28px;
     padding: 40px;
-    box-shadow: 0 40px 80px -48px rgba(16, 55, 34, 0.5);
+    box-shadow: 0 34px 62px -36px #5f4e2745, 0 8px 0 -3px #fffaf1, 0 9px 0 -3px #dfc299, 0 15px 0 -6px #fff9f1, 0 16px 0 -6px #dfc299;
+    display: grid;
+  }
+  .scene {
+    min-width: 0;
+    grid-area: 1 / 1;
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
+  .scene[aria-hidden=true] { visibility: hidden; }
+  .scene[aria-hidden=false] { visibility: visible; }
+  .choose, .recite {
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+  .choose, .recite { position: relative; isolation: isolate; }
+  .choose::before, .recite::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+  }
+  .choose::before {
+    inset: -18px;
+    bottom: -28px;
+    background: var(--valley) center bottom / 100% auto no-repeat;
+    mask-image: linear-gradient(transparent 56%, black 100%);
+    border-radius: 15px;
+  }
+  .recite::before {
+    inset: -4% 0 0;
+    background: url('../assets/shamsa.svg') center 24% / auto 80% no-repeat;
+    mask-image: linear-gradient(transparent, black 36%, transparent 82%);
+    filter: brightness(.8);
+    opacity: .36;
+  }
+  .report { justify-content: space-between; }
+  .verse-picker, .meter { display: flex; justify-content: center; align-items: center; }
+  .verse-picker { gap: clamp(4px, 1vw, 14px); }
+  .verse-picker span {
+    width: clamp(36px, 4.6vw, 58px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    font-size: clamp(24px, 3vw, 36px);
+    border-radius: 12px;
+  }
+  .verse-picker span:first-child { background: #e4f0df; box-shadow: inset 0 0 0 1px var(--leaf); }
+  .sound {
+    display: grid;
+    place-items: center;
+    position: relative;
+    width: 78px;
+    height: 78px;
+    margin-block: 14px;
+    color: var(--paper);
+    background: linear-gradient(145deg, #26704b, #04372c);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px #fffdf8,0 0 0 5px #cca054;
+  }
+  .sound::before, .sound::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid #c0892f;
+    border-radius: inherit;
+  }
+  .meter { height: 36px; gap: clamp(2px, .33vw, 5px); }
+  .meter span { background: var(--leaf); width: 3px; border-radius: 3px; }
+  .meter span:nth-child(4n) { background: var(--gold); }
   .result-head {
     display: flex;
     flex-wrap: wrap;
@@ -274,7 +402,7 @@ import AyahMark from './ornament/AyahMark.astro';
     width: 24px;
   }
 
-  :global(.js) .result:not(.is-in) .score {
+  .report[aria-hidden=true] .score, :global(.js) .result:not(.is-in) .score {
     --score: 0%;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -300,6 +428,22 @@ import AyahMark from './ornament/AyahMark.astro';
   .how:dir(rtl)::before { scale: -1 1; }
   /* Use one reveal trigger for all three steps. Only the children move. */
   @media (prefers-reduced-motion: no-preference) {
+    .step button svg { transition: translate .3s; }
+    .choose[aria-hidden=false] .verse-picker span { animation: arrive .42s backwards; }
+    .choose[aria-hidden=false] .verse-picker span:first-child { animation: choose-ayah .95s .2s backwards; }
+    @keyframes choose-ayah {
+      from { box-shadow: none; background: transparent; }
+      55% { transform: translateY(-4px); }
+    }
+    .step-no { transition: color .4s; }
+    .scene[aria-hidden=false] { animation: sheet-in .55s cubic-bezier(.2,.68,.2,1) backwards; }
+    .recite[aria-hidden=false] .meter span { animation-name: wave; animation-duration: .52s; animation-iteration-count: 8; animation-direction: alternate; }
+    .recite[aria-hidden=false] .sound::before, .recite[aria-hidden=false] .sound::after { animation: radiate 1.6s ease-out 3; }
+    .recite[aria-hidden=false] .sound::after { animation-delay: .52s; }
+    .report[aria-hidden=false] .near { animation: mark-word .62s .38s backwards; }
+    @keyframes sheet-in { from { opacity: 0; transform: perspective(700px) rotateX(-9deg) translateY(-8px); } }
+    @keyframes radiate { from { opacity: .7; } to { transform: scale(1.8); opacity: 0; } }
+    @keyframes mark-word { from { color: var(--ink); text-decoration-color: transparent; } }
     :global(.js) .steps[data-reveal] {
       transform: none;
       transition: none;
@@ -338,6 +482,7 @@ import AyahMark from './ornament/AyahMark.astro';
   @media (max-width: 640px) {
     .result { padding: 28px 22px; }
     .result-name { font-size: 24px; }
+    .choose::before { inset: 0 -10px -16px; }
     .score { width: 68px; height: 68px; }
     .score span { width: 55px; height: 55px; font-size: 19px; }
     .legend {
@@ -349,3 +494,61 @@ import AyahMark from './ornament/AyahMark.astro';
     .result-ayah { font-size: 24px; }
   }
 </style>
+
+<script>
+  const how = document.querySelector<HTMLElement>('#qanday')!;
+  const example = how.querySelector<HTMLElement>('#example')!;
+  const controls = how.querySelectorAll<HTMLButtonElement>('.step button');
+  const scenes = example.querySelectorAll<HTMLElement>('.scene');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = false;
+  let advance: number;
+
+  function select(index: number) {
+    controls.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === index));
+      button.closest('li')!.classList.toggle('selected', i === index);
+      scenes[i].setAttribute('aria-hidden', String(i !== index));
+    });
+  }
+
+  // Give the example one pass, then leave the result visible. Manual selection always wins.
+  function cancelTour() {
+    playing = false;
+    clearTimeout(advance);
+    observer?.disconnect();
+  }
+  function tour(index: number) {
+    select(index);
+    if (index === scenes.length - 1) cancelTour();
+    else advance = window.setTimeout(() => tour(index + 1), index === 0 ? 1400 : 1700);
+  }
+  let observer: IntersectionObserver | undefined;
+  if (!calm.matches && typeof IntersectionObserver !== 'undefined') {
+    observer = new IntersectionObserver(([entry]) => {
+      if (!playing && entry.intersectionRatio >= .5) {
+        playing = true;
+        tour(0);
+      } else if (playing && !entry.isIntersecting) {
+        cancelTour();
+        select(2);
+      }
+    }, { threshold: [0, .5] });
+    observer.observe(example);
+  }
+  calm.addEventListener('change', () => {
+    if (playing) select(2);
+    cancelTour();
+  });
+  controls.forEach((button, i) => {
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      cancelTour();
+      select(i);
+      const bounds = example.getBoundingClientRect();
+      if (bounds.bottom > innerHeight || bounds.top < 0) {
+        example.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth', block: 'nearest' });
+      }
+    });
+  });
+</script>

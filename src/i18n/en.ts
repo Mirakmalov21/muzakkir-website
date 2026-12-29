@@ -39,6 +39,36 @@ const en: Dict = {
     ref: 'Surah Al-Ghashiyah, ayah 21',
     about: '“Muzakkir” means “the one who reminds.” The app helps you keep what you have memorized and catch mistakes in time.',
   },
+  recitation: {
+    play: 'Listen to the recitation',
+    reciter: 'Mahmoud Khalil Al-Husary',
+    openVerse: 'Open the verse',
+  },
+  hadith: {
+    title: 'The virtues of the Qur’an',
+    meaning: 'Hadith meaning',
+    previous: 'Previous hadith',
+    next: 'Next hadith',
+    items: [
+      { text: 'The best among you are those who learn the Qur’an and teach it to others.', source: 'Al-Bukhari 5027' },
+      { text: 'Those who struggle to recite the Qur’an and stumble over its words receive two rewards.', source: 'Muslim 798a' },
+      { text: 'Recite the Qur’an. On the Day of Resurrection it will intercede for those who recite it.', source: 'Muslim 804a' },
+    ],
+  },
+  course: {
+    title: 'Muallimi soniy',
+    eyebrow: 'Learn to read the Qur’an · 72 lessons',
+    body: 'Start with Arabic letters and work your way up to Al-Fatiha and short surahs. In the app, listen to the teacher, read aloud and revisit the syllables you find difficult.',
+    listen: 'Tap an example to listen',
+    error: 'The recording could not be loaded. Please try again.',
+    stages: [
+      { title: 'Letters and vowels', range: 'Lessons 1–29', sample: 'Lesson 9 · The letter Bāʾ' },
+      { title: 'Long vowels and shadda', range: 'Lessons 30–32', sample: 'Lesson 31 · Shadda' },
+      { title: 'Reading rules', range: 'Lessons 33–47', sample: 'Lesson 33 · Hamza' },
+      { title: 'Al-Fatiha and short surahs', range: 'Lessons 48–72', sample: 'Lesson 48 · Al-Fatiha' },
+    ],
+    ayahs: ['Ayah 1', 'Ayah 2', 'Ayah 3'],
+  },
   features: {
     eyebrow: 'Features',
     title: 'A companion on the path to hifz',

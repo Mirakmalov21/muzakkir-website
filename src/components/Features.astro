@@ -12,6 +12,7 @@ const waveHeights = [
 // Natija qatori (öngdan çapga): 5-söz "yaqin".
 const chips = [58, 44, 50, 62, 38, 44, 34, 50, 58];
 const nearChip = 4;
+const verseWords = 'إِنَّ ٱلَّذِينَ يَخْشَوْنَ رَبَّهُم بِٱلْغَيْبِ لَهُم مَّغْفِرَةٌۭ وَأَجْرٌۭ كَبِيرٌۭ'.split(' ');
 
 const ratingColors = [
   { bg: '#FCE4DB', fg: '#8E2A1E' },
@@ -46,12 +47,15 @@ import SurahBanner from './ornament/SurahBanner.astro';
       </div>
       <div class="live-demo" aria-hidden="true">
         <p class="live-ayah" lang="ar" dir="rtl">
-          إِنَّ ٱلَّذِينَ يَخْشَوْنَ <span class="live-wrong">رَبَّهُم</span> بِٱلْغَيْبِ لَهُم مَّغْفِرَةٌۭ وَأَجْرٌۭ كَبِيرٌۭ <AyahMark n="١٢" />
+          {verseWords.map((word, i) => (
+            <><span class:list={['token', { 'live-wrong': i === 3 }]}>{word}</span>{' '}</>
+          ))}<AyahMark n="١٢" />
         </p>
+        <div class="read-track"><span></span></div>
         <div class="live-status">
           <span class="live-rec"><span class="live-rec-dot anim pulse"></span>{t.features.live.listening}</span>
-          <span class="live-time" data-ticker="18">00:18</span>
-          <span class="live-count">{t.features.live.count}</span>
+          <span class="live-time">00:18</span>
+          <span class="live-count" data-final={t.features.live.count}><span>{t.features.live.count}</span></span>
         </div>
       </div>
     </article>
@@ -153,8 +157,8 @@ import SurahBanner from './ornament/SurahBanner.astro';
   }
 
   .grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(12,minmax(0,1fr));
     gap: 20px;
   }
 
@@ -167,7 +171,7 @@ import SurahBanner from './ornament/SurahBanner.astro';
     border: 1px solid var(--line);
   }
   .card-wide {
-    flex: 7 1 560px;
+    grid-column: span 7;
     padding: 36px;
     display: flex;
     flex-wrap: wrap;
@@ -175,14 +179,14 @@ import SurahBanner from './ornament/SurahBanner.astro';
     gap: 28px 32px;
   }
   .card-narrow {
-    flex: 5 1 360px;
+    grid-column: span 5;
     padding: 32px;
     display: flex;
     flex-direction: column;
     gap: 24px;
   }
   .card-dark {
-    background-color: var(--emerald-deep);
+    background: linear-gradient(135deg,#003c30,#115d40);
     border: 0;
   }
 
@@ -239,6 +243,21 @@ import SurahBanner from './ornament/SurahBanner.astro';
     color: #1a1c2b;
     word-spacing: 3px;
   }
+  .token { border-radius: 5px; }
+  .read-track {
+    height: 3px;
+    margin-top: 12px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #ddcfb7;
+    direction: rtl;
+  }
+  .read-track span {
+    display: block;
+    height: 100%;
+    background: var(--leaf);
+    transform-origin: right;
+  }
   .live-wrong {
     color: #b3261e;
     text-decoration: underline solid #b3261e 2px;
@@ -247,7 +266,7 @@ import SurahBanner from './ornament/SurahBanner.astro';
   .live-status {
     margin-top: 4px;
     padding-top: 12px;
-    border-top: 1px solid #ddd3bb;
+    font-variant-numeric: tabular-nums;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -277,11 +296,15 @@ import SurahBanner from './ornament/SurahBanner.astro';
     color: var(--ink);
   }
   .live-count {
+    display: grid;
+    text-align: end;
     font-size: 12.5px;
     font-weight: 600;
     color: #5b6079;
   }
 
+  .live-count::after, .live-count span { grid-area: 1 / 1; }
+  .live-count::after { content: attr(data-final); visibility: hidden; }
   /* Kiçik kartalardagi namunalar */
   .demo {
     background: #f5ebdc;
@@ -445,7 +468,37 @@ import SurahBanner from './ornament/SurahBanner.astro';
     color: var(--paper);
   }
 
-  .card { isolation: isolate; }
+  .card {
+    isolation: isolate;
+    box-shadow: 0 10px 32px -20px #78491c40;
+    overflow: clip;
+  }
+  .card-wide:last-child { background: linear-gradient(120deg,#fffdf6,#fcf0d9); }
+  .demo-review { background: linear-gradient(130deg,#eff4e9,#e0ebdf); }
+  .demo, .live-demo, .mushaf {
+    border: 1px solid #d3bc8b80;
+    box-shadow: inset 0 1px #fff9, 0 14px 20px -18px #71553155;
+  }
+  .mushaf { background: #fffdf8; }
+  .ratings span { box-shadow: 0 1px 5px #0b392416; }
+  .mic { position: relative; }
+  .mic::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border: 1px solid var(--leaf);
+    border-radius: 50%;
+    opacity: 0;
+  }
+  .live-demo { box-shadow: 0 16px 40px -10px #00271d88; }
+  .card-dark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(116deg,transparent 38%,#fff3c652,transparent 60%);
+    pointer-events: none;
+    transform: translateX(-100%);
+  }
   .card::before {
     content: '';
     position: absolute;
@@ -465,16 +518,42 @@ import SurahBanner from './ornament/SurahBanner.astro';
     opacity: .38;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .card.is-in .wave span { animation: wave .68s var(--beat) ease-in-out 6 alternate; }
+    .token { transition: background-color .27s, color .3s, text-decoration-color .3s; }
+    .token.waiting { color: #786e60; text-decoration-color: transparent; }
+    .token.current { background: #d7e7cc; }
+    .token.current.live-wrong { background: #f5d8ce; }
+    .read-track span { transition: transform .36s ease-out; }
+    .card-dark.is-in::after { animation: sweep 1.55s .2s ease-out; }
+    .card.is-in .live-demo { animation: deal .85s .25s cubic-bezier(.24,.72,.25,1) backwards; }
+    .card.is-in .mic::after { animation: broadcast 1.4s ease-out 3; }
+    .card.is-in .wave span { animation: wave .4s var(--beat) ease-in-out 12 alternate; }
+    .card.is-in .mushaf { animation: deal 1s .25s cubic-bezier(.24,.72,.25,1) backwards; }
+    @media (hover: hover) and (pointer: fine) {
+      .card { transition: box-shadow .45s ease; }
+      .card:hover { box-shadow: 0 16px 48px -18px #69400b36; }
+      .card :is(.live-demo,.mushaf,.demo) { transition: translate .5s cubic-bezier(.25,.68,.26,1); }
+      .card:hover :is(.live-demo,.mushaf,.demo) { translate: 0 -5px; }
+    }
     .card.is-in .chip { animation: fill .48s var(--beat) ease-out backwards; transform-origin: right; }
     .card.is-in .progress-track span { animation: fill 1s .35s ease-out backwards; transform-origin: left; }
     .card.is-in .ratings span, .card.is-in .lang { animation: rise .6s var(--beat) ease-out backwards; }
-    .card.is-in .live-wrong { animation: mark .8s .6s ease-out backwards; }
+
     .card::before { transition: opacity .45s; }
     .card:hover::before { opacity: .45; }
   }
   @keyframes fill { from { transform: scaleX(0); } }
-  @keyframes mark { from { color: var(--ink); text-decoration-color: transparent; } }
+  @keyframes sweep { to { transform: translateX(100%); } }
+  @keyframes broadcast { from { opacity: .6; } to { transform: scale(1.6); opacity: 0; } }
+  @keyframes deal { from { opacity: 0; transform: perspective(800px) translateY(24px) rotateX(18deg) rotateZ(2deg); } }
+  @media (max-width: 1100px) {
+    .card-wide, .card-narrow { grid-column: span 6; padding: 28px; justify-content: center; }
+    .card-wide { flex-direction: column; align-items: stretch; }
+    .card-wide .card-text, .mushaf-demo, .live-demo { flex: none; }
+    .card-dark .card-text { order: 1; }
+  }
+  @media (max-width: 790px) {
+    .card-wide, .card-narrow { grid-column: span 12; }
+  }
   @media (max-width: 640px) {
     .features { padding: 72px 20px; gap: 30px; }
     .card-narrow, .card-wide { padding: 26px; gap: 20px; }
@@ -495,3 +574,44 @@ import SurahBanner from './ornament/SurahBanner.astro';
     .ratings span, .lang { padding-inline: 4px; }
   }
 </style>
+
+<script>
+  // One short, silent reading demonstration. No microphone or running clock.
+  const demo = document.querySelector<HTMLElement>('.live-demo')!;
+  const tokens = demo.querySelectorAll<HTMLElement>('.token');
+  const counter = demo.querySelector<HTMLElement>('.live-count span')!;
+  const finalCount = counter.textContent;
+  const time = demo.querySelector<HTMLElement>('.live-time')!;
+  const track = demo.querySelector<HTMLElement>('.read-track span')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer: number;
+  function renderCount(n: number) {
+    tokens.forEach((token, i) => {
+      token.classList.toggle('waiting', i >= n);
+      token.classList.toggle('current', i === n - 1 && n < tokens.length);
+    });
+    time.textContent = '00:' + (14 + Math.floor(n / tokens.length * 4));
+    track.style.transform = 'scaleX(' + n / tokens.length + ')';
+    const localCount = n + ' / ' + tokens.length;
+    counter.textContent = n === tokens.length ? finalCount : localCount;
+  }
+  if (typeof IntersectionObserver !== 'undefined' && !reduced.matches) {
+    const observe = new IntersectionObserver(([entry]) => {
+      clearTimeout(timer);
+      if (entry.intersectionRatio < .48 || reduced.matches) {
+        renderCount(tokens.length);
+        return;
+      }
+      function read(n: number) {
+        renderCount(n);
+        if (n < tokens.length) timer = window.setTimeout(() => read(n + 1), n === 0 ? 650 : 445);
+      }
+      read(0);
+    }, { threshold: .48 });
+    observe.observe(demo);
+    reduced.addEventListener('change', () => {
+      clearTimeout(timer);
+      renderCount(tokens.length);
+    });
+  }
+</script>

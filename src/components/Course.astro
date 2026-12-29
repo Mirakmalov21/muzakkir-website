@@ -1,0 +1,395 @@
+---
+import CourseDoors from './ornament/CourseDoors.astro';
+import { getImage } from 'astro:assets';
+import tiles from '../assets/peshtoq.jpg';
+import valley from '../assets/vodiy.jpg';
+import { useT } from '../i18n';
+const { t: { course } } = useT(Astro.url);
+const frame = await getImage({ src: tiles, width: 920, format: 'webp', quality: 81 });
+const land = await getImage({ src: valley, width: 1120, format: 'webp', quality: 78 });
+
+// The same order and recording IDs as the app's course/book.ts. Lesson 48 starts
+// with isti'adha, so its first ayah is clip 02.
+const examples = [
+  { lesson: 9, words: ['بَ', 'بِ', 'بُ'] },
+  { lesson: 31, words: ['رَبَّ', 'رَبِّ', 'رَبُّ'] },
+  { lesson: 33, words: ['أَمَرَ', 'أَخَذَ', 'قَرَأَ'] },
+  { lesson: 48, words: ['بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ', 'ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ', 'ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ'] },
+];
+const arch = 'M230 26C184 78 22 94 22 218V469Q22 482 35 482H425Q438 482 438 469V218C438 94 276 78 230 26Z';
+---
+
+<section class="course" id="muallimi-soniy" aria-labelledby="course-title">
+  <div class="spread">
+    <div class="intro" data-reveal>
+      <p class="eyebrow">{course.eyebrow}</p>
+      <h2 id="course-title" class="section-title">{course.title}</h2>
+      <p class="description">{course.body}</p>
+    </div>
+    <div class="chapters" data-reveal>
+      {course.stages.map(({ title, range }, i) => (
+        <button type="button" class="chapter" style={`--wait:${i * 95}ms`} aria-pressed={i === 0} aria-controls="course-preview" disabled>
+          <span class="numeral" aria-hidden="true">{i + 1}</span>
+          <span class="name">{title}</span>
+          <span class="range">{range}</span>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m7 4 6 6-6 6"/>
+          </svg>
+        </button>
+      ))}
+    </div>
+    <div class="preview" id="course-preview" data-reveal>
+      <div class="panel" style={`--tiles:url(${frame.src})`}>
+        <svg class="portal" viewBox="0 0 460 504" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="course-arch"><path d={arch}/></clipPath>
+            <linearGradient id="course-mist" x2="0" y2="1">
+              <stop stop-color="#fffbef"/>
+              <stop offset=".55" stop-color="#fffbef" stop-opacity=".91"/>
+              <stop offset="1" stop-color="#fffbef" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="course-gold" x2=".8" y2=".85">
+              <stop stop-color="#be8334"/><stop offset=".32" stop-color="#ffe196"/>
+              <stop offset=".68" stop-color="#c48b36"/><stop offset="1" stop-color="#ffdf99"/>
+            </linearGradient>
+          </defs>
+          <g clip-path="url(#course-arch)">
+            <path d={arch} fill="#fffbef"/>
+            <image href={land.src} x="-20" y="233" width="500" height="250"/>
+            <path d="M0 232H460V480H0Z" fill="url(#course-mist)"/>
+          </g>
+          <path d={arch} stroke="url(#course-gold)" stroke-width="4"/>
+          <path d={arch} transform="translate(8 10) scale(.965)" stroke="#cb923f" stroke-width="1"/>
+          <path d="M230 9Q232 21 242 25Q232 29 230 41Q228 29 218 25Q228 21 230 9Z" fill="#ffdb87"/>
+          <g stroke="#c28a34" fill="#c28a34">
+            <path d="M174 93h42m28 0h42" stroke-width="1"/>
+            <path d="m230 88 5 5-5 5-5-5Z"/>
+          </g>
+        </svg>
+        <CourseDoors />
+        <div class="samples">
+          {examples.map(({ lesson, words }, i) => (
+            <div class="sample" data-lesson={lesson} hidden={i !== 0}>
+              <h3>{course.stages[i].sample}</h3>
+              <div class="word" dir="rtl" lang="ar" aria-live="polite">{words[0]}</div>
+              <p class="hint">{course.listen}</p>
+              <div class="choices" dir="rtl">
+                {words.map((text, j) => (
+                  <button class="clip" type="button" data-text={text} aria-pressed={j === 0}
+                    data-src={`/muallimi-soniy/${lesson}-0${j + (lesson === 48 ? 2 : 1)}.m4a`}>
+                    {lesson === 48 ? <span dir="auto">{course.ayahs[j]}</span> : <span lang="ar">{text}</span>}
+                    <svg width="15" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path class="start" d="M3 2.8q0-2 1.8-1l9 5.2q1.6 1 0 2l-9 5.2q-1.8 1-1.8-1z"/>
+                      <path class="stop" d="M2 2h4v12H2zm8 0h4v12h-4z"/>
+                    </svg>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <audio preload="none"></audio>
+      <p class="error" role="alert" hidden>{course.error}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .course {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    color: var(--ivory);
+    background: radial-gradient(ellipse at 73% 47%, #27634d 0%, #09523c 29%, #053c30 69%, #042e26);
+    border-block: 1px solid #b78c48;
+  }
+  .course::before, .course::after {
+    position: absolute;
+    content: '';
+    z-index: -1;
+    pointer-events: none;
+  }
+  .course::before {
+    inset: 0;
+    background: url('../assets/naqsh-yashil.svg') center / 105px;
+    mask-image: linear-gradient(100deg, black, transparent 47%, black);
+    opacity: .42;
+  }
+  .course::after {
+    width: min(54vw,860px);
+    top: 50%;
+    inset-inline-end: -16%;
+    translate: 0 -50%;
+    aspect-ratio: 1;
+    background: url('../assets/shamsa.svg') center / contain no-repeat;
+    opacity: .21;
+  }
+  .course:dir(rtl) { background: radial-gradient(ellipse at 27% 47%,#27634d,#09523c 29%,#053c30 69%,#042e26); }
+  .course .eyebrow { color: #ffda91; }
+  .course .section-title { color: var(--paper); }
+  .error { color: #ffd3ae; }
+  .preview {
+    position: relative;
+    isolation: isolate;
+  }
+  .preview::before {
+    content: '';
+    position: absolute;
+    inset: -12%;
+    background: radial-gradient(ellipse closest-side,#eecc8080,transparent);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .spread {
+    max-width: 1200px;
+    margin: auto;
+    padding: clamp(76px, 7.6vw, 112px) 32px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 28px clamp(56px, 7vw, 108px);
+    position: relative;
+  }
+  .intro { align-self: end; }
+  .eyebrow { flex-wrap: wrap; font-size: 12px; }
+  .section-title { margin: 15px 0 18px; font-size: clamp(42px,4.4vw,64px); }
+  .description { margin: 0; font-size: clamp(16px,1.4vw,18px); color: #d7e7dc; line-height: 1.65; text-wrap: pretty; }
+  .chapters { align-self: start; display: grid; gap: 4px; }
+  button { font: inherit; color: var(--ink); cursor: pointer; padding: 0; }
+  .chapter {
+    display: grid;
+    grid-template-columns: 34px 1fr auto 18px;
+    align-items: center;
+    text-align: start;
+    gap: 14px;
+    padding: 13px 16px;
+    color: #fff8e9;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    background: transparent;
+  }
+  .name { font-size: 17px; font-weight: 750; }
+  .range { font-size: 13px; font-weight: 600; color: #c0dbc9; }
+  .chapter svg { color: #e9c88b; }
+  .chapter:dir(rtl) svg { transform: rotate(180deg); }
+  .numeral {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    background: #ffdf9e26;
+    color: #ffdf9e;
+    font: var(--display-weight) 19px/1 var(--font-display);
+    clip-path: polygon(50% 0,65% 14%,86% 14%,86% 35%,100% 50%,86% 65%,86% 86%,65% 86%,50% 100%,35% 86%,14% 86%,14% 65%,0 50%,14% 35%,14% 14%,35% 14%);
+  }
+  .chapter:hover { background: #ffefc710; }
+  .chapter[aria-pressed=true] { color: var(--ink); border-color: #ffdb88; background: linear-gradient(108deg,#fff9e9,#f9e9cb); box-shadow: 0 6px 20px #00251a33; }
+  .chapter[aria-pressed=true] :is(.range,svg) { color: #71521f; }
+  .chapter[aria-pressed=true] .numeral { background: var(--emerald); color: var(--ivory); }
+  .preview {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    justify-self: center;
+    width: min(100%, 466px);
+    container-type: inline-size;
+  }
+  .panel {
+    color: var(--ink);
+    overflow: clip;
+    position: relative;
+    aspect-ratio: 460 / 504;
+    border-radius: 7cqw;
+    background: linear-gradient(#06432c44,#052c24a1), var(--tiles) center / cover;
+    box-shadow: 0 28px 50px -18px #001c17a3, 0 0 0 1px #ebc582aa, 0 0 0 6px #07362e, 0 0 0 7px #efc77b8a;
+  }
+  .panel::before {
+    content: '';
+    position: absolute;
+    inset: 1.5cqw;
+    border-radius: 5.6cqw;
+    border: 1px solid #ffe1978a;
+  }
+  .portal { display: block; width: 100%; }
+  .samples { position: absolute; inset: 25% 9% auto; }
+  h3 { font-size: clamp(14px,4cqw,20px); text-align: center; margin: 0; font-weight: 750; }
+  .word {
+    height: 35cqw;
+    display: grid;
+    align-content: center;
+    text-align: center;
+    font: 17.5cqw/1.65 var(--font-quran);
+    padding-bottom: 6.8cqw;
+    box-sizing: border-box;
+    color: #064333;
+  }
+  [data-lesson="48"] .word { font-size: 7.2cqw; line-height: 2; padding-bottom: 0; text-wrap: balance; }
+  .hint { text-align: center; font-size: clamp(12px,3.2cqw,16px); color: var(--ink-soft); margin: 0 0 3cqw; font-weight: 650; }
+  .choices { display: grid; grid-template-columns: repeat(3,1fr); gap: 2cqw; }
+  .clip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2cqw;
+    background: #fffdf6ed;
+    border: 1px solid #ddc599;
+    border-radius: 3.5cqw;
+    min-height: max(48px,15cqw);
+    box-shadow: 0 3px 8px #54360612;
+    font-size: clamp(12px,3.3cqw,16px);
+    font-weight: 750;
+  }
+  .clip span:lang(ar) { font: 6.35cqw/1.55 var(--font-quran); padding-bottom: 2.2cqw; }
+  [data-lesson="48"] .clip span { font: inherit; padding: 0; }
+  .clip:hover { border-color: var(--emerald); }
+  .clip[aria-pressed=true] { background: var(--leaf); color: var(--paper); border-color: var(--leaf); }
+  .stop, .playing .start { display: none; }
+  .playing .stop { display: block; }
+  .error { font-size: 14px; text-align: center; }
+  :global(html:not(.js)) .choices, :global(html:not(.js)) .hint,
+  :global(html:not(.js)) .chapter svg { display: none; }
+  :global(html:not(.js)) .chapter { cursor: default; }
+  @media (prefers-reduced-motion: no-preference) {
+    button { transition: background-color .25s, border-color .25s, color .25s, box-shadow .25s; }
+    .sample:not([hidden]) { animation: enter .45s cubic-bezier(.21,.7,.2,1); }
+    .chapter { transition: background-color .3s, box-shadow .3s, border-color .3s; }
+    .numeral { transition: transform .6s cubic-bezier(.2,.75,.2,1); }
+    .chapter:hover .numeral { transform: scale(1.12); }
+    .chapters.is-in .chapter { animation: enter .62s var(--wait) cubic-bezier(.22,.7,.21,1) backwards; }
+    @supports (animation-timeline: view()) {
+      .course { view-timeline-name: --course; --turn: revolve linear both; }
+      .course::after { animation: var(--turn); animation-timeline: --course; }
+      @keyframes revolve { from { rotate: -20deg; } to { rotate: 20deg; } }
+    }
+    .playing { position: relative; }
+    .playing::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 2px solid #186644;
+      animation: echo 1s ease-out infinite;
+    }
+    @keyframes echo { to { transform: scale(1.13,1.22); opacity: 0; } }
+    @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+  }
+  @media (max-width: 1060px) {
+    .spread { column-gap: 32px; }
+    .chapter { gap: 9px; padding: 10px; }
+    .name { font-size: 15px; }
+    .range { font-size: 12px; }
+  }
+  @media (max-width: 860px) {
+    .spread { display: flex; flex-direction: column; gap: 24px; padding: 58px 20px 66px; max-width: 580px; }
+    .intro { text-align: center; }
+    .eyebrow { justify-content: center; letter-spacing: .09em; }
+    .description { font-size: 16px; }
+    .section-title { margin: 12px 0; font-size: clamp(35px,9.8vw,50px); }
+    .chapters { width: 100%; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .chapter { grid-template-columns: auto 1fr; gap: 3px 7px; background: #ffffff08; border-color: #eddaac44; }
+    .course::after { width: 145vw; top: 76%; inset-inline-end: -55%; }
+    .preview { width: min(calc(100% - 14px), 466px); margin-top: 10px; }
+    .numeral { width: 24px; grid-row: 1 / 3; font-size: 14px; }
+    .chapter svg { display: none; }
+    .range { grid-column: 2; }
+    .name { font-size: 14px; text-wrap: balance; }
+  }
+  @media (max-width: 420px) {
+    .spread { padding: 44px 16px 50px; gap: 18px; }
+    .description { font-size: 15px; }
+    .chapter { padding: 10px 6px; gap: 4px; }
+    .name { font-size: 13px; }
+    .clip { gap: 1cqw; }
+    .clip svg { width: 12px; }
+  }
+  @media (max-width: 359px) {
+    .chapter { grid-template-columns: 1fr; text-align: center; }
+    .range { grid-column: 1; }
+    .numeral { display: none; }
+  }
+</style>
+
+<script>
+  const course = document.querySelector<HTMLElement>('#muallimi-soniy')!;
+  const chapters = course.querySelectorAll<HTMLButtonElement>('.chapter');
+  const samples = course.querySelectorAll<HTMLElement>('.sample');
+  const audio = course.querySelector('audio')!;
+  const error = course.querySelector<HTMLElement>('.error')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let current: HTMLButtonElement | undefined;
+
+  // Wait until the arch is visible. Any interaction immediately clears the doors.
+  const preview = course.querySelector<HTMLElement>('.preview')!;
+  if (!calm.matches && typeof IntersectionObserver !== 'undefined') {
+    const doors = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= .42) preview.classList.add('opened');
+      else if (!entry.isIntersecting) preview.classList.remove('opened');
+    }, { threshold: [0, .42] });
+    doors.observe(preview);
+    course.addEventListener('click', () => {
+      preview.classList.add('skip-doors');
+      doors.disconnect();
+    }, { once: true });
+  } else {
+    preview.classList.add('skip-doors');
+  }
+
+  function stop() {
+    audio.pause();
+    current?.classList.remove('playing');
+    current = undefined;
+  }
+  audio.addEventListener('ended', stop);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+  });
+  if (typeof IntersectionObserver !== 'undefined') {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) stop();
+    }).observe(course);
+  }
+
+  chapters.forEach((chapter, index) => {
+    chapter.disabled = false;
+    chapter.addEventListener('click', () => {
+      if (!samples[index].hidden) return;
+      stop();
+      error.hidden = true;
+      chapters.forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === index));
+        samples[i].hidden = i !== index;
+      });
+    });
+  });
+
+  samples.forEach(sample => {
+    const word = sample.querySelector<HTMLElement>('.word')!;
+    const clips = sample.querySelectorAll<HTMLButtonElement>('.clip');
+    clips.forEach(clip => {
+      clip.addEventListener('click', async () => {
+        const pause = current === clip && !audio.paused;
+        stop();
+        if (pause) return;
+        error.hidden = true;
+        current = clip;
+        clips.forEach(button => button.setAttribute('aria-pressed', String(button === clip)));
+        word.textContent = clip.dataset.text!;
+        if (!calm.matches) {
+          word.getAnimations().forEach(animation => animation.cancel());
+          word.animate([{opacity: .4, transform: 'translateY(5px)'}, {opacity: 1, transform: 'none'}],
+            { duration: 310, easing: 'ease-out' });
+        }
+        audio.src = clip.dataset.src!;
+        clip.classList.add('playing');
+        try {
+          await audio.play();
+        } catch (err) {
+          if (current !== clip || (err instanceof DOMException && err.name === 'AbortError')) return;
+          stop();
+          error.hidden = false;
+        }
+      });
+    });
+  });
+</script>

@@ -39,6 +39,36 @@ const tr: Dict = {
     ref: 'Gâşiye suresi, 21. ayet',
     about: '“Muzakkir” hatırlatan, öğüt veren demektir. Uygulama, ezberlediklerinizi unutmamanıza ve hatalarınızı vaktinde görmenize yardım eder.',
   },
+  recitation: {
+    play: 'Tilaveti dinle',
+    reciter: 'Mahmud Halil el-Husarî',
+    openVerse: 'Ayeti aç',
+  },
+  hadith: {
+    title: 'Kur’an’ın fazileti',
+    meaning: 'Hadis meali',
+    previous: 'Önceki hadis',
+    next: 'Sonraki hadis',
+    items: [
+      { text: 'Sizin en hayırlınız Kur’an’ı öğrenen ve öğreteninizdir.', source: 'Buhârî 5027' },
+      { text: 'Kur’an’ı zorlanarak ve takılarak okuyan kimseye iki ecir vardır.', source: 'Müslim 798a' },
+      { text: 'Kur’an okuyun. Çünkü o, kıyamet gününde kendisini okuyanlara şefaat edecektir.', source: 'Müslim 804a' },
+    ],
+  },
+  course: {
+    title: 'Muallim-i Sânî',
+    eyebrow: 'Kur’an okumayı öğrenin · 72 ders',
+    body: 'Arap harflerinden başlayıp Fâtiha ve kısa surelere kadar ilerleyin. Uygulamada hocayı dinleyin, sesli okuyun ve zorlandığınız heceleri tekrarlayın.',
+    listen: 'Dinlemek için bir örneğe dokunun',
+    error: 'Kayıt yüklenemedi. Lütfen tekrar deneyin.',
+    stages: [
+      { title: 'Harfler ve harekeler', range: '1–29. dersler', sample: '9. ders · Be harfi' },
+      { title: 'Uzatma ve şedde', range: '30–32. dersler', sample: '31. ders · Şedde' },
+      { title: 'Okuma kuralları', range: '33–47. dersler', sample: '33. ders · Hemze' },
+      { title: 'Fâtiha ve kısa sureler', range: '48–72. dersler', sample: '48. ders · Fâtiha' },
+    ],
+    ayahs: ['1. ayet', '2. ayet', '3. ayet'],
+  },
   features: {
     eyebrow: 'Özellikler',
     title: 'Hafızlık yolunda yol arkadaşınız',

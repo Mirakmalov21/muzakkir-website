@@ -10,7 +10,7 @@ const land = await getImage({ src: vodiy, width: 1774, format: 'webp', quality: 
 
 <section id="yuklab" class="closing" style={`--land: url(${land.src})`}>
   <div class="closing-body" data-reveal>
-    <Image src={logo} alt="" height={76} densities={[1, 2, 3]} class="closing-mark" />
+    <Image src={logo} alt="" height={100} densities={[1, 2, 3]} class="closing-mark" />
     <h2 class="closing-title">{t.closing.title}</h2>
     <p class="soon">
     <span class="diamond" aria-hidden="true"></span>{t.closing.soon}<span class="diamond" aria-hidden="true"></span>
@@ -23,12 +23,13 @@ const land = await getImage({ src: vodiy, width: 1774, format: 'webp', quality: 
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding: 80px 32px clamp(230px, 25vw, 360px);
+    --mark-height: clamp(88px, 6.4vw, 100px);
+    --top-space: clamp(86px, 6vw, 100px);
+    padding: var(--top-space) 32px clamp(276px, 25vw, 370px);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 22px;
     text-align: center;
     background-color: #fdefe4;
     background-image:
@@ -46,23 +47,23 @@ const land = await getImage({ src: vodiy, width: 1774, format: 'webp', quality: 
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 22px;
+    gap: clamp(22px, 1.6vw, 28px);
   }
   .closing :global(.closing-mark) {
     flex: none;
     display: block;
     width: auto;
-    height: 76px;
+    height: var(--mark-height);
   }
   .closing-title {
     margin: 0;
     font-family: var(--font-display);
     font-weight: var(--display-weight);
-    font-size: clamp(36px, 4.3vw, 62px);
+    font-size: clamp(46px, 5.1vw, 74px);
     line-height: 1.06;
     letter-spacing: -0.01em;
     color: var(--ink);
-    max-width: 780px;
+    max-width: 12.5em;
     text-wrap: balance;
   }
   .soon {
@@ -76,12 +77,12 @@ const land = await getImage({ src: vodiy, width: 1774, format: 'webp', quality: 
     outline-offset: 4px;
     color: var(--ink);
     font-weight: 800;
-    font-size: 15px;
+    font-size: 16px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    padding: 0 30px;
+    padding: 0 36px;
     border-radius: 999px;
-    min-height: 56px;
+    min-height: 62px;
     box-sizing: border-box;
   }
   .diamond {
@@ -96,10 +97,10 @@ const land = await getImage({ src: vodiy, width: 1774, format: 'webp', quality: 
     content: '';
     position: absolute;
     z-index: -1;
-    top: 118px;
+    top: calc(var(--top-space) + var(--mark-height) / 2);
     left: 50%;
     translate: -50% -50%;
-    width: min(720px, 110vw);
+    width: min(880px, 118vw);
     aspect-ratio: 1;
     background: url('../assets/shamsa.svg') center / contain;
     filter: sepia(1) brightness(.66);
@@ -121,8 +122,13 @@ const land = await getImage({ src: vodiy, width: 1774, format: 'webp', quality: 
     .closing::before { animation: spin 180s linear infinite; }
   }
   @media (max-width: 640px) {
-    .closing { padding: 62px 20px 180px; background-size: cover, 960px auto; }
-    .closing-title { font-size: clamp(31px, 8vw, 40px); }
-    .soon { min-height: 46px; font-size: 13px; }
+    .closing {
+      --mark-height: 86px;
+      --top-space: 72px;
+      padding: var(--top-space) 20px 208px;
+      background-size: cover, 960px auto;
+    }
+    .closing-title { font-size: clamp(33px, 9.5vw, 46px); }
+    .soon { min-height: 52px; font-size: 14px; padding-inline: 26px; }
   }
 </style>

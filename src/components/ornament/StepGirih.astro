@@ -1,10 +1,9 @@
 ---
 interface Props {
   step: number;
-  last: boolean;
 }
 
-const { step, last } = Astro.props;
+const { step } = Astro.props;
 const id = `step-girih-${step}`;
 const gold = `url(#${id}-gold)`;
 const enamel = `url(#${id}-enamel)`;
@@ -20,15 +19,15 @@ const angles = Array.from({ length: 8 }, (_, i) => i * 45);
       <stop offset=".76" stop-color="#f2d697" />
       <stop offset="1" stop-color="#a56c1c" />
     </linearGradient>
-    <linearGradient id={`${id}-enamel`} x2={last ? '.8' : '.35'} y2="1">
-      <stop stop-color={last ? '#20704c' : '#fff'} />
-      <stop offset="1" stop-color={last ? '#033927' : '#fff2d9'} />
+    <linearGradient id={`${id}-enamel`} x2=".7" y2="1">
+      <stop stop-color="var(--glaze, #fff)" />
+      <stop offset="1" stop-color="var(--shade, #fff2d9)" />
     </linearGradient>
     <path id={`${id}-petal`} fill={enamel} stroke={gold} stroke-width="1.25" stroke-linejoin="round"
       d="M40 1Q44 9 53.8 6.7Q50 13 49 19Q44 22 40 23Q34 22 31 19Q30 12 26.2 6.7Q36 9 40 1Z" />
     <g id={`${id}-inlay`}>
-      <path d="M40 5L43 10L40 15L37 10Z" fill={last ? '#fce0a4' : '#b9802b'} />
-      <path d="M43 14Q50 12 49 9Q44 8 43 14M37 14Q30 12 31 9Q36 8 37 14" fill={last ? '#a7c6a0' : '#ded2a0'} />
+      <path d="M40 5L43 10L40 15L37 10Z" fill="var(--flower, #b9802b)" />
+      <path d="M43 14Q50 12 49 9Q44 8 43 14M37 14Q30 12 31 9Q36 8 37 14" fill="var(--leaf-tip, #ded2a0)" />
     </g>
   </defs>
   <g class="petals">
@@ -47,7 +46,8 @@ const angles = Array.from({ length: 8 }, (_, i) => i * 45);
     overflow: visible;
     filter: drop-shadow(0 3px 3px #55350916);
   }
-  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) {
+    stop { transition: stop-color .45s; }
     .petals {
       transform-origin: 40px 40px;
       transform: rotate(var(--girih-turn, 0deg));

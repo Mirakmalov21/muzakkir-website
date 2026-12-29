@@ -1,0 +1,295 @@
+---
+import { Image } from 'astro:assets';
+import books from '../assets/hadis-kitoblar.webp';
+import { useT } from '../i18n';
+const { t: { hadith }, info } = useT(Astro.url);
+const sources = ['bukhari:5027', 'muslim:798a', 'muslim:804a'];
+---
+
+<section id="hadislar" class="hadith" aria-labelledby="hadith-title" dir={info.dir}>
+  <div class="content" data-reveal>
+    <div class="art" aria-hidden="true">
+      <svg class="orbit" viewBox="-300 -300 600 600" fill="none" stroke="#b6802a">
+        <g class="halo">
+          <circle class="scribe" r="244" pathLength="1" opacity=".57"/>
+          <circle r="251" stroke-linecap="round" stroke-width="2" stroke-dasharray=".1 8.66" opacity=".62"/>
+          {Array.from({length: 16}, (_, i) => (
+            <g transform={`rotate(${i * 22.5})`}>
+              <path d="M-4-244 0-251 4-244 0-237Z" fill="#c18b37"/>
+              <path d="M0-258v-12" opacity=".45"/>
+            </g>
+          ))}
+        </g>
+        {[[188,-182,9],[-176,-176,12],[-251,-62,6],[106,-254,5],[245,76,11],[-84,-242,4],[264,-41,6]].map(([x,y,r],i) => (
+          <g transform={`translate(${x} ${y}) scale(${r / 10})`}>
+            <path class="star" style={`--wait:${i*.15}s`} d="M0-14Q1-1 10 0Q1 1 0 14Q-1 1-10 0Q-1-1 0-14Z" fill="#dba64e" stroke="none"/>
+          </g>
+        ))}
+      </svg>
+      <Image src={books} alt="" width={492} densities={[1, 2]} format="webp" quality={87} />
+    </div>
+    <div class="reading">
+      <h2 id="hadith-title">
+        <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true" fill="currentColor">
+          <path id="quote-petal" d="M18 1C7 4 1 11 1 21c0 6 3.5 10 9 10a8 8 0 0 0 1-16c-1 0-2 .1-3 .5C9 10 13 6 18 3Z"/>
+          <use href="#quote-petal" x="20"/>
+        </svg>
+        {hadith.title}
+        <span aria-hidden="true"></span>
+      </h2>
+      <div class="quotes" aria-live="polite" aria-atomic="true">
+        {hadith.items.map(({ text, source }, i) => (
+          <figure class:list={[{ active: i === 0 }]}>
+            <blockquote>{text}</blockquote>
+            <figcaption>
+              {hadith.meaning}
+              <span class="separator" aria-hidden="true"></span>
+              <a href={`https://sunnah.com/${sources[i]}`} target="_blank" rel="noopener noreferrer">
+                {source}
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true">
+                  <path d="M3 13 13 3M4 3h9v9"/>
+                </svg>
+              </a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="switch">
+        <button class="arrow" aria-label={hadith.previous} data-step="-1">
+          <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
+        </button>
+        {hadith.items.map(({ source }, i) => (
+          <button class="dot" aria-label={source} aria-pressed={i === 0}></button>
+        ))}
+        <button class="arrow" aria-label={hadith.next} data-step="1">
+          <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .hadith {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: clamp(76px, 8vw, 132px) 32px;
+    background: radial-gradient(ellipse at 24% 50%, #fce6b896, transparent 46%),
+      linear-gradient(120deg, #fff2df, var(--paper) 64%, #fff5e6);
+    border-bottom: 1px solid #e5d1b4;
+  }
+  .hadith::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url('../assets/girih.svg') center / 132px;
+    mask-image: linear-gradient(110deg, black, transparent 27%, transparent 80%, black);
+    opacity: .15;
+  }
+  .content {
+    max-width: 1152px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 42fr 54fr;
+    align-items: center;
+    gap: clamp(48px, 6.5vw, 92px);
+  }
+  .art { position: relative; isolation: isolate; }
+  .art::before, .art::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+  }
+  .art::before {
+    width: 110%;
+    aspect-ratio: 1;
+    left: -5%;
+    top: 49%;
+    translate: 0 -50%;
+    background: url('../assets/shamsa.svg') center / contain no-repeat;
+    opacity: .38;
+    filter: saturate(.85) brightness(.87);
+    mask-image: linear-gradient(black 38%, transparent 94%);
+  }
+  .art::after {
+    inset: 86% 8% 0;
+    background: radial-gradient(ellipse, #633e1745, transparent 70%);
+    filter: blur(6px);
+  }
+  .orbit {
+    position: absolute;
+    width: 129%;
+    top: 49%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    mask-image: linear-gradient(black 26%, #0009 56%, transparent 86%);
+  }
+  .art img { display: block; width: 100%; height: auto; }
+  .reading { min-width: 0; }
+  h2 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font: 800 14px/1.5 var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    color: var(--gold-text);
+  }
+  h2 svg { color: #bd8732; flex: none; }
+  h2 span {
+    width: 76px;
+    height: 1px;
+    background: linear-gradient(90deg,#bf8d43, #bf8d4344);
+    position: relative;
+  }
+  h2 span::after, .separator {
+    content: '';
+    width: 6px;
+    height: 6px;
+    transform: rotate(45deg);
+    background: #bd8732;
+  }
+  h2 span::after { position: absolute; inset-inline-end: 0; top: -2.5px; }
+  .quotes {
+    display: grid;
+    margin: 22px 0 32px;
+    gap: 36px;
+    touch-action: pan-y pinch-zoom;
+  }
+  figure { margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+  .enhanced figure { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+  .enhanced .active { opacity: 1; visibility: visible; }
+  blockquote {
+    margin: 0;
+    font: var(--display-weight) clamp(31px, 3.1vw, 44px)/1.19 var(--font-display);
+    letter-spacing: -.012em;
+    text-wrap: balance;
+  }
+  blockquote:lang(ar) { line-height: 1.52; }
+  figcaption {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  figcaption a { font-weight: 750; text-decoration: none; white-space: nowrap; }
+  figcaption a:hover { text-decoration: underline; }
+  figcaption svg { vertical-align: middle; margin-inline-start: 3px; }
+  .switch { display: none; }
+  .enhanced .switch { display: flex; align-items: center; }
+  button {
+    cursor: pointer;
+    width: 36px;
+    height: 46px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: none;
+    color: var(--ink);
+    background: transparent;
+  }
+  .arrow {
+    width: 46px;
+    border-radius: 50%;
+    border: 1px solid #d7b883;
+    background: var(--paper);
+    box-shadow: 0 4px 10px #784f0e12;
+  }
+  .arrow:first-child { margin-inline-end: 16px; }
+  .arrow:last-child { margin-inline-start: 16px; background: var(--leaf); color: var(--paper); border-color: var(--leaf); }
+  .arrow:hover { color: var(--paper); background: var(--emerald-hover); }
+  .arrow:dir(rtl) svg, h2:dir(rtl) svg { transform: scaleX(-1); }
+  .dot::before {
+    content: '';
+    width: 26px;
+    height: 3px;
+    border-radius: 4px;
+    background: #e2cfaf;
+  }
+  .dot[aria-pressed=true]::before { background: var(--emerald); transform: scaleY(1.5); }
+  @media (prefers-reduced-motion: no-preference) {
+    .enhanced .active { animation: arrive .48s cubic-bezier(.2,.68,.3,1) both; }
+    .is-in .art::before { animation: unfurl 1.7s ease-out backwards; }
+    .is-in .scribe { animation: gild 1.8s .18s cubic-bezier(.2,.65,.22,1) backwards; stroke-dasharray: 1; }
+    .is-in .star { animation: sparkle 3.1s var(--wait) ease-in-out 2 backwards; }
+    .is-in h2 span { transform-origin: left; animation: lengthen .8s .25s ease-out backwards; }
+    .is-in .active blockquote { animation: ink .84s cubic-bezier(.24,.68,.2,1) backwards; }
+    .is-in .active figcaption { animation: arrive .62s .16s ease-out backwards; }
+    .is-in .halo { animation: spin 110s linear infinite; }
+    .arrow svg { transition: translate .3s; }
+    .arrow:first-child:hover svg { translate: -3px; }
+    .arrow:last-child:hover svg { translate: 3px; }
+    @keyframes ink {
+      from { clip-path: inset(0 0 100% 0); transform: translateY(12px); }
+      to { clip-path: inset(-10%); transform: none; }
+    }
+    @keyframes lengthen { from { transform: scaleX(.1); } }
+    @keyframes gild { from { stroke-dashoffset: 1; } }
+    @keyframes sparkle {
+      0%,100% { opacity: .2; transform: scale(.55); }
+      44% { opacity: 1; transform: scale(1.1); }
+    }
+    .arrow, .dot::before { transition: background-color .3s, color .22s, transform .32s; }
+  }
+  @keyframes arrive { from { opacity: 0; transform: translateX(var(--distance,0)); } }
+  @keyframes unfurl { from { opacity: 0; transform: rotate(-16deg) scale(.82); } }
+  @media (max-width: 760px) {
+    .hadith { padding: 84px 22px 54px; }
+    .content { max-width: 540px; grid-template-columns: 1fr; gap: 24px; text-align: center; }
+    .art { width: min(72%, 285px); margin: auto; }
+    h2, figcaption, .enhanced .switch { justify-content: center; }
+    h2 { font-size: 12px; gap: 10px; }
+    h2 svg { width: 28px; height: 24px; }
+    h2 span { width: 28px; }
+    .quotes { margin: 17px 0 24px; }
+    figure { gap: 20px; }
+    blockquote { font-size: clamp(25px, 7vw, 33px); margin-block: auto; }
+    figcaption { font-size: 14px; gap: 9px; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.hadith')!;
+  const figures = root.querySelectorAll('figure');
+  const dots = root.querySelectorAll('button.dot');
+  const direction = root.dir === 'rtl' ? -1 : 1;
+  let index = 0;
+  function show(step: number) {
+    index = (index + step + figures.length) % figures.length;
+    root.style.setProperty('--distance', Math.sign(step) * direction * 22 + 'px');
+    const art = root.querySelector<SVGSVGElement>('.orbit');
+    if (art && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      art.getAnimations().forEach(motion => motion.cancel());
+      art.animate([{ transform: `rotate(${-Math.sign(step) * direction * 18}deg)` }, { transform: 'rotate(0)' }],
+        { duration: 950, easing: 'cubic-bezier(.22,.7,.17,1)' });
+    }
+    figures.forEach((figure, i) => {
+      figure.classList.toggle('active', index === i);
+      dots[i].setAttribute('aria-pressed', String(index === i));
+    });
+  }
+  root.querySelectorAll<HTMLElement>('[data-step]').forEach(button => {
+    button.addEventListener('click', () => show(Number(button.dataset.step)));
+  });
+  dots.forEach((dot, i) => dot.addEventListener('click', () => show(i - index)));
+  const quotes = root.querySelector<HTMLElement>('.quotes')!;
+  let start: Touch | undefined;
+  quotes.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 ? e.touches[0] : undefined;
+  }, { passive: true });
+  quotes.addEventListener('touchend', e => {
+    if (!start) return;
+    const end = e.changedTouches[0];
+    const dx = start.clientX - end.clientX;
+    if (Math.abs(dx) > Math.max(44, Math.abs(start.clientY - end.clientY) * 1.5)) {
+      show(direction * Math.sign(dx));
+    }
+    start = undefined;
+  });
+  root.classList.add('enhanced');
+</script>

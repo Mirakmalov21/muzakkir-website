@@ -1,0 +1,261 @@
+---
+// A right-bound volume. The left page stays in place, the cover and the leaves turn to the right.
+// Excerpt from al-Ghashiyah 88:17–22. The featured ayah is also accessible as text in NameVerse.
+const pages = [
+  [
+    ['وَإِلَى ٱلْأَرْضِ كَيْفَ سُطِحَتْ', '٢٠'],
+    ['فَذَكِّرْ إِنَّمَآ أَنتَ مُذَكِّرٌۭ', '٢١'],
+    ['لَّسْتَ عَلَيْهِم بِمُصَيْطِرٍ', '٢٢'],
+  ],
+  [
+    ['أَفَلَا يَنظُرُونَ إِلَى ٱلْإِبِلِ كَيْفَ خُلِقَتْ', '١٧'],
+    ['وَإِلَى ٱلسَّمَآءِ كَيْفَ رُفِعَتْ', '١٨'],
+    ['وَإِلَى ٱلْجِبَالِ كَيْفَ نُصِبَتْ', '١٩'],
+  ],
+];
+const corners = ['0 0', '100% 0', '0 100%', '100% 100%'];
+---
+<div class="scene" aria-hidden="true" dir="ltr">
+  <div class="light"></div>
+  <div class="aureole"></div>
+  <svg class="sparks" viewBox="0 0 600 300" fill="#ffdf95">
+    {[0,1].map(side => (
+      <g transform={side ? 'translate(600 0) scale(-1 1)' : undefined}>
+        <path d="M66 46q0 10 8 10-8 0-8 10 0-10-8-10 8 0 8-10M41 182q0 7 6 7-6 0-6 7 0-7-6-7 6 0 6-7"/>
+        <circle cx="37" cy="89" r="1.8"/><circle cx="80" cy="142" r="1.5"/>
+        <circle cx="73" cy="234" r="2"/><circle cx="15" cy="156" r="1"/>
+        <circle cx="16" cy="41" r="1"/><circle cx="49" cy="267" r="1.3"/>
+      </g>
+    ))}
+  </svg>
+  <div class="volume">
+    <div class="board back"></div>
+    <div class="board hinge">
+      <div class="binding">
+        <div class="leather">
+          {corners.map(position => <i style={`background-position:${position}`}></i>)}
+          <div class="seal">
+            <div class="inscription" dir="rtl" lang="ar">القرآن<br/>الكريم</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {pages.map((verses, side) => (
+      <div class:list={['folio', side === 1 ? 'turn' : 'fixed']}>
+        <div class="plate" dir="rtl" lang="ar">
+          <div class="rule">{side === 1 ? 'سُورَةُ الْغَاشِيَةِ' : 'الجُزْءُ الثَّلَاثُونَ'}</div>
+          {verses.map(([text, number]) => (
+            <div class:list={['line', { focus: number === '٢١' }]}>{text} <span>{number}</span></div>
+          ))}
+          <div class="tail"></div>
+        </div>
+      </div>
+    ))}
+    <div class="leaf sheet-a"></div>
+    <div class="leaf sheet-b"></div>
+    <div class="ribbon"></div>
+  </div>
+</div>
+
+<style>
+  .scene {
+    position: relative;
+    width: min(88vw, 402px, 53svh);
+    aspect-ratio: 1.44;
+    container-type: inline-size;
+    perspective: 1480px;
+    pointer-events: none;
+    margin: 0 auto;
+  }
+  .light, .aureole {
+    position: absolute;
+    inset: -45% -38%;
+    background: radial-gradient(ellipse, #ffc96059, #84aa6826 45%, transparent 69%);
+    opacity: var(--glow, 1);
+  }
+  .aureole {
+    inset: -53% -22%;
+    background: repeating-conic-gradient(#ffe5a04d 0deg .16deg, transparent .25deg 3deg);
+    mask-image: radial-gradient(circle, transparent 21%, black 29%, transparent 67%);
+    opacity: .45;
+    transform: rotate(var(--halo, 0deg));
+  }
+  .sparks {
+    position: absolute;
+    width: 146%;
+    left: -23%;
+    top: 0;
+    opacity: var(--glow,1);
+    transform: translateY(var(--drift,0));
+  }
+  @media (max-width: 640px) {
+    .sparks { display: none; }
+  }
+  .volume {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: translate(var(--shift, 0%), var(--lift, 0%)) rotateX(var(--tilt, 18deg)) rotateZ(var(--roll, 0deg));
+  }
+  .board, .folio, .leaf {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    box-sizing: border-box;
+    transform-origin: right center;
+    border-radius: 2cqw .7cqw .7cqw 2cqw;
+  }
+  .board {
+    background: linear-gradient(120deg, #4f8c63, #174e39 16%, #073327 94%, #50805b);
+    box-shadow: inset 0 0 0 .3cqw #193d29, inset 0 0 0 .65cqw #e2b659,
+      0 1cqw 0 #153d2c, 0 1.3cqw .2cqw #061f19, 0 5cqw 6cqw -2.6cqw #001712b3;
+  }
+  .back { transform: translateZ(-.8cqw); }
+  .hinge {
+    transform-style: preserve-3d;
+    transform: rotateY(var(--cover, 179deg)) translateZ(1.8cqw);
+  }
+  .binding {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    backface-visibility: hidden;
+    transform: translateZ(.1cqw);
+    background: linear-gradient(90deg, #134231, transparent 3%, transparent 92%, #071f19aa 94%, #58956c66 97%, #173b2a),
+      radial-gradient(ellipse at 28% 10%, #26704e, #083d2e 64%, #0e3229);
+    box-shadow: inset 0 0 0 .28cqw #c49249, inset 0 0 0 .65cqw #1c543d;
+  }
+  .leather {
+    position: absolute;
+    inset: 2.3cqw 3.3cqw 2.3cqw 2.3cqw;
+    background: linear-gradient(#073b2f74, #0033276b), url('../../assets/girih.svg') center/15cqw;
+    border: .6cqw double #e8bd67;
+    outline: .16cqw solid #e1af57;
+    outline-offset: .8cqw;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .leather i, .seal, .tail {
+    background: url('../../assets/shamsa.svg') center/contain no-repeat;
+  }
+  .leather i { position: absolute; inset: -16cqw; background-size: 32cqw; }
+  .seal {
+    position: relative;
+    width: 94%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    transform: scaleY(1.16);
+  }
+  .inscription {
+    font: bold 5.2cqw/1.12 'Amiri', serif;
+    color: #ffe4a2;
+    background: radial-gradient(#13543b, #063728);
+    width: 50%;
+    height: 50%;
+    box-sizing: border-box;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    border: .65cqw double #e2b563;
+    border-radius: 50%;
+    text-shadow: 0 .35cqw #3c2e17;
+  }
+  .seal::before, .seal::after {
+    content: '';
+    position: absolute;
+    width: 2.5cqw;
+    height: 2.5cqw;
+    background: #e6b558;
+    transform: rotate(45deg);
+    box-shadow: 0 0 0 .6cqw #174631, 0 0 0 .8cqw #e6b558;
+    top: -4.4cqw;
+  }
+  .seal::after { bottom: -4.4cqw; top: auto; }
+  .folio, .leaf {
+    inset: 1.45% auto auto 1.3%;
+    height: 96%;
+    width: 48.7%;
+    background: linear-gradient(92deg, #e0c48c, #fff5dd 4%, #fffdf1 38%, #fff4dc 82%, #e8d9bb 95%, #b69a70);
+    border-radius: 1.3cqw 3.2cqw 1.1cqw 1cqw;
+    box-shadow: 0 .3cqw #b99a60, 0 .65cqw #ffedc9, 0 .86cqw #b99a60, 0 1.2cqw #f8e6c1, 0 1.4cqw #9b7f52;
+  }
+  .fixed { transform: rotateY(5deg); }
+  .turn {
+    transform-style: preserve-3d;
+    transform: rotateY(var(--page, 175deg));
+  }
+  .plate {
+    position: absolute;
+    inset: 5.2% 6% 5%;
+    border: .62cqw double #b69758;
+    outline: .2cqw solid #628477;
+    outline-offset: .48cqw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    font: 4.07cqw/1.88 var(--font-quran);
+    text-align: center;
+    color: #302d23;
+    backface-visibility: hidden;
+  }
+  .turn::after {
+    content: '';
+    position: absolute;
+    inset: 5%;
+    border: .6cqw double #ba9957;
+    background: url('../../assets/shamsa.svg') center/82% auto no-repeat;
+    transform: translateZ(.1cqw);
+    backface-visibility: hidden;
+  }
+  .turn .plate { transform: rotateY(180deg) translateZ(.12cqw); }
+  .rule {
+    font: bold 3.45cqw/1.65 'Amiri', serif;
+    color: #174237;
+    width: 89%;
+    background: linear-gradient(90deg, transparent, #e8d19a99, transparent);
+    border-block: .22cqw solid #be9c5a;
+  }
+  .line { padding: 0 1.3cqw; text-wrap: balance; }
+  .line span {
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    width: 3cqw;
+    height: 3cqw;
+    font: bold 2cqw/1 'Amiri', serif;
+    border: .24cqw solid #b5893c;
+    border-radius: 50%;
+    background: #f6e7be;
+  }
+  .line.focus { color: #07543a; background: #f2d79582; border-radius: .65cqw; }
+  .tail { width: 6cqw; height: 6cqw; background-color: #24503c; border-radius: 50%; }
+  .leaf {
+    background: linear-gradient(90deg, #e4c797, #fff8e2 4%, #f6e7c9 64%, #dbc297);
+    box-shadow: inset 0 0 0 .16cqw #a78952, 0 0 2cqw #55432355;
+    transform: rotateY(var(--leaf, 176deg));
+  }
+  .leaf::before {
+    content: '';
+    position: absolute;
+    inset: 5%;
+    border: .65cqw double #b99b61;
+    background: url('../../assets/shamsa.svg') center/84% auto no-repeat;
+  }
+  .sheet-a { --leaf: var(--first, 177deg); }
+  .sheet-b { --leaf: var(--second, 176deg); }
+  .ribbon {
+    position: absolute;
+    top: 98%;
+    left: 51%;
+    width: 2.4cqw;
+    height: 8cqw;
+    transform: rotate(-9deg) translateZ(.2cqw);
+    background: linear-gradient(90deg, #9c392c, #d0754f 52%, #822d22);
+    clip-path: polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);
+  }
+</style>

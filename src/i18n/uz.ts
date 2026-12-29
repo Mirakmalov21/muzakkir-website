@@ -39,6 +39,36 @@ const uz = {
     ref: 'Ğoşiya surasi, 21-oyat',
     about: '«Muzakkir» — eslatuvçi. Ilova yodlaganlaringizni unutmaslikka, xatolarni vaqtida körişga yordam beradi.',
   },
+  recitation: {
+    play: 'Tilovatni tinglaş',
+    reciter: 'Mahmud Xalil Husariy',
+    openVerse: 'Oyatni oçiş',
+  },
+  hadith: {
+    title: 'Qur’on fazilati',
+    meaning: 'Hadis mazmuni',
+    previous: 'Oldingi hadis',
+    next: 'Keyingi hadis',
+    items: [
+      { text: 'Orangizdagi eng yaxşi kişi Qur’onni örganib, uni boşqalarga ham örgatgan kişidir.', source: 'Buxoriy 5027' },
+      { text: 'Qur’onni tutilib, qiynalib öqigan kişiga ikki ajr bor.', source: 'Muslim 798a' },
+      { text: 'Qur’on öqing. U Qiyomat kuni öz öquvçilariga şafaatçi bölib keladi.', source: 'Muslim 804a' },
+    ],
+  },
+  course: {
+    title: 'Muallimi soniy',
+    eyebrow: 'Qur’on öqişni örganing · 72 dars',
+    body: 'Alifbodan boşlab Fotiha va qisqa suralarni öqişni örganing. Ustozni tinglang, ovoz çiqarib öqing va qiyin böğinlarni takrorlang.',
+    listen: 'Tinglaş uçun misolni bosing',
+    error: 'Yozuvni yuklab bölmadi. Qayta urinib köring.',
+    stages: [
+      { title: 'Harflar va harakatlar', range: '1–29-darslar', sample: '9-dars · Bo harfi' },
+      { title: 'Çöziş va taşdid', range: '30–32-darslar', sample: '31-dars · Taşdid' },
+      { title: 'Öqiş qoidalari', range: '33–47-darslar', sample: '33-dars · Hamza' },
+      { title: 'Fotiha va qisqa suralar', range: '48–72-darslar', sample: '48-dars · Fotiha surasi' },
+    ],
+    ayahs: ['1-oyat', '2-oyat', '3-oyat'],
+  },
   features: {
     eyebrow: 'Imkoniyatlar',
     title: 'Hofizlik yölidagi hamroh',

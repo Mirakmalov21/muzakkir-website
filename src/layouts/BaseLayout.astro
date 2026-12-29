@@ -98,7 +98,8 @@ const statsExplicit = statsEnv !== '';
           const target = document.getElementById(decodeURIComponent(hash.slice(1)));
           if (!target) return;
           event.preventDefault();
-          lenis.scrollTo(target.id === 'top' ? 0 : target, { duration: 1.5, easing: easeInOutCubic });
+          const duration = target.id === 'tilovat' ? 2.4 : 1.5;
+          lenis.scrollTo(target.id === 'top' ? 0 : target, { duration, easing: easeInOutCubic });
           history.pushState(null, '', hash);
         });
       }
@@ -119,17 +120,6 @@ const statsExplicit = statsEnv !== '';
           { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
         );
         items.forEach((el) => io.observe(el));
-      }
-
-      // "Tinglanmoqda" taymeri: soniyama-soniya oşib boradi
-      if (!calm) {
-        document.querySelectorAll<HTMLElement>('[data-ticker]').forEach((el) => {
-          let s = Number(el.dataset.ticker) || 0;
-          setInterval(() => {
-            s += 1;
-            el.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-          }, 1000);
-        });
       }
     </script>
     <!--
